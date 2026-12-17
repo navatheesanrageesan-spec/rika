@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>RIKA - Partner Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;600;700;800&family=Noto+Sans+Sinhala:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #090a0d;
+      --gold: #e5b85c;
+      --gold-bright: #f8d688;
+      --gold-glow: rgba(229, 184, 92, 0.38);
+      --panel-bg: rgba(18, 21, 26, 0.84);
+      --panel-border: rgba(229, 184, 92, 0.55);
+      --text-white: #ffffff;
+      --text-soft: #d5cfc0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Tamil', 'Noto Sans Sinhala', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-white);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* பின்புலத்தில் உள்ள படம் — 4K தரத்தில் மெருகூட்டப்பட்டது */
+    .ultra-bg {
+      position: fixed;
+      inset: 0;
+      background-image: url('57034.jpg');
+      background-size: cover;
+      background-position: center top;
+      background-repeat: no-repeat;
+      image-rendering: -webkit-optimize-contrast;
+      image-rendering: high-quality;
+      filter: contrast(1.08) saturate(1.16) brightness(0.96);
+      transform: translateZ(0);
+      z-index: -2;
+    }
+
+    /* மேலே Black & Gold ஒத்திசைவு */
+    .ultra-overlay {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(9, 10, 13, 0.42) 0%,
+        rgba(9, 10, 13, 0.12) 34%,
+        rgba(9, 10, 13, 0.72) 56%,
+        rgba(9, 10, 13, 0.96) 100%
+      );
+      z-index: -1;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 18px 26px;
+    }
+
+    /* மேல் பகுதி: RIKA Logo + EN / தமிழ் / SIN */
+    .top-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 5;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: rgba(9, 10, 13, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(229, 184, 92, 0.45);
+      padding: 7px 14px 7px 8px;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand-diamond {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.8px solid var(--gold-bright);
+      display: grid;
+      place-items: center;
+      color: var(--gold-bright);
+      font-size: 13px;
+      box-shadow: 0 0 14px var(--gold-glow);
+      background: rgba(229, 184, 92, 0.12);
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 2px;
+      color: var(--gold-bright);
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(9, 10, 13, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(229, 184, 92, 0.48);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-soft);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: #090a0d;
+      box-shadow: 0 0 12px var(--gold-glow);
+    }
+
+    /* கீழ்ப் பகுதி: Glass Card + Swipe Lock-up + Features */
+    .bottom-section {
+      margin-top: auto;
+      padding-top: 160px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .main-card {
+      background: var(--panel-bg);
+      backdrop-filter: blur(22px) saturate(145%);
+      -webkit-backdrop-filter: blur(22px) saturate(145%);
+      border: 1.2px solid var(--panel-border);
+      border-radius: 24px;
+      padding: 24px 20px;
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.72),
+        0 0 28px rgba(229, 184, 92, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .headline {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.25;
+      text-align: center;
+      color: var(--text-white);
+      margin-bottom: 8px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+    }
+
+    .subline {
+      font-size: 13.5px;
+      line-height: 1.5;
+      text-align: center;
+      color: var(--text-soft);
+      margin-bottom: 20px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      margin-bottom: 8px;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(9, 10, 13, 0.78);
+      border: 1.4px solid rgba(229, 184, 92, 0.65);
+      color: var(--text-white);
+      font-size: 14.5px;
+      outline: none;
+      margin-bottom: 18px;
+      box-shadow: 0 0 16px rgba(229, 184, 92, 0.14);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field-input::placeholder {
+      color: rgba(213, 207, 192, 0.58);
+    }
+
+    .field-input:focus {
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 22px rgba(229, 184, 92, 0.34);
+    }
+
+    /* இழுக்கும் Lock-up பட்டன் */
+    .swipe-box {
+      position: relative;
+      width: 100%;
+      height: 56px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(229, 184, 92, 0.16), rgba(12, 14, 19, 0.92));
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 0 22px rgba(229, 184, 92, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      user-select: none;
+      touch-action: none;
+      margin-bottom: 12px;
+    }
+
+    .swipe-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      pointer-events: none;
+      padding-left: 28px;
+      transition: opacity 0.2s ease;
+    }
+
+    .swipe-knob {
+      position: absolute;
+      left: 5px;
+      top: 5px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff0bd, var(--gold) 65%, #b8892e);
+      color: #090a0d;
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      font-weight: 900;
+      cursor: grab;
+      box-shadow: 0 0 18px rgba(229, 184, 92, 0.65);
+      transition: transform 0.1s ease-out;
+    }
+
+    .swipe-knob:active {
+      cursor: grabbing;
+    }
+
+    .continue-btn {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(229, 184, 92, 0.45);
+      color: var(--text-white);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .continue-btn:hover {
+      background: rgba(229, 184, 92, 0.14);
+      border-color: var(--gold-bright);
+    }
+
+    /* கீழ் 3 வசதிகள் */
+    .perk-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .perk-chip {
+      background: rgba(14, 17, 22, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 9px 6px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-soft);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ultra-bg"></div>
+  <div class="ultra-overlay"></div>
+
+  <div class="app-shell">
+    <header class="top-header">
+      <div class="brand-badge">
+        <div class="brand-diamond">◆</div>
+        <span class="brand-name">RIKA</span>
+      </div>
+
+      <div class="lang-switcher" role="group" aria-label="Language selector">
+        <button type="button" class="lang-btn active" onclick="switchLang('en', this)">EN</button>
+        <button type="button" class="lang-btn" onclick="switchLang('ta', this)">தமிழ்</button>
+        <button type="button" class="lang-btn" onclick="switchLang('si', this)">SIN</button>
+      </div>
+    </header>
+
+    <main class="bottom-section">
+      <section class="main-card">
+        <h1 class="headline" id="t-headline">Your next customer is waiting</h1>
+        <p class="subline" id="t-subline">Don't miss out: orders are placed on RIKA every day</p>
+
+        <label class="field-label" for="storeAddress" id="t-label">Store name or address</label>
+        <input
+          type="text"
+          id="storeAddress"
+          class="field-input"
+          placeholder="Enter store name or address..."
+        />
+
+        <div class="swipe-box" id="swipeBox">
+          <div class="swipe-knob" id="swipeKnob">»</div>
+          <span class="swipe-label" id="t-swipe">Swipe to Get Started →</span>
+        </div>
+
+        <button type="button" class="continue-btn" id="t-continue" onclick="openExisting()">
+          Continue Existing Application
+        </button>
+      </section>
+
+      <div class="perk-row">
+        <div class="perk-chip" id="t-p1">✓ Instant Orders</div>
+        <div class="perk-chip" id="t-p2">✓ Flexible Delivery</div>
+        <div class="perk-chip" id="t-p3">✓ Easy Menu Setup</div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const i18n = {
+      en: {
+        headline: "Your next customer is waiting",
+        subline: "Don't miss out: orders are placed on RIKA every day",
+        label: "Store name or address",
+        placeholder: "Enter store name or address...",
+        swipe: "Swipe to Get Started →",
+        cont: "Continue Existing Application",
+        p1: "✓ Instant Orders",
+        p2: "✓ Flexible Delivery",
+        p3: "✓ Easy Menu Setup"
+      },
+      ta: {
+        headline: "உங்கள் அடுத்த வாடிக்கையாளர் காத்திருக்கிறார்",
+        subline: "வாய்ப்பைத் தவறவிடாதீர்கள்: RIKA-வில் தினமும் ஆர்டர்கள் வருகின்றன",
+        label: "கடை பெயர் அல்லது முகவரி",
+        placeholder: "கடை பெயர் அல்லது முகவரியை உள்ளிடவும்...",
+        swipe: "தொடங்க வலதுபுறம் இழுக்கவும் →",
+        cont: "ஏற்கனவே உள்ள விண்ணப்பத்தைத் தொடரவும்",
+        p1: "✓ உடனடி ஆர்டர்கள்",
+        p2: "✓ எளிய டெலிவரி",
+        p3: "✓ சுலபமான மெனு"
+      },
+      si: {
+        headline: "ඔබේ ඊළඟ පාරිභෝගිකයා බලා සිටී",
+        subline: "මඟ නොහරින්න: RIKA හරහා දිනපතා ඇණවුම් ලැබේ",
+        label: "වෙළඳසැලේ නම හෝ ලිපිනය",
+        placeholder: "වෙළඳසැලේ නම හෝ ලිපිනය ඇතුළත් කරන්න...",
+        swipe: "ආරම්භ කිරීමට දකුණට අදින්න →",
+        cont: "පවතින අයදුම්පත ඉදිරියට ගෙන යන්න",
+        p1: "✓ ක්ෂණික ඇණවුම්",
+        p2: "✓ නම්‍යශීලී බෙදාහැරීම",
+        p3: "✓ පහසු මෙනු සැකසුම"
+      }
+    };
+
+    function switchLang(lang, el) {
+      document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+      el.classList.add('active');
+      const d = i18n[lang];
+      document.getElementById('t-headline').textContent = d.headline;
+      document.getElementById('t-subline').textContent = d.subline;
+      document.getElementById('t-label').textContent = d.label;
+      document.getElementById('storeAddress').placeholder = d.placeholder;
+      document.getElementById('t-swipe').textContent = d.swipe;
+      document.getElementById('t-continue').textContent = d.cont;
+      document.getElementById('t-p1').textContent = d.p1;
+      document.getElementById('t-p2').textContent = d.p2;
+      document.getElementById('t-p3').textContent = d.p3;
+    }
+
+    function openExisting() {
+      const store = document.getElementById('storeAddress').value.trim();
+      alert(store ? `Continuing application for: ${store}` : 'Continuing existing application...');
+    }
+
+    // Swipe Lock-up Logic
+    const box = document.getElementById('swipeBox');
+    const knob = document.getElementById('swipeKnob');
+    const swipeLabel = document.getElementById('t-swipe');
+    let dragging = false, startX = 0, moveX = 0;
+
+    const maxSlide = () => box.clientWidth - knob.clientWidth - 10;
+
+    function onStart(e) {
+      dragging = true;
+      startX = e.type.includes('mouse') ? e.clientX : e.touches[0].clientX;
+    }
+
+    function onMove(e) {
+      if (!dragging) return;
+      const clientX = e.type.includes('mouse') ? e.clientX : e.touches[0].clientX;
+      moveX = Math.max(0, Math.min(clientX - startX, maxSlide()));
+      knob.style.transform = `translateX(${moveX}px)`;
+      swipeLabel.style.opacity = String(Math.max(0, 1 - moveX / maxSlide()));
+    }
+
+    function onEnd() {
+      if (!dragging) return;
+      dragging = false;
+      if (moveX >= maxSlide() * 0.85) {
+        knob.style.transform = `translateX(${maxSlide()}px)`;
+        const store = encodeURIComponent(document.getElementById('storeAddress').value.trim());
+        window.location.href = store ? `shop.html?store=${store}` : 'shop.html';
+      } else {
+        knob.style.transform = 'translateX(0px)';
+        swipeLabel.style.opacity = '1';
+      }
+      moveX = 0;
+    }
+
+    knob.addEventListener('mousedown', onStart);
+    window.addEventListener('mousemove', onMove);
+    window.addEventListener('mouseup', onEnd);
+
+    knob.addEventListener('touchstart', onStart, { passive: true });
+    window.addEventListener('touchmove', onMove, { passive: true });
+    window.addEventListener('touchend', onEnd);
+  </script>
+</body>
+</html>
+
