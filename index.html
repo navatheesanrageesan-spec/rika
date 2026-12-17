@@ -3,228 +3,407 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RIKA Food Delivery — Colombo</title>
+  <title>RIKA — Partner Store Portal</title>
   <style>
     :root {
-      --bg: #0f1115;
-      --card: #181b22;
-      --card-2: #222630;
-      --text: #f5f7fa;
-      --muted: #9aa3b2;
-      --gold: #f5b942;
-      --green: #22c55e;
-      --red: #ef4444;
-      --blue: #3b82f6;
-      --border: #2c313d;
+      --bg-obsidian: #090a0d;
+      --bg-card: #12151c;
+      --bg-input: #191d27;
+      --gold: #e5b85c;
+      --gold-bright: #f7d283;
+      --gold-dim: rgba(229, 184, 92, 0.16);
+      --text-main: #f8f6f0;
+      --text-muted: #9ca3af;
+      --border-gold: rgba(229, 184, 92, 0.28);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --amber-bg: rgba(245, 158, 11, 0.12);
+      --amber-text: #fbbf24;
+      --emerald-text: #34d399;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 80px; }
-    header {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(15, 17, 21, 0.92); backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 10px;
-      align-items: center; justify-content: space-between;
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
-    .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1.2rem; color: var(--gold); }
-    .lang-bar { display: flex; gap: 6px; }
-    .lang-btn, .tab-btn, button {
-      border: 1px solid var(--border); background: var(--card-2); color: var(--text);
-      padding: 8px 12px; border-radius: 8px; cursor: pointer; font-size: 0.9rem; font-weight: 600;
+
+    body {
+      background: radial-gradient(circle at top, #17140d 0%, var(--bg-obsidian) 58%);
+      color: var(--text-main);
+      min-height: 100vh;
     }
-    .lang-btn.active, .tab-btn.active, .btn-gold {
-      background: var(--gold); color: #111; border-color: var(--gold);
+
+    /* Splash Screen with Soft Blink */
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: radial-gradient(circle at center, #1b160c 0%, #07080a 75%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.65s ease;
     }
-    .btn-green { background: var(--green); color: #09130c; border: none; }
-    .btn-red { background: var(--red); color: #fff; border: none; }
-    .btn-blue { background: var(--blue); color: #fff; border: none; }
-    .nav-tabs {
-      display: flex; overflow-x: auto; gap: 8px; padding: 12px 16px;
-      background: var(--card); border-bottom: 1px solid var(--border);
+
+    .splash-ring {
+      padding: 28px 36px;
+      border-radius: 28px;
+      border: 1px solid var(--border-gold);
+      background: rgba(18, 21, 28, 0.75);
+      box-shadow: 0 0 45px rgba(229, 184, 92, 0.14);
+      text-align: center;
+      animation: luxuryBlink 1.5s ease-in-out infinite;
     }
-    .container { max-width: 960px; margin: 16px auto; padding: 0 16px; }
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 16px; margin-bottom: 14px;
+
+    .splash-brand {
+      font-size: 2.7rem;
+      font-weight: 800;
+      letter-spacing: 8px;
+      background: linear-gradient(135deg, #fff0c2 0%, var(--gold) 50%, #b88428 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
-    input, select, textarea {
-      width: 100%; padding: 10px 12px; margin: 6px 0 12px;
-      background: var(--card-2); border: 1px solid var(--border);
-      color: var(--text); border-radius: 8px; font-size: 0.95rem;
+
+    .splash-tagline {
+      margin-top: 8px;
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text-muted);
     }
-    label { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
-    .badge {
-      display: inline-block; padding: 4px 10px; border-radius: 999px;
-      font-size: 0.78rem; font-weight: 700; background: var(--card-2); color: var(--gold);
+
+    @keyframes luxuryBlink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.98); }
     }
-    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .hidden { display: none !important; }
-    .item-row {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 10px 0; border-bottom: 1px solid var(--border);
+
+    /* Top Navigation Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(9, 10, 13, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
-    .item-row:last-child { border-bottom: none; }
-    .muted { color: var(--muted); font-size: 0.88rem; }
-    .price { color: var(--gold); font-weight: 700; }
-    .toast {
-      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-      background: var(--gold); color: #111; padding: 10px 18px; border-radius: 999px;
-      font-weight: 700; z-index: 999; box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+
+    .brand-mark {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 3px;
+      color: var(--gold);
+    }
+
+    .brand-mark span {
+      font-size: 0.72rem;
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-left: 6px;
+      text-transform: uppercase;
+    }
+
+    .live-clock {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--gold-bright);
+      background: var(--gold-dim);
+      border: 1px solid var(--border-gold);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    /* Main Container */
+    .wrap {
+      max-width: 540px;
+      margin: 22px auto;
+      padding: 0 16px 56px;
+    }
+
+    .hero-banner {
+      background: linear-gradient(145deg, #171510 0%, #10131a 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: 22px;
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .step-pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: var(--gold-dim);
+      border: 1px solid var(--border-gold);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .hero-banner h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .hero-banner p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .panel-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      color: #d1d5db;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(229, 184, 92, 0.14);
+    }
+
+    .btn-gold {
+      width: 100%;
+      padding: 15px 18px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #f3ce7c 0%, var(--gold) 55%, #c58f2b 100%);
+      color: #0b0c0f;
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(229, 184, 92, 0.24);
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .btn-gold:active {
+      transform: scale(0.99);
+    }
+
+    .btn-gold:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .pending-card {
+      background: var(--amber-bg);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 16px;
+      padding: 18px;
+      color: var(--amber-text);
+    }
+
+    .pending-card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .pending-card p {
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: #fde68a;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.88rem;
+    }
+
+    .meta-row:last-child {
+      border-bottom: none;
+    }
+
+    .meta-label {
+      color: var(--text-muted);
+    }
+
+    .approved-banner {
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      background: rgba(16, 185, 129, 0.08);
+      border-radius: 16px;
+      padding: 18px;
+      color: var(--emerald-text);
+    }
+
+    .hidden {
+      display: none !important;
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="brand">🚴 RIKA Food Delivery</div>
-    <div class="lang-bar">
-      <button class="lang-btn active" onclick="setLang('ta')">தமிழ்</button>
-      <button class="lang-btn" onclick="setLang('si')">සිංහල</button>
-      <button class="lang-btn" onclick="setLang('en')">English</button>
+  <!-- 1. Luxury Splash Screen -->
+  <div id="splash-screen">
+    <div class="splash-ring">
+      <div class="splash-brand">RIKA</div>
+      <div class="splash-tagline">Partner Store • Colombo</div>
     </div>
-  </header>
-
-  <nav class="nav-tabs">
-    <button class="tab-btn active" data-tab="customer" onclick="switchTab('customer')" id="tab-customer">Customer App</button>
-    <button class="tab-btn" data-tab="merchant" onclick="switchTab('merchant')" id="tab-merchant">Restaurant / Register</button>
-    <button class="tab-btn" data-tab="rider" onclick="switchTab('rider')" id="tab-rider">Rider App</button>
-    <button class="tab-btn" data-tab="admin" onclick="switchTab('admin')" id="tab-admin">Admin Panel</button>
-  </nav>
-
-  <div class="container">
-    <!-- 1. CUSTOMER VIEW -->
-    <section id="view-customer">
-      <div class="card">
-        <div class="row">
-          <div>
-            <h2 id="lbl-shops">Approved Restaurants (Colombo)</h2>
-            <p class="muted" id="lbl-sub">Select a restaurant, add food to cart, and place order.</p>
-          </div>
-          <span class="badge" id="cart-count">Cart: 0 items</span>
-        </div>
-      </div>
-
-      <div id="restaurants-list" class="grid"></div>
-
-      <div id="menu-box" class="card hidden">
-        <div class="row">
-          <h3 id="selected-rest-name">Menu</h3>
-          <button onclick="document.getElementById('menu-box').classList.add('hidden')">✕</button>
-        </div>
-        <div id="menu-items-list" style="margin-top:10px;"></div>
-      </div>
-
-      <div class="card" id="cart-box">
-        <h3 id="lbl-cart">Your Cart & Checkout</h3>
-        <div id="cart-items" style="margin:10px 0;"></div>
-        <div id="cart-summary" class="muted"></div>
-        <div style="margin-top:12px;">
-          <label>Customer Name</label>
-          <input id="cust-name" placeholder="Name" />
-          <label>Phone / Delivery Address (Colombo)</label>
-          <input id="cust-address" placeholder="e.g. Kotahena, Colombo 13 - 077..." />
-          <button class="btn-gold" style="width:100%;" onclick="placeOrder()" id="btn-order">Place Order</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3 id="lbl-my-orders">Live Orders</h3>
-        <div id="customer-orders-list"></div>
-      </div>
-    </section>
-
-    <!-- 2. MERCHANT / RESTAURANT VIEW -->
-    <section id="view-merchant" class="hidden">
-      <div class="card">
-        <h3>Register New Restaurant</h3>
-        <p class="muted">After registration, Admin approves your shop. Optional email webhook notifies on approval.</p>
-        <label>Shop Name</label>
-        <input id="reg-shop-name" placeholder="e.g. RIKA Spice Kitchen" />
-        <label>Owner Name</label>
-        <input id="reg-owner-name" placeholder="Owner name" />
-        <label>Owner Email (for approval alert)</label>
-        <input id="reg-owner-email" type="email" placeholder="owner@example.com" />
-        <label>Area / Address</label>
-        <input id="reg-shop-area" placeholder="Colombo 13" />
-        <button class="btn-gold" onclick="registerShop()">Submit Shop Registration</button>
-      </div>
-
-      <div class="card">
-        <h3>Manage Menu (Approved Shops)</h3>
-        <label>Select Approved Shop</label>
-        <select id="menu-shop-select"></select>
-        <label>Food Name</label>
-        <input id="food-name" placeholder="e.g. Chicken Kottu" />
-        <label>Price (LKR)</label>
-        <input id="food-price" type="number" placeholder="1200" />
-        <button class="btn-green" onclick="addMenuItem()">Add Menu Item</button>
-      </div>
-
-      <div class="card">
-        <h3>Incoming Restaurant Orders</h3>
-        <div id="merchant-orders-list"></div>
-      </div>
-    </section>
-
-    <!-- 3. RIDER VIEW -->
-    <section id="view-rider" class="hidden">
-      <div class="card">
-        <h3>Rider Delivery Console</h3>
-        <label>Rider Name</label>
-        <input id="rider-name" placeholder="Rider name" />
-        <div id="rider-orders-list"></div>
-      </div>
-    </section>
-
-    <!-- 4. ADMIN VIEW -->
-    <section id="view-admin" class="hidden">
-      <div class="card">
-        <h3>Admin Settings & Commission</h3>
-        <div class="grid">
-          <div>
-            <label>Commission (%)</label>
-            <input id="cfg-comm" type="number" value="20" />
-          </div>
-          <div>
-            <label>Delivery Fee (LKR)</label>
-            <input id="cfg-del-fee" type="number" value="200" />
-          </div>
-          <div>
-            <label>Service Fee (LKR)</label>
-            <input id="cfg-srv-fee" type="number" value="50" />
-          </div>
-          <div>
-            <label>Optional Email Webhook URL (Make/Zapier/Formspree)</label>
-            <input id="cfg-webhook" placeholder="https://..." />
-          </div>
-        </div>
-        <button class="btn-blue" onclick="saveAdminConfig()">Save Settings</button>
-      </div>
-
-      <div class="card">
-        <h3>Shop Approvals</h3>
-        <div id="admin-shops-list"></div>
-      </div>
-
-      <div class="card">
-        <h3>All Orders & Revenue</h3>
-        <div id="admin-summary" class="badge" style="margin-bottom:10px;"></div>
-        <div id="admin-orders-list"></div>
-      </div>
-    </section>
   </div>
 
-  <div id="toast" class="toast hidden"></div>
+  <!-- 2. Top Bar -->
+  <header class="topbar">
+    <div class="brand-mark">RIKA <span>Store</span></div>
+    <div class="live-clock" id="clock-display">--:--</div>
+  </header>
+
+  <main class="wrap">
+    <!-- STEP 1: APPLICATION FORM -->
+    <section id="section-application">
+      <div class="hero-banner">
+        <div class="step-pill">Step 1 • Merchant Onboarding</div>
+        <h1>உங்கள் கடையை பதிவு செய்யுங்கள்</h1>
+        <p>முதலில் கடை விண்ணப்பத்தைச் சமர்ப்பியுங்கள். Admin ஒப்புதல் (Approval) அளித்த பிறகே உங்கள் Store Dashboard திறக்கும்.</p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Primary Contact Info</div>
+        <div class="field-group">
+          <label for="f-first-name">First Name</label>
+          <input id="f-first-name" type="text" placeholder="உதா: Navatheesan" />
+        </div>
+        <div class="field-group">
+          <label for="f-last-name">Last Name</label>
+          <input id="f-last-name" type="text" placeholder="உதா: Rageesan" />
+        </div>
+        <div class="field-group">
+          <label for="f-email">Business Email</label>
+          <input id="f-email" type="email" placeholder="store@rika.lk" />
+        </div>
+        <div class="field-group">
+          <label for="f-phone">Contact Phone (+94)</label>
+          <input id="f-phone" type="tel" placeholder="+94 77 123 4567" />
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Store Details</div>
+        <div class="field-group">
+          <label for="f-store-name">Store Name</label>
+          <input id="f-store-name" type="text" placeholder="உதா: RIKA Spice Kitchen" />
+        </div>
+        <div class="field-group">
+          <label for="f-biz-type">Business Type</label>
+          <select id="f-biz-type">
+            <option value="Restaurant">Restaurant</option>
+            <option value="Cafe & Bakery">Cafe & Bakery</option>
+            <option value="Grocery & Retail">Grocery & Retail</option>
+            <option value="Cloud Kitchen">Cloud Kitchen</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="f-address">Store Address</label>
+          <input id="f-address" type="text" placeholder="உதா: Kotahena, Colombo 13" />
+        </div>
+        <div class="field-group">
+          <label for="f-brand-name">Brand Name</label>
+          <input id="f-brand-name" type="text" placeholder="RIKA" />
+        </div>
+
+        <button class="btn-gold" id="btn-submit-app" onclick="submitStoreApplication()">
+          Submit Store Application
+        </button>
+      </div>
+    </section>
+
+    <!-- LOCKED STATE: PENDING APPROVAL -->
+    <section id="section-pending" class="hidden">
+      <div class="panel">
+        <div class="pending-card">
+          <h2>Pending Admin Approval</h2>
+          <p>உங்கள் விண்ணப்பம் வெற்றிகரமாகப் பதியப்பட்டது. Approval கிடைத்தவுடன் தானாகவே அடுத்த கட்டம் திறக்கும்.</p>
+        </div>
+
+        <div style="margin-top: 16px;">
+          <div class="meta-row">
+            <span class="meta-label">Store Name</span>
+            <strong id="info-store-name">-</strong>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Brand</span>
+            <strong id="info-brand-name">-</strong>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Status</span>
+            <strong style="color: var(--amber-text);">Pending Approval</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- UNLOCKED STATE: APPROVED (Future steps will be added here without deleting) -->
+    <section id="section-approved" class="hidden">
+      <div class="panel">
+        <div class="approved-banner">
+          <h2>Store Approved</h2>
+          <p style="margin-top: 6px; color: #a7f3d0; font-size: 0.88rem;">
+            உங்கள் கடை அங்கீகரிக்கப்பட்டுவிட்டது. இனி அடுத்தடுத்த பகுதிகளை (Dashboard, Menu, Orders) இதிலேயே சேர்ப்போம்.
+          </p>
+        </div>
+      </div>
+      <!-- ADDON_SLOT_APPROVED_DASHBOARD -->
+    </section>
+  </main>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
-      getFirestore, collection, doc, addDoc, setDoc, updateDoc,
-      onSnapshot, serverTimestamp, query, orderBy
+      getFirestore, doc, setDoc, onSnapshot, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // REPLACE WITH YOUR OWN FIREBASE CONFIG
+    // உங்கள் Firebase Config விவரங்களை இங்கே மாற்றிப் போடுங்கள்
     const firebaseConfig = {
       apiKey: "YOUR_API_KEY",
       authDomain: "YOUR_PROJECT.firebaseapp.com",
@@ -237,354 +416,91 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
-    const i18n = {
-      ta: {
-        shops: "அங்கீகரிக்கப்பட்ட உணவகங்கள் (கொழும்பு)",
-        sub: "கடையைத் தேர்ந்தெடுத்து, உணவை Cart-ல் சேர்த்து ஆர்டர் செய்யுங்கள்.",
-        cart: "உங்கள் Cart & Checkout",
-        orderBtn: "ஆர்டர் செய்க",
-        myOrders: "நேரலை ஆர்டர்கள் (Live Orders)"
-      },
-      si: {
-        shops: "අනුමත අවන්හල් (කොළඹ)",
-        sub: "අවන්හලක් තෝරා කෑම Cart එකට එකතු කර ඇණවුම් කරන්න.",
-        cart: "ඔබගේ Cart & Checkout",
-        orderBtn: "ඇණවුම් කරන්න",
-        myOrders: "සජීවී ඇණවුම් (Live Orders)"
-      },
-      en: {
-        shops: "Approved Restaurants (Colombo)",
-        sub: "Select a restaurant, add food to cart, and place order.",
-        cart: "Your Cart & Checkout",
-        orderBtn: "Place Order",
-        myOrders: "Live Orders"
-      }
-    };
+    // Splash fade-out after pause
+    setTimeout(() => {
+      const splash = document.getElementById("splash-screen");
+      splash.style.opacity = "0";
+      setTimeout(() => splash.classList.add("hidden"), 650);
+    }, 1700);
 
-    let currentLang = "ta";
-    let shops = [];
-    let menuItems = [];
-    let orders = [];
-    let cart = [];
-    let adminConfig = { commissionPct: 20, deliveryFee: 200, serviceFee: 50, webhookUrl: "" };
-
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.remove("hidden");
-      setTimeout(() => el.classList.add("hidden"), 2600);
-    }
-
-    window.setLang = function(lang) {
-      currentLang = lang;
-      document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.textContent.includes(lang === "ta" ? "தமிழ்" : lang === "si" ? "සිංහල" : "English")));
-      const t = i18n[lang] || i18n.en;
-      document.getElementById("lbl-shops").textContent = t.shops;
-      document.getElementById("lbl-sub").textContent = t.sub;
-      document.getElementById("lbl-cart").textContent = t.cart;
-      document.getElementById("btn-order").textContent = t.orderBtn;
-      document.getElementById("lbl-my-orders").textContent = t.myOrders;
-    };
-
-    window.switchTab = function(tab) {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
-      ["customer", "merchant", "rider", "admin"].forEach(v => {
-        document.getElementById("view-" + v).classList.toggle("hidden", v !== tab);
+    // Live Time Display
+    function refreshClock() {
+      const now = new Date();
+      document.getElementById("clock-display").textContent = now.toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit"
       });
-    };
-
-    // Real-time listeners
-    onSnapshot(collection(db, "shops"), snap => {
-      shops = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      renderShops();
-      renderAdminShops();
-      renderShopSelect();
-    });
-
-    onSnapshot(collection(db, "menuItems"), snap => {
-      menuItems = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      const openBox = document.getElementById("menu-box");
-      if (!openBox.classList.contains("hidden") && openBox.dataset.shopId) {
-        openMenu(openBox.dataset.shopId);
-      }
-    });
-
-    onSnapshot(query(collection(db, "orders"), orderBy("createdAt", "desc")), snap => {
-      orders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      renderOrders();
-    });
-
-    onSnapshot(doc(db, "settings", "config"), snap => {
-      if (snap.exists()) {
-        adminConfig = { ...adminConfig, ...snap.data() };
-        document.getElementById("cfg-comm").value = adminConfig.commissionPct;
-        document.getElementById("cfg-del-fee").value = adminConfig.deliveryFee;
-        document.getElementById("cfg-srv-fee").value = adminConfig.serviceFee;
-        document.getElementById("cfg-webhook").value = adminConfig.webhookUrl || "";
-        renderCart();
-      }
-    });
-
-    function renderShops() {
-      const box = document.getElementById("restaurants-list");
-      const approved = shops.filter(s => s.status === "approved");
-      if (!approved.length) {
-        box.innerHTML = `<div class="card"><p class="muted">No approved restaurants yet. Register one in Restaurant tab and approve in Admin.</p></div>`;
-        return;
-      }
-      box.innerHTML = approved.map(s => `
-        <div class="card">
-          <div class="row">
-            <h3>${s.name}</h3>
-            <span class="badge">${s.area || "Colombo"}</span>
-          </div>
-          <p class="muted" style="margin:6px 0 12px;">Owner: ${s.ownerName || "-"}</p>
-          <button class="btn-gold" onclick="openMenu('${s.id}')">View Menu</button>
-        </div>
-      `).join("");
     }
+    refreshClock();
+    setInterval(refreshClock, 30000);
 
-    window.openMenu = function(shopId) {
-      const shop = shops.find(s => s.id === shopId);
-      const box = document.getElementById("menu-box");
-      box.dataset.shopId = shopId;
-      box.classList.remove("hidden");
-      document.getElementById("selected-rest-name").textContent = shop ? shop.name + " — Menu" : "Menu";
-      const items = menuItems.filter(m => m.shopId === shopId);
-      const list = document.getElementById("menu-items-list");
-      if (!items.length) {
-        list.innerHTML = `<p class="muted">No food items added yet for this shop.</p>`;
-        return;
-      }
-      list.innerHTML = items.map(m => `
-        <div class="item-row">
-          <div>
-            <strong>${m.name}</strong>
-            <div class="price">LKR ${Number(m.price).toLocaleString()}</div>
-          </div>
-          <button class="btn-green" onclick="addToCart('${m.id}')">+ Add</button>
-        </div>
-      `).join("");
-    };
-
-    window.addToCart = function(itemId) {
-      const item = menuItems.find(m => m.id === itemId);
-      if (!item) return;
-      if (cart.length && cart[0].shopId !== item.shopId) {
-        cart = [];
-        showToast("Cart cleared for new restaurant");
-      }
-      const existing = cart.find(c => c.id === item.id);
-      if (existing) existing.qty += 1;
-      else cart.push({ ...item, qty: 1 });
-      renderCart();
-      showToast("Added to cart");
-    };
-
-    function renderCart() {
-      const totalQty = cart.reduce((a, b) => a + b.qty, 0);
-      document.getElementById("cart-count").textContent = `Cart: ${totalQty} items`;
-      const list = document.getElementById("cart-items");
-      const summary = document.getElementById("cart-summary");
-      if (!cart.length) {
-        list.innerHTML = `<p class="muted">Cart is empty.</p>`;
-        summary.textContent = "";
-        return;
-      }
-      const subtotal = cart.reduce((a, b) => a + Number(b.price) * b.qty, 0);
-      const delFee = Number(adminConfig.deliveryFee || 200);
-      const srvFee = Number(adminConfig.serviceFee || 50);
-      const grandTotal = subtotal + delFee + srvFee;
-
-      list.innerHTML = cart.map(c => `
-        <div class="item-row">
-          <span>${c.name} × ${c.qty}</span>
-          <span class="price">LKR ${(Number(c.price) * c.qty).toLocaleString()}</span>
-        </div>
-      `).join("");
-
-      summary.innerHTML = `
-        Food Subtotal: LKR ${subtotal.toLocaleString()}<br/>
-        Delivery Fee: LKR ${delFee.toLocaleString()} | Service Fee: LKR ${srvFee.toLocaleString()}<br/>
-        <strong style="color:var(--text);">Total: LKR ${grandTotal.toLocaleString()}</strong>
-      `;
-    }
-
-    window.placeOrder = async function() {
-      if (!cart.length) return showToast("Cart is empty!");
-      const custName = document.getElementById("cust-name").value.trim() || "Customer";
-      const custAddr = document.getElementById("cust-address").value.trim() || "Colombo";
-      const shopId = cart[0].shopId;
-      const shop = shops.find(s => s.id === shopId);
-      const subtotal = cart.reduce((a, b) => a + Number(b.price) * b.qty, 0);
-      const delFee = Number(adminConfig.deliveryFee || 200);
-      const srvFee = Number(adminConfig.serviceFee || 50);
-      const commPct = Number(adminConfig.commissionPct || 20);
-      const commissionAmt = Math.round((subtotal * commPct) / 100);
-      const shopPayout = subtotal - commissionAmt;
-      const total = subtotal + delFee + srvFee;
-
-      await addDoc(collection(db, "orders"), {
-        shopId,
-        shopName: shop ? shop.name : "Shop",
-        items: cart,
-        subtotal,
-        deliveryFee: delFee,
-        serviceFee: srvFee,
-        commissionAmt,
-        shopPayout,
-        total,
-        custName,
-        custAddr,
-        riderName: "",
-        status: "placed", // placed -> accepted -> ready -> picked_up -> delivered
-        createdAt: serverTimestamp()
+    function setActiveSection(sectionId) {
+      ["section-application", "section-pending", "section-approved"].forEach((id) => {
+        document.getElementById(id).classList.toggle("hidden", id !== sectionId);
       });
-      cart = [];
-      renderCart();
-      showToast("Order placed!");
-    };
-
-    window.registerShop = async function() {
-      const name = document.getElementById("reg-shop-name").value.trim();
-      const ownerName = document.getElementById("reg-owner-name").value.trim();
-      const ownerEmail = document.getElementById("reg-owner-email").value.trim();
-      const area = document.getElementById("reg-shop-area").value.trim();
-      if (!name) return showToast("Enter shop name");
-      await addDoc(collection(db, "shops"), {
-        name, ownerName, ownerEmail, area,
-        status: "pending",
-        createdAt: serverTimestamp()
-      });
-      document.getElementById("reg-shop-name").value = "";
-      showToast("Registered! Waiting for Admin approval.");
-    };
-
-    function renderShopSelect() {
-      const sel = document.getElementById("menu-shop-select");
-      const approved = shops.filter(s => s.status === "approved");
-      sel.innerHTML = approved.map(s => `<option value="${s.id}">${s.name}</option>`).join("");
     }
 
-    window.addMenuItem = async function() {
-      const shopId = document.getElementById("menu-shop-select").value;
-      const name = document.getElementById("food-name").value.trim();
-      const price = Number(document.getElementById("food-price").value);
-      if (!shopId || !name || !price) return showToast("Fill shop, food name & price");
-      await addDoc(collection(db, "menuItems"), { shopId, name, price });
-      document.getElementById("food-name").value = "";
-      document.getElementById("food-price").value = "";
-      showToast("Menu item added!");
-    };
+    function watchApplication(appId) {
+      onSnapshot(doc(db, "shopApplications", appId), (snap) => {
+        if (!snap.exists()) return;
+        const data = snap.data();
+        document.getElementById("info-store-name").textContent = data.storeName || "-";
+        document.getElementById("info-brand-name").textContent = data.brandName || "RIKA";
 
-    window.saveAdminConfig = async function() {
-      const payload = {
-        commissionPct: Number(document.getElementById("cfg-comm").value || 20),
-        deliveryFee: Number(document.getElementById("cfg-del-fee").value || 200),
-        serviceFee: Number(document.getElementById("cfg-srv-fee").value || 50),
-        webhookUrl: document.getElementById("cfg-webhook").value.trim()
-      };
-      await setDoc(doc(db, "settings", "config"), payload, { merge: true });
-      showToast("Admin settings saved!");
-    };
+        if (data.status === "approved") {
+          setActiveSection("section-approved");
+        } else {
+          setActiveSection("section-pending");
+        }
+      });
+    }
 
-    window.approveShop = async function(shopId, status) {
-      const shop = shops.find(s => s.id === shopId);
-      await updateDoc(doc(db, "shops", shopId), { status });
-      if (status === "approved" && shop?.ownerEmail && adminConfig.webhookUrl) {
-        fetch(adminConfig.webhookUrl, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ event: "shop_approved", shopName: shop.name, email: shop.ownerEmail })
-        }).catch(() => {});
-      }
-      showToast("Shop status: " + status);
-    };
+    const existingId = localStorage.getItem("rika_store_app_id");
+    if (existingId) {
+      watchApplication(existingId);
+    }
 
-    function renderAdminShops() {
-      const box = document.getElementById("admin-shops-list");
-      if (!shops.length) {
-        box.innerHTML = `<p class="muted">No shops registered yet.</p>`;
+    window.submitStoreApplication = async function () {
+      const firstName = document.getElementById("f-first-name").value.trim();
+      const lastName = document.getElementById("f-last-name").value.trim();
+      const email = document.getElementById("f-email").value.trim();
+      const phone = document.getElementById("f-phone").value.trim();
+      const storeName = document.getElementById("f-store-name").value.trim();
+      const bizType = document.getElementById("f-biz-type").value;
+      const address = document.getElementById("f-address").value.trim();
+      const brandName = document.getElementById("f-brand-name").value.trim() || "RIKA";
+
+      if (!firstName || !email || !phone || !storeName) {
+        alert("தயவுசெய்து First Name, Email, Phone மற்றும் Store Name ஆகியவற்றை நிரப்பவும்.");
         return;
       }
-      box.innerHTML = shops.map(s => `
-        <div class="item-row">
-          <div>
-            <strong>${s.name}</strong> <span class="badge">${s.status}</span>
-            <div class="muted">${s.ownerName || ""} (${s.ownerEmail || "-"}) • ${s.area || ""}</div>
-          </div>
-          <div style="display:flex; gap:6px;">
-            <button class="btn-green" onclick="approveShop('${s.id}', 'approved')">Approve</button>
-            <button class="btn-red" onclick="approveShop('${s.id}', 'rejected')">Reject</button>
-          </div>
-        </div>
-      `).join("");
-    }
 
-    window.updateOrderStatus = async function(orderId, status) {
-      const riderName = document.getElementById("rider-name")?.value.trim() || "RIKA Rider";
-      const patch = { status };
-      if (status === "picked_up") patch.riderName = riderName;
-      await updateDoc(doc(db, "orders", orderId), patch);
-      showToast("Order -> " + status);
+      const btn = document.getElementById("btn-submit-app");
+      btn.disabled = true;
+      btn.textContent = "Submitting...";
+
+      const appId = "rika_store_" + Date.now();
+      try {
+        await setDoc(doc(db, "shopApplications", appId), {
+          firstName,
+          lastName,
+          email,
+          phone,
+          storeName,
+          bizType,
+          address,
+          brandName,
+          status: "pending",
+          createdAt: serverTimestamp()
+        });
+        localStorage.setItem("rika_store_app_id", appId);
+        watchApplication(appId);
+      } catch (err) {
+        alert("Error: " + err.message);
+        btn.disabled = false;
+        btn.textContent = "Submit Store Application";
+      }
     };
-
-    function renderOrders() {
-      const custBox = document.getElementById("customer-orders-list");
-      const merchBox = document.getElementById("merchant-orders-list");
-      const riderBox = document.getElementById("rider-orders-list");
-      const adminBox = document.getElementById("admin-orders-list");
-
-      custBox.innerHTML = orders.map(o => `
-        <div class="item-row">
-          <div>
-            <strong>${o.shopName}</strong> — <span class="badge">${o.status}</span>
-            <div class="muted">${o.items?.map(i => `${i.name}×${i.qty}`).join(", ")}</div>
-          </div>
-          <div class="price">LKR ${Number(o.total || 0).toLocaleString()}</div>
-        </div>
-      `).join("") || `<p class="muted">No orders yet.</p>`;
-
-      merchBox.innerHTML = orders.filter(o => o.status !== "delivered").map(o => `
-        <div class="item-row">
-          <div>
-            <strong>${o.shopName}</strong> (${o.custName}) — <span class="badge">${o.status}</span>
-            <div class="muted">${o.items?.map(i => `${i.name}×${i.qty}`).join(", ")}</div>
-          </div>
-          <div style="display:flex; gap:6px;">
-            <button class="btn-blue" onclick="updateOrderStatus('${o.id}', 'accepted')">Accept</button>
-            <button class="btn-green" onclick="updateOrderStatus('${o.id}', 'ready')">Ready</button>
-          </div>
-        </div>
-      `).join("") || `<p class="muted">No active merchant orders.</p>`;
-
-      riderBox.innerHTML = orders.filter(o => ["ready", "picked_up"].includes(o.status)).map(o => `
-        <div class="item-row">
-          <div>
-            <strong>${o.shopName} → ${o.custAddr}</strong> <span class="badge">${o.status}</span>
-            <div class="muted">Customer: ${o.custName} | Total: LKR ${Number(o.total || 0).toLocaleString()}</div>
-          </div>
-          <div style="display:flex; gap:6px;">
-            <button class="btn-gold" onclick="updateOrderStatus('${o.id}', 'picked_up')">Picked Up</button>
-            <button class="btn-green" onclick="updateOrderStatus('${o.id}', 'delivered')">Delivered</button>
-          </div>
-        </div>
-      `).join("") || `<p class="muted">No orders ready for rider pickup.</p>`;
-
-      const totalRev = orders.reduce((a, b) => a + Number(b.commissionAmt || 0) + Number(b.serviceFee || 0), 0);
-      document.getElementById("admin-summary").textContent = `Total Orders: ${orders.length} | Platform Earnings: LKR ${totalRev.toLocaleString()}`;
-
-      adminBox.innerHTML = orders.map(o => `
-        <div class="item-row">
-          <div>
-            <strong>${o.shopName}</strong> (${o.custName}) — <span class="badge">${o.status}</span>
-            <div class="muted">Total: LKR ${o.total} | Shop Payout: LKR ${o.shopPayout || 0} | Rider Fee: LKR ${o.deliveryFee || 0}</div>
-          </div>
-          <div class="price">Platform: LKR ${(Number(o.commissionAmt || 0) + Number(o.serviceFee || 0))}</div>
-        </div>
-      `).join("") || `<p class="muted">No orders recorded.</p>`;
-    }
   </script>
 </body>
 </html>
-w
