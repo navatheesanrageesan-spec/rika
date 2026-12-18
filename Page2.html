@@ -1,469 +1,174 @@
 <!doctype html>
-<html lang="en">
+<html lang="ta">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>RIKA - Partner Portal</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;600;700;800&family=Noto+Sans+Sinhala:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RIKA Store — White & Sky Blue Premium</title>
   <style>
+    /* === [0. THEME COLORS - White & Light Sky Blue] === */
     :root {
-      --bg-dark: #090a0d;
-      --gold: #e5b85c;
-      --gold-bright: #f8d688;
-      --gold-glow: rgba(229, 184, 92, 0.38);
-      --panel-bg: rgba(16, 19, 24, 0.85);
-      --panel-border: rgba(229, 184, 92, 0.55);
-      --text-white: #ffffff;
-      --text-soft: #d6d0c2;
+      --bg-canvas: #f4f9ff;        /* மென்மையான வெளிர் நீல பின்னணி */
+      --bg-white: #ffffff;         /* சுத்தமான வெள்ளை கார்டுகள் */
+      --sky-light: #e0f2fe;        /* Light Sky Blue tint */
+      --sky-main: #0ea5e9;         /* Primary Sky Blue */
+      --sky-deep: #0284c7;         /* Hover / Accent Blue */
+      --ink-dark: #0f172a;         /* தெளிவான கருநீல எழுத்து */
+      --ink-muted: #64748b;        /* துணை எழுத்து */
+      --line-soft: #dbeafe;        /* மென்மையான border */
+    }
+    /* === [END 0. THEME COLORS] === */
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: linear-gradient(180deg, #e8f4ff 0%, var(--bg-canvas) 45%, #ffffff 100%); color: var(--ink-dark); min-height: 100vh; }
+
+    /* === [1. SPLASH - STYLES] === */
+    #splash-screen {
+      position: fixed; inset: 0; z-index: 100;
+      background: linear-gradient(160deg, #f0f9ff 0%, #ffffff 60%, #e0f2fe 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transition: opacity 0.6s ease;
+    }
+    .splash-badge {
+      padding: 26px 38px; border-radius: 28px;
+      background: #ffffff; border: 1px solid var(--line-soft);
+      box-shadow: 0 20px 50px rgba(14, 165, 233, 0.16);
+      text-align: center; animation: skyPulse 1.5s ease-in-out infinite;
+    }
+    .splash-logo { font-size: 2.5rem; font-weight: 900; letter-spacing: 7px; color: var(--sky-deep); }
+    .splash-sub { font-size: 0.78rem; letter-spacing: 2px; color: var(--ink-muted); margin-top: 6px; }
+    @keyframes skyPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(0.98); }
+    }
+    .hidden { display: none !important; }
+    /* === [END 1. SPLASH - STYLES] === */
+
+    /* Top Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line-soft);
+      padding: 14px 18px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .brand { font-weight: 800; font-size: 1.1rem; color: var(--ink-dark); }
+    .brand span { color: var(--sky-main); }
+    .clock-pill {
+      background: var(--sky-light); color: var(--sky-deep);
+      font-size: 0.8rem; font-weight: 700; padding: 5px 12px; border-radius: 999px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
+    .container { max-width: 520px; margin: 18px auto; padding: 0 16px 48px; }
 
-    body {
-      font-family: 'Plus Jakarta Sans', 'Noto Sans Tamil', 'Noto Sans Sinhala', sans-serif;
-      background-color: var(--bg-dark);
-      color: var(--text-white);
-      min-height: 100vh;
-      position: relative;
-      overflow-x: hidden;
+    /* === [2. PHOTO - STYLES] === */
+    .hero-card {
+      background: var(--bg-white); border: 1px solid var(--line-soft);
+      border-radius: 24px; overflow: hidden; margin-bottom: 16px;
+      box-shadow: 0 14px 34px rgba(2, 132, 199, 0.08);
     }
+    .hero-img { width: 100%; height: 210px; object-fit: cover; display: block; }
+    .hero-body { padding: 18px 20px; }
+    .tag {
+      display: inline-block; background: var(--sky-light); color: var(--sky-deep);
+      font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; margin-bottom: 8px;
+    }
+    h1 { font-size: 1.35rem; margin-bottom: 6px; }
+    .sub { font-size: 0.88rem; color: var(--ink-muted); line-height: 1.5; }
+    /* === [END 2. PHOTO - STYLES] === */
 
-    /* பின்புலப் படம் — 4K/Ultra-HD தரத்தில் முழுத் திரையிலும் தெரியும் */
-    .bg-photo-wrap {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
+    /* === [3. FORM - STYLES] === */
+    .form-card {
+      background: var(--bg-white); border: 1px solid var(--line-soft);
+      border-radius: 24px; padding: 20px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.05);
     }
-
-    .bg-photo-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      display: block;
-      image-rendering: -webkit-optimize-contrast;
-      image-rendering: high-quality;
-      filter: contrast(1.08) saturate(1.18) brightness(1.02);
-      transform: translateZ(0);
+    label { display: block; font-size: 0.82rem; font-weight: 600; color: #334155; margin-bottom: 6px; }
+    input, select {
+      width: 100%; padding: 12px 14px; margin-bottom: 14px;
+      border-radius: 14px; border: 1px solid #cbd5e1; background: #f8fbff;
+      color: var(--ink-dark); font-size: 0.95rem; outline: none;
     }
-
-    .bg-gradient-layer {
-      position: fixed;
-      inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(9, 10, 13, 0.25) 0%,
-        rgba(9, 10, 13, 0.08) 38%,
-        rgba(9, 10, 13, 0.68) 68%,
-        rgba(9, 10, 13, 0.95) 100%
-      );
-      z-index: 1;
-      pointer-events: none;
+    input:focus, select:focus {
+      border-color: var(--sky-main); background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.14);
     }
-
-    /* முதன்மை உள்ளடக்கம் */
-    .portal-container {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 480px;
-      min-height: 100vh;
-      margin: 0 auto;
-      padding: 18px 18px 26px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+    .btn-sky {
+      width: 100%; padding: 15px; border: none; border-radius: 16px;
+      background: linear-gradient(135deg, #38bdf8 0%, var(--sky-deep) 100%);
+      color: #ffffff; font-size: 0.98rem; font-weight: 700; cursor: pointer;
+      box-shadow: 0 10px 24px rgba(2, 132, 199, 0.25);
     }
-
-    /* மேல் பகுதி: RIKA + EN / தமிழ் / SIN */
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .brand-box {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      background: rgba(9, 10, 13, 0.72);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(229, 184, 92, 0.48);
-      padding: 7px 14px 7px 8px;
-      border-radius: 999px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-    }
-
-    .brand-mark {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: 1.8px solid var(--gold-bright);
-      display: grid;
-      place-items: center;
-      color: var(--gold-bright);
-      font-size: 13px;
-      background: rgba(229, 184, 92, 0.14);
-      box-shadow: 0 0 14px var(--gold-glow);
-    }
-
-    .brand-title {
-      font-weight: 800;
-      font-size: 16px;
-      letter-spacing: 2px;
-      color: var(--gold-bright);
-    }
-
-    .lang-bar {
-      display: inline-flex;
-      align-items: center;
-      background: rgba(9, 10, 13, 0.78);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(229, 184, 92, 0.48);
-      border-radius: 999px;
-      padding: 3px;
-      gap: 2px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-    }
-
-    .lang-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-soft);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 6px 11px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .lang-btn.active {
-      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
-      color: #090a0d;
-      box-shadow: 0 0 12px var(--gold-glow);
-    }
-
-    /* கீழ்ப் பகுதி */
-    .bottom-area {
-      margin-top: auto;
-      padding-top: 180px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .glass-box {
-      background: var(--panel-bg);
-      backdrop-filter: blur(22px) saturate(145%);
-      -webkit-backdrop-filter: blur(22px) saturate(145%);
-      border: 1.2px solid var(--panel-border);
-      border-radius: 24px;
-      padding: 24px 20px;
-      box-shadow:
-        0 20px 50px rgba(0, 0, 0, 0.75),
-        0 0 28px rgba(229, 184, 92, 0.14),
-        inset 0 1px 0 rgba(255, 255, 255, 0.14);
-    }
-
-    .hero-title {
-      font-size: 24px;
-      font-weight: 800;
-      line-height: 1.25;
-      text-align: center;
-      color: var(--text-white);
-      margin-bottom: 8px;
-    }
-
-    .hero-sub {
-      font-size: 13.5px;
-      line-height: 1.5;
-      text-align: center;
-      color: var(--text-soft);
-      margin-bottom: 20px;
-    }
-
-    .input-title {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--gold-bright);
-      margin-bottom: 8px;
-    }
-
-    .input-box {
-      width: 100%;
-      padding: 14px 16px;
-      border-radius: 14px;
-      background: rgba(9, 10, 13, 0.78);
-      border: 1.4px solid rgba(229, 184, 92, 0.65);
-      color: var(--text-white);
-      font-size: 14.5px;
-      outline: none;
-      margin-bottom: 18px;
-      box-shadow: 0 0 16px rgba(229, 184, 92, 0.14);
-    }
-
-    .input-box::placeholder {
-      color: rgba(214, 208, 194, 0.58);
-    }
-
-    .input-box:focus {
-      border-color: var(--gold-bright);
-      box-shadow: 0 0 22px rgba(229, 184, 92, 0.34);
-    }
-
-    /* இழுக்கும் Lock-up பட்டன் */
-    .swipe-rail {
-      position: relative;
-      width: 100%;
-      height: 56px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, rgba(229, 184, 92, 0.16), rgba(12, 14, 19, 0.92));
-      border: 1.5px solid var(--gold);
-      box-shadow: 0 0 22px rgba(229, 184, 92, 0.24);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      user-select: none;
-      touch-action: none;
-      margin-bottom: 12px;
-    }
-
-    .swipe-text {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--gold-bright);
-      pointer-events: none;
-      padding-left: 28px;
-      transition: opacity 0.2s ease;
-    }
-
-    .swipe-knob {
-      position: absolute;
-      left: 5px;
-      top: 5px;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #fff0bd, var(--gold) 65%, #b8892e);
-      color: #090a0d;
-      display: grid;
-      place-items: center;
-      font-size: 17px;
-      font-weight: 900;
-      cursor: grab;
-      box-shadow: 0 0 18px rgba(229, 184, 92, 0.65);
-      transition: transform 0.1s ease-out;
-    }
-
-    .swipe-knob:active {
-      cursor: grabbing;
-    }
-
-    .continue-action {
-      width: 100%;
-      padding: 13px 16px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(229, 184, 92, 0.45);
-      color: var(--text-white);
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .continue-action:hover {
-      background: rgba(229, 184, 92, 0.14);
-      border-color: var(--gold-bright);
-    }
-
-    .badges-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .badge-item {
-      background: rgba(14, 17, 22, 0.82);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 12px;
-      padding: 9px 6px;
-      text-align: center;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-soft);
-    }
+    /* === [END 3. FORM - STYLES] === */
   </style>
 </head>
 <body>
 
-  <!-- பின்புலப் படம் -->
-  <div class="bg-photo-wrap">
-    <img src="57034.jpg" alt="RIKA Background" class="bg-photo-img" />
+  <!-- === [1. SPLASH - HTML] === -->
+  <div id="splash-screen">
+    <div class="splash-badge">
+      <div class="splash-logo">RIKA</div>
+      <div class="splash-sub">PARTNER STORE</div>
+    </div>
   </div>
-  <div class="bg-gradient-layer"></div>
+  <!-- === [END 1. SPLASH - HTML] === -->
 
-  <div class="portal-container">
-    <header class="top-bar">
-      <div class="brand-box">
-        <div class="brand-mark">◆</div>
-        <span class="brand-title">RIKA</span>
+  <header class="topbar">
+    <div class="brand">RIKA <span>Store</span></div>
+    <div class="clock-pill" id="clock-txt">--:--</div>
+  </header>
+
+  <div class="container">
+    <!-- === [2. PHOTO - HTML] === -->
+    <div class="hero-card">
+      <!-- போட்டோ மாற்ற வேண்டுமானால் கீழே உள்ள src லிங்கை மட்டும் மாற்றுங்கள் -->
+      <img
+        class="hero-img"
+        src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80"
+        alt="RIKA Store"
+      />
+      <div class="hero-body">
+        <div class="tag">Step 1 • Store Setup</div>
+        <h1>உங்கள் கடையை எளிதாகப் பதிவு செய்யுங்கள்</h1>
+        <p class="sub">White &amp; Light Sky Blue பிரீமியம் வடிவமைப்பு. Admin Approve செய்த பிறகு Dashboard திறக்கும்.</p>
       </div>
+    </div>
+    <!-- === [END 2. PHOTO - HTML] === -->
 
-      <div class="lang-bar" role="group" aria-label="Language switcher">
-        <button type="button" class="lang-btn active" onclick="changeLanguage('en', this)">EN</button>
-        <button type="button" class="lang-btn" onclick="changeLanguage('ta', this)">தமிழ்</button>
-        <button type="button" class="lang-btn" onclick="changeLanguage('si', this)">SIN</button>
-      </div>
-    </header>
+    <!-- === [3. FORM - HTML] === -->
+    <div class="form-card">
+      <label>Store Name</label>
+      <input type="text" placeholder="உதா: RIKA Store" />
 
-    <main class="bottom-area">
-      <section class="glass-box">
-        <h1 class="hero-title" id="txt-title">Your next customer is waiting</h1>
-        <p class="hero-sub" id="txt-sub">Don't miss out: orders are placed on RIKA every day</p>
+      <label>Owner Phone (+94)</label>
+      <input type="tel" placeholder="+94 77 123 4567" />
 
-        <label class="input-title" for="storeField" id="txt-label">Store name or address</label>
-        <input
-          type="text"
-          id="storeField"
-          class="input-box"
-          placeholder="Enter store name or address..."
-        />
+      <label>Business Type</label>
+      <select>
+        <option>Restaurant</option>
+        <option>Grocery &amp; Retail</option>
+        <option>Cafe &amp; Bakery</option>
+      </select>
 
-        <div class="swipe-rail" id="swipeRail">
-          <div class="swipe-knob" id="swipeKnob">»</div>
-          <span class="swipe-text" id="txt-swipe">Swipe to Get Started →</span>
-        </div>
-
-        <button type="button" class="continue-action" id="txt-continue" onclick="continueApp()">
-          Continue Existing Application
-        </button>
-      </section>
-
-      <div class="badges-row">
-        <div class="badge-item" id="txt-b1">✓ Instant Orders</div>
-        <div class="badge-item" id="txt-b2">✓ Flexible Delivery</div>
-        <div class="badge-item" id="txt-b3">✓ Easy Menu Setup</div>
-      </div>
-    </main>
+      <button class="btn-sky" onclick="alert('Step 1 ready! அடுத்ததாக Firebase & Approval இணைப்போம்.')">
+        Get Started
+      </button>
+    </div>
+    <!-- === [END 3. FORM - HTML] === -->
   </div>
 
   <script>
-    const texts = {
-      en: {
-        title: "Your next customer is waiting",
-        sub: "Don't miss out: orders are placed on RIKA every day",
-        label: "Store name or address",
-        placeholder: "Enter store name or address...",
-        swipe: "Swipe to Get Started →",
-        cont: "Continue Existing Application",
-        b1: "✓ Instant Orders",
-        b2: "✓ Flexible Delivery",
-        b3: "✓ Easy Menu Setup"
-      },
-      ta: {
-        title: "உங்கள் அடுத்த வாடிக்கையாளர் காத்திருக்கிறார்",
-        sub: "வாய்ப்பைத் தவறவிடாதீர்கள்: RIKA-வில் தினமும் ஆர்டர்கள் வருகின்றன",
-        label: "கடை பெயர் அல்லது முகவரி",
-        placeholder: "கடை பெயர் அல்லது முகவரியை உள்ளிடவும்...",
-        swipe: "தொடங்க வலதுபுறம் இழுக்கவும் →",
-        cont: "ஏற்கனவே உள்ள விண்ணப்பத்தைத் தொடரவும்",
-        b1: "✓ உடனடி ஆர்டர்கள்",
-        b2: "✓ எளிய டெலிவரி",
-        b3: "✓ சுலபமான மெனு"
-      },
-      si: {
-        title: "ඔබේ ඊළඟ පාරිභෝගිකයා බලා සිටී",
-        sub: "මඟ නොහරින්න: RIKA හරහා දිනපතා ඇණවුම් ලැබේ",
-        label: "වෙළඳසැලේ නම හෝ ලිපිනය",
-        placeholder: "වෙළඳසැලේ නම හෝ ලිපිනය ඇතුළත් කරන්න...",
-        swipe: "ආරම්භ කිරීමට දකුණට අදින්න →",
-        cont: "පවතින අයදුම්පත ඉදිරියට ගෙන යන්න",
-        b1: "✓ ක්ෂණික ඇණවුම්",
-        b2: "✓ නම්‍යශීලී බෙදාහැරීම",
-        b3: "✓ පහසු මෙනු සැකසුම"
-      }
+    setTimeout(() => {
+      const sp = document.getElementById("splash-screen");
+      sp.style.opacity = "0";
+      setTimeout(() => sp.classList.add("hidden"), 600);
+    }, 1500);
+
+    const clock = () => {
+      const d = new Date();
+      document.getElementById("clock-txt").textContent =
+        d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
     };
-
-    function changeLanguage(lang, btn) {
-      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const t = texts[lang];
-      document.getElementById('txt-title').textContent = t.title;
-      document.getElementById('txt-sub').textContent = t.sub;
-      document.getElementById('txt-label').textContent = t.label;
-      document.getElementById('storeField').placeholder = t.placeholder;
-      document.getElementById('txt-swipe').textContent = t.swipe;
-      document.getElementById('txt-continue').textContent = t.cont;
-      document.getElementById('txt-b1').textContent = t.b1;
-      document.getElementById('txt-b2').textContent = t.b2;
-      document.getElementById('txt-b3').textContent = t.b3;
-    }
-
-    function continueApp() {
-      const val = document.getElementById('storeField').value.trim();
-      alert(val ? `Continuing application for: ${val}` : 'Continuing existing application...');
-    }
-
-    const rail = document.getElementById('swipeRail');
-    const knob = document.getElementById('swipeKnob');
-    const swipeText = document.getElementById('txt-swipe');
-    let isDown = false, startX = 0, currentX = 0;
-
-    const getLimit = () => rail.clientWidth - knob.clientWidth - 10;
-
-    function startSwipe(e) {
-      isDown = true;
-      startX = e.type.includes('mouse') ? e.clientX : e.touches[0].clientX;
-    }
-
-    function moveSwipe(e) {
-      if (!isDown) return;
-      const x = e.type.includes('mouse') ? e.clientX : e.touches[0].clientX;
-      currentX = Math.max(0, Math.min(x - startX, getLimit()));
-      knob.style.transform = `translateX(${currentX}px)`;
-      swipeText.style.opacity = String(Math.max(0, 1 - currentX / getLimit()));
-    }
-
-    function endSwipe() {
-      if (!isDown) return;
-      isDown = false;
-      if (currentX >= getLimit() * 0.85) {
-        knob.style.transform = `translateX(${getLimit()}px)`;
-        const store = encodeURIComponent(document.getElementById('storeField').value.trim());
-        window.location.href = store ? `shop.html?store=${store}` : 'shop.html';
-      } else {
-        knob.style.transform = 'translateX(0px)';
-        swipeText.style.opacity = '1';
-      }
-      currentX = 0;
-    }
-
-    knob.addEventListener('mousedown', startSwipe);
-    window.addEventListener('mousemove', moveSwipe);
-    window.addEventListener('mouseup', endSwipe);
-
-    knob.addEventListener('touchstart', startSwipe, { passive: true });
-    window.addEventListener('touchmove', moveSwipe, { passive: true });
-    window.addEventListener('touchend', endSwipe);
+    clock();
+    setInterval(clock, 30000);
   </script>
 </body>
 </html>
