@@ -94,4 +94,22 @@
     };
   </script>
 </body>
-</html>
+</html><script>
+  const NEXT_PAGE = "Page3.html";
+  let selected = "en";
+
+  document.querySelectorAll(".option").forEach(function (btn) {
+    btn.onclick = function () {
+      document.querySelectorAll(".option").forEach(function (b) {
+        b.classList.remove("selected");
+      });
+      btn.classList.add("selected");
+      selected = btn.dataset.lang;
+    };
+  });
+
+  document.getElementById("continue").onclick = function () {
+    try { localStorage.setItem("lang", selected); } catch (e) {}
+    window.location.href = NEXT_PAGE + "?lang=" + selected;
+  };
+</script>
