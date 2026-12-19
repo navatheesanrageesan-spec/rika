@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Browse Local Favorites</title>
+<style>
+  * { box-sizing:border-box; }
+  body {
+    margin:0; min-height:100vh; background:#fbf6e6;
+    font-family:system-ui, "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif;
+    display:flex; justify-content:center;
+  }
+  .screen { width:100%; max-width:420px; padding:20px; text-align:center; position:relative; }
+  .top { display:flex; justify-content:space-between; align-items:center; }
+  .top button { background:none; border:0; cursor:pointer; }
+  #back { font-size:28px; color:#14532d; }
+  #skip { font-size:1.05rem; color:#777; }
+  .logo { width:170px; margin-top:4px; }
+  .hero { width:100%; max-width:340px; margin:14px auto 0; display:block; }
+  h1 { color:#14532d; font-size:1.7rem; margin:18px 0 8px; }
+  .desc { color:#333; line-height:1.5; margin:0 0 18px; font-size:1.05rem; }
+
+  .dots { display:flex; justify-content:center; gap:8px; margin-bottom:20px; }
+  .dot { width:12px; height:12px; border-radius:50%; background:#ccc; }
+  .dot.active { width:44px; border-radius:999px; background:#1e9a4b; }
+
+  .next {
+    width:100%; padding:16px; border:3px solid #f4b730; border-radius:999px;
+    background:#1e9a4b; color:#fff; font-size:1.2rem; font-weight:700; cursor:pointer;
+  }
+  .footer { color:#666; font-size:.85rem; margin-top:18px; }
+</style>
+</head>
+<body>
+  <div class="screen">
+    <div class="top">
+      <button id="back" aria-label="Back">←</button>
+      <button id="skip">Skip</button>
+    </div>
+
+    <img class="logo" src="1797680489370.png" alt="RIKA Food & Delivery">
+    <img class="hero" src="1797681367753.png" alt="">
+
+    <h1 id="title"></h1>
+    <p class="desc" id="desc"></p>
+
+    <div class="dots">
+      <span class="dot active"></span><span class="dot"></span><span class="dot"></span>
+    </div>
+
+    <button class="next" id="next"></button>
+    <div class="footer">RIKA Food &amp; Delivery • Sri Lanka</div>
+  </div>
+
+  <script>
+    const NEXT_PAGE = "Page4.html";   // அடுத்த பக்கம்
+    const SKIP_PAGE = "home.html";    // Skip அழுத்தினா போற பக்கம்
+
+    const TEXT = {
+      en: {
+        title: "Browse Local Favorites",
+        desc: "Explore the best Sri Lankan dishes and top-rated local restaurants right in your neighborhood.",
+        next: "NEXT →",
+        skip: "Skip"
+      },
+      ta: {
+        title: "உள்ளூர் விருப்பங்களை பாருங்கள்",
+        desc: "உங்கள் பகுதியிலேயே சிறந்த இலங்கை உணவுகளையும், உயர்ந்த மதிப்பீடு பெற்ற உள்ளூர் உணவகங்களையும் கண்டறியுங்கள்.",
+        next: "அடுத்து →",
+        skip: "தவிர்"
+      },
+      si: {
+        title: "ප්‍රාදේශීය ප්‍රියතම ආහාර බලන්න",
+        desc: "ඔබේ අසල ඇති හොඳම ශ්‍රී ලාංකික ආහාර සහ ඉහළ ශ්‍රේණිගත ප්‍රාදේශීය අවන්හල් ගවේෂණය කරන්න.",
+        next: "ඊළඟ →",
+        skip: "මඟ හරින්න"
+      }
+    };
+
+    // மொழி: முதல்ல URL, இல்லன்னா சேமிச்சது, இல்லன்னா English
+    var lang = new URLSearchParams(location.search).get("lang");
+    if (!lang) { try { lang = localStorage.getItem("lang"); } catch (e) {} }
+    if (!TEXT[lang]) lang = "en";
+
+    document.documentElement.lang = lang;
+    document.getElementById("title").textContent = TEXT[lang].title;
+    document.getElementById("desc").textContent  = TEXT[lang].desc;
+    document.getElementById("next").textContent  = TEXT[lang].next;
+    document.getElementById("skip").textContent  = TEXT[lang].skip;
+
+    document.getElementById("back").onclick = function () { history.back(); };
+    document.getElementById("next").onclick = function () {
+      location.href = NEXT_PAGE + "?lang=" + lang;
+    };
+    document.getElementById("skip").onclick = function () {
+      location.href = SKIP_PAGE + "?lang=" + lang;
+    };
+  </script>
+</body>
+</html>
