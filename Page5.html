@@ -6,11 +6,12 @@
 <title>Easy Payment & Secure Checkout</title>
 <style>
   * { box-sizing:border-box; }
-  html, body { height:100%; margin:0; overflow:hidden; }
+  html, body { height:100%; margin:0; }
   body {
     background:#fbf6e6;
     font-family:system-ui, "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif;
     display:flex; justify-content:center;
+    overflow-x:hidden; overflow-y:auto;
   }
   .screen {
     width:100%; max-width:420px; height:100dvh;
@@ -42,8 +43,8 @@
 <body>
   <div class="screen">
     <div class="top">
-      <button id="back" aria-label="Back">←</button>
-      <button id="skip">Skip</button>
+      <button type="button" id="back" aria-label="Back">←</button>
+      <button type="button" id="skip">Skip</button>
     </div>
 
     <div class="hero-wrap">
@@ -57,13 +58,14 @@
       <span class="dot"></span><span class="dot"></span><span class="dot active"></span>
     </div>
 
-    <button class="next" id="next"></button>
+    <button type="button" class="next" id="next"></button>
     <div class="footer">RIKA Food &amp; Delivery • Sri Lanka</div>
   </div>
 
   <script>
     const NEXT_PAGE = "Page6.html";   // GET STARTED அழுத்தினா 6வது பக்கம்
     const SKIP_PAGE = "Page6.html";   // Skip அழுத்தினாலும் 6வது பக்கம்
+    const BACK_PAGE = "Page4.html";   // நேரடியாகத் திறந்தால் பின்செல்ல
 
     const TEXT = {
       en: {
@@ -96,8 +98,19 @@
     document.getElementById("next").textContent  = TEXT[lang].next;
     document.getElementById("skip").textContent  = TEXT[lang].skip;
 
-    document.getElementById("back").onclick = function () { history.back(); };
+    document.getElementById("back").onclick = function () {
+      if (history.length > 1) {
+        history.back();
+      } else {
+        location.href = BACK_PAGE + "?lang=" + lang;
+      }
+    };
     document.getElementById("next").onclick = function () {
       location.href = NEXT_PAGE + "?lang=" + lang;
     };
-    document.getElementById("skip").on
+    document.getElementById("skip").onclick = function () {
+      location.href = SKIP_PAGE + "?lang=" + lang;
+    };
+  </script>
+</body>
+</html>
