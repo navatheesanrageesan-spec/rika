@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fast Delivery & Live Tracking</title>
+<style>
+  * { box-sizing:border-box; }
+  html, body { height:100%; margin:0; overflow:hidden; }
+  body {
+    background:#fbf6e6;
+    font-family:system-ui, "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif;
+    display:flex; justify-content:center;
+  }
+  .screen {
+    width:100%; max-width:420px; height:100dvh;
+    padding:14px 20px 12px; text-align:center;
+    display:flex; flex-direction:column;
+  }
+  .top { display:flex; justify-content:space-between; align-items:center; flex:none; }
+  .top button { background:none; border:0; cursor:pointer; }
+  #back { font-size:28px; color:#14532d; }
+  #skip { font-size:1.05rem; color:#777; }
+
+  .hero-wrap { flex:1; min-height:0; display:flex; align-items:center; justify-content:center; }
+  .hero { max-width:100%; max-height:100%; object-fit:contain; }
+
+  h1 { flex:none; color:#14532d; font-size:clamp(1.25rem, 4.3vw, 1.6rem); margin:8px 0 6px; }
+  .desc { flex:none; color:#333; line-height:1.4; margin:0 0 10px; font-size:clamp(.9rem, 3.4vw, 1.05rem); }
+
+  .dots { flex:none; display:flex; justify-content:center; gap:8px; margin-bottom:12px; }
+  .dot { width:12px; height:12px; border-radius:50%; background:#ccc; }
+  .dot.active { width:44px; border-radius:999px; background:#1e9a4b; }
+
+  .next {
+    flex:none; width:100%; padding:14px; border:3px solid #f4b730; border-radius:999px;
+    background:#1e9a4b; color:#fff; font-size:1.15rem; font-weight:700; cursor:pointer;
+  }
+  .footer { flex:none; color:#666; font-size:.8rem; margin-top:10px; }
+</style>
+</head>
+<body>
+  <div class="screen">
+    <div class="top">
+      <button id="back" aria-label="Back">←</button>
+      <button id="skip">Skip</button>
+    </div>
+
+    <div class="hero-wrap">
+      <img class="hero" src="1797769633966.png" alt="">
+    </div>
+
+    <h1 id="title"></h1>
+    <p class="desc" id="desc"></p>
+
+    <div class="dots">
+      <span class="dot"></span><span class="dot active"></span><span class="dot"></span>
+    </div>
+
+    <button class="next" id="next"></button>
+    <div class="footer">RIKA Food &amp; Delivery • Sri Lanka</div>
+  </div>
+
+  <script>
+    const NEXT_PAGE = "Page5.html";
+    const SKIP_PAGE = "home.html";
+
+    const TEXT = {
+      en: {
+        title: "Fast Delivery & Live Tracking",
+        desc: "Track your delicious hot meals in real-time as they are delivered fresh to your doorstep.",
+        next: "NEXT →",
+        skip: "Skip"
+      },
+      ta: {
+        title: "வேகமான டெலிவரி & நேரலை கண்காணிப்பு",
+        desc: "உங்கள் சுவையான சூடான உணவு புதிதாக வீடு தேடி வரும்போது, அதை நேரலையில் கண்காணியுங்கள்.",
+        next: "அடுத்து →",
+        skip: "தவிர்"
+      },
+      si: {
+        title: "වේගවත් බෙදාහැරීම සහ සජීවී ලුහුබැඳීම",
+        desc: "ඔබේ රසවත් උණුසුම් ආහාර ඔබේ දොරකඩටම නැවුම්ව පැමිණෙන විට ඒවා තත්‍ය කාලීනව ලුහුබඳින්න.",
+        next: "ඊළඟ →",
+        skip: "මඟ හරින්න"
+      }
+    };
+
+    var lang = new URLSearchParams(location.search).get("lang");
+    if (!lang) { try { lang = localStorage.getItem("lang"); } catch (e) {} }
+    if (!TEXT[lang]) lang = "en";
+
+    document.documentElement.lang = lang;
+    document.getElementById("title").textContent = TEXT[lang].title;
+    document.getElementById("desc").textContent  = TEXT[lang].desc;
+    document.getElementById("next").textContent  = TEXT[lang].next;
+    document.getElementById("skip").textContent  = TEXT[lang].skip;
+
+    document.getElementById("back").onclick = function () { history.back(); };
+    document.getElementById("next").onclick = function () {
+      location.href = NEXT_PAGE + "?lang=" + lang;
+    };
+    document.getElementById("skip").onclick = function () {
+      location.href = SKIP_PAGE + "?lang=" + lang;
+    };
+  </script>
+</body>
+</html>
