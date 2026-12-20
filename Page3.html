@@ -63,4 +63,46 @@
 
   <script>
     const NEXT_PAGE = "Page4.html";
-    const SKIP_P
+    const SKIP_PAGE = "Page6.html";
+
+    const TEXT = {
+      en: {
+        title: "Browse Local Favorites",
+        desc: "Explore the best Sri Lankan dishes and top-rated local restaurants right in your neighborhood.",
+        next: "NEXT →",
+        skip: "Skip"
+      },
+      ta: {
+        title: "உள்ளூர் விருப்பங்களை பாருங்கள்",
+        desc: "உங்கள் பகுதியிலேயே சிறந்த இலங்கை உணவுகளையும், உயர்ந்த மதிப்பீடு பெற்ற உள்ளூர் உணவகங்களையும் கண்டறியுங்கள்.",
+        next: "அடுத்து →",
+        skip: "தவிர்"
+      },
+      si: {
+        title: "ප්‍රාදේශීය ප්‍රියතම ආහාර බලන්න",
+        desc: "ඔබේ අසල ඇති හොඳම ශ්‍රී ලාංකික ආහාර සහ ඉහළ ශ්‍රේණිගත ප්‍රාදේශීය අවන්හල් ගවේෂණය කරන්න.",
+        next: "ඊළඟ →",
+        skip: "මඟ හරින්න"
+      }
+    };
+
+    var lang = new URLSearchParams(location.search).get("lang");
+    if (!lang) { try { lang = localStorage.getItem("lang"); } catch (e) {} }
+    if (!TEXT[lang]) lang = "en";
+
+    document.documentElement.lang = lang;
+    document.getElementById("title").textContent = TEXT[lang].title;
+    document.getElementById("desc").textContent  = TEXT[lang].desc;
+    document.getElementById("next").textContent  = TEXT[lang].next;
+    document.getElementById("skip").textContent  = TEXT[lang].skip;
+
+    document.getElementById("back").onclick = function () { history.back(); };
+    document.getElementById("next").onclick = function () {
+      location.href = NEXT_PAGE + "?lang=" + lang;
+    };
+    document.getElementById("skip").onclick = function () {
+      location.href = SKIP_PAGE + "?lang=" + lang;
+    };
+  </script>
+</body>
+</html>
