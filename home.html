@@ -412,5 +412,18 @@
   buildBanners();
   render();
 </script>
-</body>
+</body><script type="module">
+  import { db } from "./firebase-config.js";
+  import { collection, onSnapshot }
+    from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+  onSnapshot(collection(db, "shops"), function (snap) {
+    var list = snap.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); });
+    if (list.length) {
+      SHOPS.length = 0;
+      list.forEach(function (s) { SHOPS.push(s); });
+      render();
+    }
+  });
+</script>
 </html>
