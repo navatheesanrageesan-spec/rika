@@ -6,38 +6,66 @@
 <title>Shop</title>
 <style>
   * { box-sizing:border-box; }
-  body { margin:0; background:#fbf6e6; font-family:system-ui,"Noto Sans Tamil","Noto Sans Sinhala",sans-serif; color:#111; display:flex; justify-content:center; }
-  .app { width:100%; max-width:420px; padding-bottom:30px; }
-  .top { padding:12px 16px; }
-  #back { background:none; border:0; font-size:28px; color:#14532d; cursor:pointer; }
-  .cover { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; background:#f6e9c8; }
-  .cover-ph { width:100%; aspect-ratio:16/9; background:#f6e9c8; display:flex; align-items:center; justify-content:center; font-size:48px; }
-  .info { padding:14px 16px; }
-  h1 { margin:0 0 6px; font-size:1.4rem; color:#14532d; }
-  .meta { margin:0; color:#666; font-size:.9rem; }
-  .fee { margin:6px 0 0; color:#1e9a4b; font-weight:700; font-size:.9rem; }
-  h2 { margin:8px 16px; font-size:1.15rem; }
-  .food { display:flex; gap:12px; align-items:center; background:#fff; border-radius:14px; margin:8px 16px; padding:10px; box-shadow:0 2px 8px rgba(0,0,0,.08); }
-  .food img, .ph { width:64px; height:64px; border-radius:10px; object-fit:cover; background:#f6e9c8; flex:none; display:flex; align-items:center; justify-content:center; font-size:28px; }
-  .food .t { flex:1; }
+  body { margin:0; background:#fbf6e6; font-family:system-ui,"Noto Sans Tamil","Noto Sans Sinhala",sans-serif; color:#1b1b1b; display:flex; justify-content:center; }
+  button { font:inherit; cursor:pointer; }
+  .app { width:100%; max-width:420px; padding-bottom:40px; }
+  .hero { position:relative; }
+  .cover { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:#f0dcb0; }
+  .cover-ph { width:100%; aspect-ratio:4/3; background:#f0dcb0; display:flex; align-items:center; justify-content:center; font-size:64px; }
+  .hero::after { content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(20,40,25,.55), rgba(0,0,0,0) 45%); pointer-events:none; }
+  #back { position:absolute; top:14px; left:14px; z-index:2; width:40px; height:40px; border-radius:50%; border:0; background:rgba(255,255,255,.92); color:#14532d; font-size:22px; }
+  .info { position:relative; margin:-26px 12px 0; background:#fff; border-radius:22px; padding:16px 18px; box-shadow:0 10px 28px rgba(60,40,10,.14); z-index:1; }
+  h1 { margin:0 0 6px; font-size:1.45rem; color:#14532d; line-height:1.2; }
+  .meta { margin:0; color:#6b6b6b; font-size:.9rem; }
+  .star { color:#e8a21a; }
+  .fee { display:inline-block; margin:10px 0 0; padding:4px 12px; border-radius:999px; background:#e3f4e8; color:#17803e; font-weight:700; font-size:.85rem; }
+  .fee.paid { background:#fdeee6; color:#b2461f; }
+  .tools { position:sticky; top:0; z-index:3; background:#fbf6e6; padding:14px 12px 8px; }
+  #q { width:100%; padding:11px 16px; border:1px solid #e6d9bb; border-radius:999px; font-size:1rem; background:#fff; }
+  .chips { display:flex; gap:8px; overflow-x:auto; padding:10px 0 2px; scrollbar-width:none; }
+  .chips::-webkit-scrollbar { display:none; }
+  .chip { flex:none; padding:7px 14px; border-radius:999px; border:1px solid #dccfae; background:#fff; color:#444; font-size:.88rem; font-weight:600; }
+  .chip.on { background:#c4512b; border-color:#c4512b; color:#fff; }
+  h2.cat { margin:18px 16px 4px; font-size:1.1rem; color:#14532d; }
+  .food { display:flex; gap:12px; align-items:center; background:#fff; border-radius:18px; margin:10px 12px; padding:10px; box-shadow:0 3px 12px rgba(60,40,10,.08); cursor:pointer; }
+  .food.out { opacity:.55; }
+  .food img, .ph { width:84px; height:84px; border-radius:14px; object-fit:cover; background:#f0dcb0; flex:none; display:flex; align-items:center; justify-content:center; font-size:30px; }
+  .food .t { flex:1; min-width:0; }
   .food h3 { margin:0 0 4px; font-size:1rem; }
-  .food p { margin:0; font-weight:700; }
-  .empty { text-align:center; color:#666; margin:24px 16px; }
-  .star { color:#f4b730; }
+  .price { display:flex; gap:8px; align-items:baseline; font-weight:800; color:#c4512b; }
+  .price s { color:#999; font-weight:500; font-size:.85rem; }
+  .tags { display:flex; flex-wrap:wrap; gap:5px; margin-top:6px; }
+  .tag { font-size:.72rem; padding:2px 8px; border-radius:999px; background:#f6ead0; color:#6a5420; }
+  .tag.bad { background:#fbe0dd; color:#b3261e; font-weight:700; }
+  .empty { text-align:center; color:#777; margin:30px 16px; }
+  /* detail sheet */
+  #bd { position:fixed; inset:0; background:rgba(0,0,0,.45); z-index:10; display:flex; align-items:flex-end; justify-content:center; }
+  #bd[hidden] { display:none; }
+  .sheet { width:100%; max-width:420px; max-height:88vh; overflow-y:auto; background:#fbf6e6; border-radius:24px 24px 0 0; padding-bottom:24px; }
+  .sheet img.big, .sheet .big-ph { width:100%; aspect-ratio:16/10; object-fit:cover; display:flex; align-items:center; justify-content:center; font-size:54px; background:#f0dcb0; }
+  .sbody { padding:16px 18px 0; }
+  .sbody h2 { margin:0 0 6px; font-size:1.3rem; color:#14532d; }
+  .sbody h4 { margin:18px 0 6px; font-size:.95rem; }
+  .row { display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid #eee2c6; font-size:.95rem; }
+  .row span:last-child { font-weight:700; }
+  #close { display:block; width:calc(100% - 36px); margin:20px 18px 0; padding:13px; border:0; border-radius:14px; background:#c4512b; color:#fff; font-weight:700; }
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="top"><button id="back" type="button" aria-label="Back">←</button></div>
-  <div id="cover"></div>
+  <div class="hero"><button id="back" type="button" aria-label="Back">←</button><div id="cover"></div></div>
   <div class="info">
     <h1 id="name"></h1>
     <p class="meta" id="meta"></p>
-    <p class="fee" id="fee"></p>
+    <span class="fee" id="fee"></span>
   </div>
-  <h2 id="menuTitle"></h2>
+  <div class="tools" id="tools" hidden>
+    <input id="q" type="search" autocomplete="off">
+    <div class="chips" id="chips"></div>
+  </div>
   <div id="menu"></div>
 </div>
+<div id="bd" hidden><div class="sheet" id="sheet"></div></div>
 
 <script type="module">
   import { db } from "./firebase-config.js";
@@ -45,9 +73,9 @@
     from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
   const TEXT = {
-    en: { menu:"Menu", free:"Free Delivery", delivery:"Delivery", min:"min", none:"No items yet", notfound:"Shop not found" },
-    ta: { menu:"மெனு", free:"இலவச டெலிவரி", delivery:"டெலிவரி", min:"நிமி", none:"இன்னும் உணவுகள் இல்லை", notfound:"கடை கிடைக்கவில்லை" },
-    si: { menu:"මෙනුව", free:"නොමිලේ බෙදාහැරීම", delivery:"බෙදාහැරීම", min:"විනාඩි", none:"තවම ආහාර නැත", notfound:"කඩය හමු නොවීය" }
+    en: { free:"Free Delivery", delivery:"Delivery", min:"min", none:"No items yet", notfound:"Shop not found", search:"Search food", all:"All", out:"Out of stock", variants:"Sizes", addons:"Add-ons", fees:"Extra charges", close:"Close", noresult:"Nothing found", other:"Other" },
+    ta: { free:"இலவச டெலிவரி", delivery:"டெலிவரி", min:"நிமி", none:"இன்னும் உணவுகள் இல்லை", notfound:"கடை கிடைக்கவில்லை", search:"உணவைத் தேடுங்கள்", all:"அனைத்தும்", out:"கையிருப்பு இல்லை", variants:"அளவுகள்", addons:"கூடுதல் சேர்க்கைகள்", fees:"கூடுதல் கட்டணங்கள்", close:"மூடு", noresult:"எதுவும் கிடைக்கவில்லை", other:"மற்றவை" },
+    si: { free:"නොමිලේ බෙදාහැරීම", delivery:"බෙදාහැරීම", min:"විනාඩි", none:"තවම ආහාර නැත", notfound:"කඩය හමු නොවීය", search:"ආහාර සොයන්න", all:"සියල්ල", out:"තොග නැත", variants:"ප්‍රමාණ", addons:"අමතර", fees:"අමතර ගාස්තු", close:"වසන්න", noresult:"කිසිවක් නැත", other:"වෙනත්" }
   };
 
   const params = new URLSearchParams(location.search);
@@ -57,8 +85,12 @@
   if (!TEXT[lang]) lang = "en";
   const t = TEXT[lang];
   document.documentElement.lang = lang;
+  $q().placeholder = t.search;
+  function $q() { return document.getElementById("q"); }
 
   const $ = x => document.getElementById(x);
+  const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  let S = null, catSel = "", query = "";
 
   $("back").onclick = () => {
     if (history.length > 1) history.back();
@@ -66,8 +98,7 @@
   };
 
   function picture(src, cls, phCls) {
-    const ph = document.createElement("div");
-    ph.className = phCls; ph.textContent = "🍽️";
+    const ph = mk("div", phCls, "🍽️");
     if (!src) return ph;
     const im = document.createElement("img");
     im.className = cls; im.src = src; im.alt = "";
@@ -75,52 +106,110 @@
     return im;
   }
 
-  function render(s) {
+  const isOut = f => f.inStock === false || f.stock === 0;
+  const rs = n => "Rs. " + n;
+  const tagsOf = f => [...(f.meals || []), ...(f.tags || [])];
+
+  function priceEl(f) {
+    const p = mk("div", "price");
+    if (f.offer > 0) { p.append(mk("span", "", rs(f.offer)), mk("s", "", rs(f.price))); }
+    else p.append(mk("span", "", rs(f.price)));
+    return p;
+  }
+
+  function header(s) {
     document.title = s.name;
     $("name").textContent = s.name;
-
     const meta = $("meta"); meta.textContent = "";
-    if (s.rating) {
-      const st = document.createElement("span"); st.className = "star"; st.textContent = "★ ";
-      meta.appendChild(st);
-    }
+    if (s.rating) meta.appendChild(mk("span", "star", "★ "));
     const parts = [];
     if (s.rating) parts.push(Number(s.rating).toFixed(1));
     if (s.time) parts.push(s.time + " " + t.min);
     if (s.km) parts.push(Number(s.km).toFixed(1) + " km");
     meta.appendChild(document.createTextNode(parts.join(" • ")));
-
-    $("fee").textContent = s.fee > 0 ? t.delivery + ": LKR " + s.fee : t.free;
-
+    const fee = $("fee");
+    fee.textContent = s.fee > 0 ? t.delivery + ": LKR " + s.fee : t.free;
+    fee.className = "fee" + (s.fee > 0 ? " paid" : "");
     const cover = $("cover"); cover.innerHTML = "";
     cover.appendChild(picture(s.img, "cover", "cover-ph"));
-
-    $("menuTitle").textContent = t.menu;
-    const box = $("menu"); box.innerHTML = "";
-    const items = s.menu || [];
-    if (!items.length) {
-      const e = document.createElement("div"); e.className = "empty"; e.textContent = t.none;
-      box.appendChild(e);
-      return;
-    }
-    items.forEach(f => {
-      const d = document.createElement("div"); d.className = "food";
-      d.appendChild(picture(f.img, "", "ph"));
-      const tx = document.createElement("div"); tx.className = "t";
-      const h = document.createElement("h3"); h.textContent = f.name;
-      const p = document.createElement("p"); p.textContent = "LKR " + f.price;
-      tx.append(h, p);
-      d.appendChild(tx);
-      box.appendChild(d);
-    });
   }
+
+  function renderMenu() {
+    const items = S.menu || [], box = $("menu");
+    box.innerHTML = "";
+    $("tools").hidden = !items.length;
+    if (!items.length) { box.appendChild(mk("div", "empty", t.none)); return; }
+
+    const cats = [];
+    items.forEach(f => { const c = f.cat || t.other; if (!cats.includes(c)) cats.push(c); });
+    if (catSel && !cats.includes(catSel)) catSel = "";
+    const chips = $("chips"); chips.innerHTML = "";
+    [["", t.all], ...cats.map(c => [c, c])].forEach(([v, label]) => {
+      const b = mk("button", "chip" + (catSel === v ? " on" : ""), label); b.type = "button";
+      b.onclick = () => { catSel = v; renderMenu(); };
+      chips.appendChild(b);
+    });
+
+    const q = query.trim().toLowerCase();
+    let shown = 0;
+    cats.filter(c => !catSel || c === catSel).forEach(c => {
+      const list = items.filter(f => (f.cat || t.other) === c && (!q || (f.name || "").toLowerCase().includes(q)));
+      if (!list.length) return;
+      box.appendChild(mk("h2", "cat", c));
+      list.forEach(f => { shown++; box.appendChild(card(f)); });
+    });
+    if (!shown) box.appendChild(mk("div", "empty", t.noresult));
+  }
+
+  function card(f) {
+    const d = mk("div", "food" + (isOut(f) ? " out" : ""));
+    d.appendChild(picture(f.img, "", "ph"));
+    const tx = mk("div", "t");
+    tx.append(mk("h3", "", f.name), priceEl(f));
+    const tg = mk("div", "tags");
+    if (isOut(f)) tg.appendChild(mk("span", "tag bad", t.out));
+    tagsOf(f).forEach(x => tg.appendChild(mk("span", "tag", x)));
+    if (tg.children.length) tx.appendChild(tg);
+    d.appendChild(tx);
+    d.onclick = () => openSheet(f);
+    return d;
+  }
+
+  function section(title, rows) {
+    const w = mk("div");
+    w.appendChild(mk("h4", "", title));
+    rows.forEach(([a, b]) => { const r = mk("div", "row"); r.append(mk("span", "", a), mk("span", "", b)); w.appendChild(r); });
+    return w;
+  }
+
+  function openSheet(f) {
+    const sh = $("sheet"); sh.innerHTML = "";
+    sh.appendChild(picture(f.img, "big", "big-ph"));
+    const b = mk("div", "sbody");
+    b.append(mk("h2", "", f.name), priceEl(f));
+    const tg = mk("div", "tags");
+    if (isOut(f)) tg.appendChild(mk("span", "tag bad", t.out));
+    tagsOf(f).forEach(x => tg.appendChild(mk("span", "tag", x)));
+    if (tg.children.length) b.appendChild(tg);
+    const extra = p => p > 0 ? "+ " + rs(p) : "—";
+    if ((f.variants || []).length) b.appendChild(section(t.variants, f.variants.map(v => [v.n, extra(v.p)])));
+    if ((f.addons || []).length) b.appendChild(section(t.addons, f.addons.map(v => [v.n, extra(v.p)])));
+    if ((f.fees || []).length) b.appendChild(section(t.fees, f.fees.map(v => [v.n, v.t === "%" ? v.p + "%" : rs(v.p)])));
+    sh.appendChild(b);
+    const c = mk("button", "", t.close); c.id = "close"; c.type = "button"; c.onclick = closeSheet;
+    sh.appendChild(c);
+    $("bd").hidden = false; document.body.style.overflow = "hidden";
+  }
+  function closeSheet() { $("bd").hidden = true; document.body.style.overflow = ""; }
+  $("bd").onclick = e => { if (e.target === $("bd")) closeSheet(); };
+  $("q").oninput = () => { query = $("q").value; if (S) renderMenu(); };
 
   if (!id) {
     $("name").textContent = t.notfound;
   } else {
     onSnapshot(doc(db, "shops", id), snap => {
       if (!snap.exists()) { $("name").textContent = t.notfound; return; }
-      render(snap.data());
+      S = snap.data(); header(S); renderMenu();
     }, err => { $("name").textContent = "Error: " + err.message; });
   }
 </script>
