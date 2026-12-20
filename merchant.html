@@ -6,7 +6,7 @@
 <title>RIKA Merchant</title>
 <style>
   * { box-sizing:border-box; }
-  body { margin:0; background:#fbf6e6; font-family:system-ui,sans-serif; color:#111; display:flex; justify-content:center; }
+  body { margin:0; background:#fbf6e6; font-family:system-ui,"Noto Sans Tamil",sans-serif; color:#111; display:flex; justify-content:center; }
   .app { width:100%; max-width:480px; padding:16px; }
   h1 { color:#14532d; font-size:1.3rem; margin:0 0 12px; }
   h2 { font-size:1.05rem; margin:18px 0 8px; }
@@ -15,10 +15,49 @@
   button { width:100%; padding:12px; margin:4px 0; border:0; border-radius:10px; background:#1e9a4b; color:#fff; font-size:1rem; font-weight:700; }
   button.red { background:#c62828; }
   .item { display:flex; gap:8px; align-items:center; background:#fff; border-radius:10px; padding:8px; margin-bottom:6px; }
-  .item b { flex:1; font-weight:600; }
-  .item input { width:90px; margin:0; padding:6px; }
+  .item .nm { flex:1; font-weight:600; min-width:0; }
+  .item small { display:block; color:#777; font-weight:400; }
   .item button { width:auto; margin:0; padding:6px 10px; }
+  .item button.ed { background:#c4512b; }
+  .badge { font-size:.7rem; border-radius:6px; padding:1px 6px; color:#fff; background:#e08a00; margin-left:4px; }
+  .badge.out { background:#c62828; }
   .msg { color:#1e9a4b; min-height:1.2em; margin-top:6px; }
+
+  /* Add Item screen */
+  #sheet { position:fixed; inset:0; z-index:20; background:#fbf6e6; display:flex; flex-direction:column; align-items:center; }
+  #sheet[hidden] { display:none; }
+  .sh-in { width:100%; max-width:480px; height:100%; display:flex; flex-direction:column; }
+  .sh-top { display:flex; align-items:center; justify-content:space-between; padding:14px 16px; background:#fff; border-bottom:1px solid #eadfc9; }
+  .sh-top b { font-size:1.1rem; }
+  .sh-top button { width:auto; margin:0; padding:4px 8px; background:none; color:#c4512b; font-weight:600; }
+  .sh-body { flex:1; overflow-y:auto; padding:16px 16px 24px; }
+  .sh-body input, .sh-body select { border-color:#e2d6bd; }
+  .sh-body label, .sh-body h3 { display:block; font-size:.95rem; font-weight:700; color:#111; margin:6px 0 0; }
+  .sh-body h3 { margin:0; }
+  .photo { position:relative; border:2px dashed #e0b9a6; border-radius:16px; background:#fffaf0; height:150px; display:flex; align-items:center; justify-content:center; text-align:center; overflow:hidden; margin-bottom:8px; }
+  .photo small { display:block; color:#777; }
+  .photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .row2 { display:flex; gap:12px; } .row2 > div { flex:1; min-width:0; }
+  .pre { display:flex; } .pre span { padding:10px; margin:4px 0 10px; background:#f3e7d0; border:1px solid #e2d6bd; border-right:0; border-radius:10px 0 0 10px; } .pre input { border-radius:0 10px 10px 0; }
+  .hd { display:flex; align-items:center; justify-content:space-between; margin:10px 0 6px; }
+  .soft, .chip { width:auto; margin:0; padding:6px 12px; border-radius:999px; background:#fde8de; color:#c4512b; border:1px solid #f1c4b0; font-size:.85rem; font-weight:600; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px; }
+  .chip { background:#fff7e8; color:#333; border-color:#d9c9a8; }
+  .chip.on { background:#fde8de; color:#c4512b; border-color:#c4512b; }
+  .lr { display:flex; gap:6px; align-items:center; } .lr input { margin:0 0 6px; padding:8px; } .lr input:first-child { flex:2; } .lr select { width:64px; margin:0 0 6px; padding:8px; }
+  .lr .x { width:auto; margin:0 0 6px; padding:6px 10px; background:#c62828; }
+  .dd { position:relative; } .ddl { position:absolute; left:0; right:0; top:100%; margin-top:-6px; max-height:220px; overflow-y:auto; background:#fff; border:1px solid #e2d6bd; border-radius:10px; z-index:5; box-shadow:0 8px 20px rgba(0,0,0,.12); }
+  .ddl div { padding:10px 12px; } .ddl div:hover, .ddl div.sel { background:#fde8de; }
+  .stk { display:flex; align-items:center; justify-content:space-between; margin:6px 0; } .stk > span { font-weight:700; }
+  .step { display:flex; border:1px solid #e2d6bd; border-radius:10px; background:#fff; overflow:hidden; width:150px; }
+  .step button { width:44px; margin:0; border-radius:0; background:#f3e7d0; color:#333; padding:8px; } .step input { margin:0; border:0; text-align:center; border-radius:0; padding:8px; }
+  .stk > input { width:80px; margin:0; }
+  .sw { width:50px; height:30px; padding:0; margin:0; border-radius:999px; background:#bbb; position:relative; transition:background .2s; }
+  .sw::after { content:""; position:absolute; top:3px; left:3px; width:24px; height:24px; border-radius:50%; background:#fff; transition:left .2s; }
+  .sw.on { background:#1e9a4b; } .sw.on::after { left:23px; }
+  .sh-foot { padding:12px 16px; background:#fff; border-top:1px solid #eadfc9; }
+  .sh-foot button { margin:0; background:#c4512b; padding:14px; font-size:1.05rem; }
+  .err { color:#c62828; min-height:1.2em; font-size:.85rem; margin-bottom:6px; }
 </style>
 </head>
 <body>
@@ -43,12 +82,7 @@
 
     <h2>Menu</h2>
     <div id="menu"></div>
-
-    <h2>Add food</h2>
-    <input id="fName" placeholder="Food name">
-    <input id="fPrice" type="number" placeholder="Price (LKR)">
-    <input id="fImg" placeholder="Image file (optional)">
-    <button id="addFood" type="button">+ Add food</button>
+    <button id="addFood" type="button">+ Add item</button>
 
     <h2>Save</h2>
     <button id="save" type="button">Save shop</button>
@@ -57,14 +91,78 @@
   <div class="msg" id="msg"></div>
 </div>
 
+<div id="sheet" hidden>
+ <div class="sh-in">
+  <div class="sh-top"><button id="shBack" type="button" aria-label="Back">‹</button><b id="shTitle">Add Item</b><button id="shCancel" type="button">Cancel</button></div>
+  <div class="sh-body">
+    <div class="photo" id="photo"><div id="ph"><div style="font-size:34px">📷</div><b>Add Food Photo</b><small>Image file name or link below</small></div><img id="pv" alt="" hidden></div>
+    <input id="iImg" placeholder="e.g. images/kottu.jpg or https://…">
+
+    <label>Item Name</label>
+    <input id="iName" placeholder="e.g., Spicy Chicken Kottu">
+
+    <label>Category</label>
+    <div class="dd"><input id="iCat" placeholder="Search category…" autocomplete="off"><div id="catList" class="ddl" hidden></div></div>
+
+    <div class="row2">
+      <div><label>Base Price</label><div class="pre"><span>Rs.</span><input id="iPrice" type="number" inputmode="decimal" placeholder="850"></div></div>
+      <div><label>Offer Price (Optional)</label><div class="pre"><span>Rs.</span><input id="iOffer" type="number" inputmode="decimal" placeholder="750"></div></div>
+    </div>
+
+    <div class="hd"><h3>Variants</h3><button class="soft" type="button" data-add="variants">+ Add Variant</button></div>
+    <div id="vRows"></div><div id="vChips" class="chips"></div>
+
+    <div class="hd"><h3>Add-ons</h3><button class="soft" type="button" data-add="addons">+ Add New</button></div>
+    <div id="aRows"></div><div id="aChips" class="chips"></div>
+
+    <div class="hd"><h3>Fees &amp; Charges</h3><button class="soft" type="button" data-add="fees">+ Add Fee</button></div>
+    <div id="fRows"></div><div id="fChips" class="chips"></div>
+
+    <div class="stk"><span>Stock Quantity</span><div class="step"><button type="button" id="stM">−</button><input id="iStock" type="number" inputmode="numeric"><button type="button" id="stP">+</button></div></div>
+    <div class="stk"><span>Low Stock Alert</span><input id="iLow" type="number" inputmode="numeric"></div>
+    <div class="stk"><span>In Stock</span><button class="sw" id="iIn" type="button" aria-label="In stock"></button></div>
+
+    <div class="hd"><h3>Meal Time</h3></div><div id="mChips" class="chips"></div>
+    <div class="hd"><h3>Diet &amp; Spice</h3></div><div id="tChips" class="chips"></div>
+    <div class="lr"><input id="newTag" placeholder="New tag (e.g. Vegan)"><button class="soft" type="button" id="addTag" style="margin:0 0 6px">+ Add</button></div>
+  </div>
+  <div class="sh-foot"><div class="err" id="shErr"></div><button id="shSave" type="button">Save Item</button></div>
+ </div>
+</div>
+
 <script type="module">
   import { db } from "./firebase-config.js";
   import { collection, doc, setDoc, deleteDoc, onSnapshot }
     from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
   const $ = id => document.getElementById(id);
-  let shops = [];
-  let cur = null;
+  const el = (tag, cls) => { const e = document.createElement(tag); if (cls) e.className = cls; if (tag === "button") e.type = "button"; return e; };
+  let shops = [], cur = null, it = null, editIdx = -1;
+
+  const CATS = ["Kottu","Rice & Curry","Fried Rice","Burger","Submarine","Beverages & Juice","Dessert","Vegetarian","Seafood","Short Eats","Healthy Food","Hoppers & String Hoppers","Lamprais & Packets","Biriyani","Noodles & Pasta","Breakfast Specials","Family Combos & Feast Boxes","Street Food & Devilled","Sides & Extras","Hot Beverages (Tea & Coffee)","Bakery & Pastries","Kids Meals","Late Night Cravings"];
+  const VARS = ["Regular","Large","Family Pack","Small","Medium","Half","Full","Mini","Jumbo","Single","Double","Combo"];
+  const ADD_DEF = ["Extra Cheese","Fried Egg","Spicy Sambal","Papadum","Extra Portion","Extra Sauce"];
+  const ADD = {
+    "Kottu": ["Extra Cheese","Fried Egg","Boiled Egg","Extra Chicken","Extra Vegetables","Spicy Sambal","Gravy / Curry Sauce","Papadum","Chilli Flakes","Extra Portion"],
+    "Rice & Curry": ["Extra Curry","Fried Egg","Papadum","Spicy Sambal","Extra Rice","Fish Curry","Chicken Curry"],
+    "Fried Rice": ["Fried Egg","Extra Chicken","Extra Prawns","Chilli Paste","Gravy"],
+    "Burger": ["Extra Cheese","Extra Patty","Bacon","Fried Egg","Fries","Extra Sauce"],
+    "Submarine": ["Extra Cheese","Extra Chicken","Jalapeños","Extra Sauce","Fries"],
+    "Beverages & Juice": ["Extra Ice","Less Sugar","Extra Shot","Whipped Cream","Straw & Cup"],
+    "Dessert": ["Extra Ice Cream","Chocolate Sauce","Nuts","Whipped Cream"],
+    "Biriyani": ["Extra Raita","Boiled Egg","Extra Chicken","Salad","Papadum"],
+    "Noodles & Pasta": ["Fried Egg","Extra Chicken","Extra Cheese","Chilli Flakes"],
+    "Hoppers & String Hoppers": ["Egg Hopper","Spicy Sambal","Coconut Sambal","Extra Gravy","Pol Roti"]
+  };
+  const FEES = [["Handling Fee","Rs"],["Packaging Fee","Rs"],["Tax (VAT)","%"],["Service Charge","%"],["Delivery Surcharge","Rs"],["Container Charge","Rs"]];
+  const MEALS = ["Breakfast","Lunch","Dinner","All Day"];
+  const TAGS = ["Spicy","Vegetarian","Halal","Gluten-Free"];
+
+  const LISTS = {
+    variants: { rows:"vRows", chips:"vChips", typed:false, pre: () => VARS.map(n => [n,"Rs"]) },
+    addons:   { rows:"aRows", chips:"aChips", typed:false, pre: () => (ADD[it.cat] || ADD_DEF).map(n => [n,"Rs"]) },
+    fees:     { rows:"fRows", chips:"fChips", typed:true,  pre: () => FEES }
+  };
 
   function msg(t) { $("msg").textContent = t; }
 
@@ -98,17 +196,139 @@
     const box = $("menu");
     box.innerHTML = "";
     cur.menu.forEach((f, i) => {
-      const d = document.createElement("div"); d.className = "item";
-      const n = document.createElement("b"); n.textContent = f.name;
-      const p = document.createElement("input"); p.type = "number"; p.value = f.price;
-      p.onchange = () => { f.price = Number(p.value) || 0; };
-      const x = document.createElement("button"); x.type = "button"; x.className = "red"; x.textContent = "✕";
-      x.onclick = () => { cur.menu.splice(i, 1); renderMenu(); };
-      d.append(n, p, x);
+      const d = el("div", "item");
+      const n = el("div", "nm");
+      n.textContent = f.name;
+      if (f.stock === 0 || f.inStock === false) { const b = el("span", "badge out"); b.textContent = "Out"; n.appendChild(b); }
+      else if (f.stock != null && f.low != null && f.stock <= f.low) { const b = el("span", "badge"); b.textContent = "Low"; n.appendChild(b); }
+      const sm = el("small");
+      sm.textContent = [f.cat, f.offer > 0 ? "Rs. " + f.offer + " (was " + f.price + ")" : "Rs. " + f.price].filter(Boolean).join(" • ");
+      n.appendChild(sm);
+      const e = el("button", "ed"); e.textContent = "Edit"; e.onclick = () => openSheet(i);
+      const x = el("button", "red"); x.textContent = "✕";
+      x.onclick = () => { if (confirm("Remove this item?")) { cur.menu.splice(i, 1); renderMenu(); msg("Removed. Press Save shop to store it."); } };
+      d.append(n, e, x);
       box.appendChild(d);
     });
   }
 
+  /* ---------- Add Item screen ---------- */
+  function renderList(k) {
+    const c = LISTS[k], box = $(c.rows), ch = $(c.chips);
+    box.innerHTML = ""; ch.innerHTML = "";
+    it[k].forEach((r, i) => {
+      const d = el("div", "lr");
+      const n = el("input"); n.value = r.n; n.placeholder = "Name"; n.oninput = () => { r.n = n.value; };
+      const p = el("input"); p.type = "number"; p.value = r.p; p.placeholder = "Rs."; p.oninput = () => { r.p = Number(p.value) || 0; };
+      d.append(n, p);
+      if (c.typed) {
+        const s = el("select"); ["Rs","%"].forEach(o => s.add(new Option(o, o))); s.value = r.t || "Rs"; s.onchange = () => { r.t = s.value; }; d.appendChild(s);
+      }
+      const x = el("button", "x"); x.textContent = "✕"; x.onclick = () => { it[k].splice(i, 1); renderList(k); };
+      d.appendChild(x); box.appendChild(d);
+    });
+    c.pre().filter(([n]) => !it[k].some(r => r.n === n)).forEach(([n, t]) => {
+      const b = el("button", "chip"); b.textContent = "+ " + n;
+      b.onclick = () => { it[k].push({ n, p: 0, t }); renderList(k); };
+      ch.appendChild(b);
+    });
+  }
+
+  function renderChips(key, boxId, opts) {
+    const box = $(boxId); box.innerHTML = "";
+    opts.forEach(o => {
+      const on = it[key].includes(o);
+      const b = el("button", "chip" + (on ? " on" : "")); b.textContent = (on ? "✓ " : "") + o;
+      b.onclick = () => { it[key] = on ? it[key].filter(x => x !== o) : [...it[key], o]; renderChips(key, boxId, opts); };
+      box.appendChild(b);
+    });
+  }
+  const tagOpts = () => [...TAGS, ...it.tags.filter(t => !TAGS.includes(t))];
+
+  function setStock(v) {
+    it.stock = Math.max(0, Math.floor(Number(v) || 0));
+    $("iStock").value = it.stock;
+    if (it.stock === 0) setIn(false);
+  }
+  function setIn(v) { it.inStock = v; $("iIn").classList.toggle("on", v); }
+
+  function setPreview() {
+    const v = $("iImg").value.trim(), pv = $("pv");
+    if (!v) { pv.hidden = true; return; }
+    pv.onload = () => { pv.hidden = false; }; pv.onerror = () => { pv.hidden = true; };
+    pv.src = v;
+  }
+
+  function showCats() {
+    const q = $("iCat").value.trim().toLowerCase(), box = $("catList");
+    box.innerHTML = "";
+    const list = CATS.filter(c => c.toLowerCase().includes(q));
+    list.forEach(c => {
+      const d = el("div", c === it.cat ? "sel" : ""); d.textContent = c;
+      d.onmousedown = e => { e.preventDefault(); pickCat(c); };
+      box.appendChild(d);
+    });
+    box.hidden = !list.length;
+  }
+  function pickCat(c) { it.cat = c; $("iCat").value = c; $("catList").hidden = true; renderList("addons"); }
+
+  function openSheet(i) {
+    editIdx = i;
+    const base = { name:"", img:"", cat:"", price:"", offer:"", variants:[], addons:[], fees:[], stock:25, low:5, inStock:true, meals:[], tags:[] };
+    it = Object.assign(base, i >= 0 ? JSON.parse(JSON.stringify(cur.menu[i])) : {});
+    $("shTitle").textContent = i >= 0 ? "Edit Item" : "Add Item";
+    $("iImg").value = it.img || ""; $("iName").value = it.name; $("iCat").value = it.cat;
+    $("iPrice").value = it.price; $("iOffer").value = it.offer > 0 ? it.offer : "";
+    $("iLow").value = it.low; $("shErr").textContent = "";
+    setStock(it.stock); setIn(it.inStock !== false && it.stock > 0);
+    setPreview();
+    Object.keys(LISTS).forEach(renderList);
+    renderChips("meals", "mChips", MEALS); renderChips("tags", "tChips", tagOpts());
+    $("sheet").hidden = false; document.body.style.overflow = "hidden";
+    $("sheet").querySelector(".sh-body").scrollTop = 0;
+  }
+  function closeSheet() { $("sheet").hidden = true; document.body.style.overflow = ""; }
+
+  $("addFood").onclick = () => openSheet(-1);
+  $("shBack").onclick = $("shCancel").onclick = closeSheet;
+  $("photo").onclick = () => $("iImg").focus();
+  $("iImg").oninput = setPreview;
+  $("iCat").onfocus = $("iCat").oninput = () => { it.cat = ""; showCats(); };
+  $("iCat").onblur = () => { $("catList").hidden = true; const m = CATS.find(c => c.toLowerCase() === $("iCat").value.trim().toLowerCase()); if (m) pickCat(m); };
+  document.querySelectorAll("[data-add]").forEach(b => b.onclick = () => { const k = b.dataset.add; it[k].push({ n:"", p:0, t:"Rs" }); renderList(k); });
+  $("stM").onclick = () => setStock(it.stock - 1);
+  $("stP").onclick = () => { setStock(it.stock + 1); if (it.stock > 0) setIn(true); };
+  $("iStock").onchange = () => { setStock($("iStock").value); if (it.stock > 0) setIn(true); };
+  $("iIn").onclick = () => { if (!it.inStock && it.stock === 0) setStock(1); setIn(!it.inStock); };
+  $("addTag").onclick = () => {
+    const t = $("newTag").value.trim();
+    if (t && !tagOpts().includes(t)) it.tags.push(t);
+    else if (t && !it.tags.includes(t)) it.tags.push(t);
+    $("newTag").value = ""; renderChips("tags", "tChips", tagOpts());
+  };
+
+  $("shSave").onclick = async () => {
+    const err = t => { $("shErr").textContent = t; };
+    const name = $("iName").value.trim(), cat = $("iCat").value.trim();
+    const price = Number($("iPrice").value), offer = Number($("iOffer").value) || 0;
+    if (!name) return err("Enter the item name");
+    if (!cat) return err("Choose a category");
+    if (!(price > 0)) return err("Enter the base price");
+    if (offer && offer >= price) return err("Offer price must be lower than the base price");
+    const clean = k => it[k].filter(r => r.n.trim()).map(r => ({ n: r.n.trim(), p: Number(r.p) || 0, ...(k === "fees" ? { t: r.t || "Rs" } : {}) }));
+    const item = {
+      id: it.id || cur.id + "_f" + Date.now(),
+      name, cat, price, offer, img: $("iImg").value.trim(),
+      variants: clean("variants"), addons: clean("addons"), fees: clean("fees"),
+      stock: it.stock, low: Math.max(0, Math.floor(Number($("iLow").value) || 0)),
+      inStock: it.stock > 0 && it.inStock, meals: it.meals, tags: it.tags
+    };
+    if (editIdx >= 0) cur.menu[editIdx] = item; else cur.menu.push(item);
+    renderMenu(); closeSheet();
+    await doSave();
+  };
+
+  /* ---------- shop ---------- */
   $("shopSel").onchange = () => {
     const s = shops.find(x => x.id === $("shopSel").value);
     load(s ? JSON.parse(JSON.stringify(s)) : null);
@@ -121,19 +341,9 @@
     msg("");
   };
 
-  $("addFood").onclick = () => {
-    const name = $("fName").value.trim();
-    const price = Number($("fPrice").value);
-    if (!name || !(price > 0)) { msg("Enter food name and price"); return; }
-    cur.menu.push({ id: cur.id + "_f" + Date.now(), name: name, price: price, img: $("fImg").value.trim() });
-    $("fName").value = ""; $("fPrice").value = ""; $("fImg").value = "";
-    renderMenu();
-    msg("Food added. Press Save shop to store it.");
-  };
-
-  $("save").onclick = async () => {
+  async function doSave() {
     cur.name = $("name").value.trim();
-    if (!cur.name) { msg("Enter shop name"); return; }
+    if (!cur.name) { msg("Enter shop name, then press Save shop"); return; }
     cur.img  = $("img").value.trim();
     cur.fee  = Number($("fee").value) || 0;
     cur.time = $("time").value.trim();
@@ -143,7 +353,8 @@
       await setDoc(doc(db, "shops", id), data);
       msg("Saved ✔");
     } catch (e) { msg("Error: " + e.message); }
-  };
+  }
+  $("save").onclick = doSave;
 
   $("del").onclick = async () => {
     if (!confirm("Delete this shop?")) return;
