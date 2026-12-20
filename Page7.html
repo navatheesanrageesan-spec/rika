@@ -6,11 +6,12 @@
 <title>Create Account</title>
 <style>
   * { box-sizing:border-box; }
-  html, body { height:100%; margin:0; overflow:hidden; }
+  html, body { height:100%; margin:0; }
   body {
     background:#fdfcf6;
     font-family:system-ui, "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif;
     display:flex; justify-content:center;
+    overflow-x:hidden; overflow-y:auto;
   }
   .screen {
     width:100%; max-width:420px; height:100dvh;
@@ -65,7 +66,7 @@
 <body>
   <div class="screen">
     <div class="top">
-      <button id="back" aria-label="Back">←</button>
+      <button type="button" id="back" aria-label="Back">←</button>
       <select id="langSel">
         <option value="en">EN</option>
         <option value="ta">TA</option>
@@ -79,7 +80,7 @@
 
     <div class="field">
       <div style="flex:1">
-        <label id="nameLabel"></label>
+        <label id="nameLabel" for="name"></label>
         <input id="name" type="text" autocomplete="name">
       </div>
     </div>
@@ -87,7 +88,7 @@
     <div class="field">
       <span class="code">+94</span>
       <div style="flex:1">
-        <label id="mobileLabel"></label>
+        <label id="mobileLabel" for="phone"></label>
         <input id="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="77 123 4567">
       </div>
     </div>
@@ -95,4 +96,175 @@
     <div id="otpBlock">
       <div class="otp-title" id="otpTitle"></div>
       <div class="otp" id="otpBoxes">
-        <input maxlength="1" inputmo
+        <input maxlength="1" inputmode="numeric" autocomplete="one-time-code">
+        <input maxlength="1" inputmode="numeric">
+        <input maxlength="1" inputmode="numeric">
+        <input maxlength="1" inputmode="numeric">
+      </div>
+      <div class="resend" id="resend"></div>
+    </div>
+
+    <div class="msg" id="msg"></div>
+
+    <button type="button" class="create" id="create"></button>
+
+    <div class="or" id="orText"></div>
+    <div class="social">
+      <button type="button" id="google">Google</button>
+      <button type="button" id="facebook">Facebook</button>
+    </div>
+
+    <div class="have"><span id="haveText"></span> <a id="loginLink" href="#"></a></div>
+  </div>
+
+  <script>
+    const HOME_PAGE  = "home.html";   // Create Account அழுத்தினா இங்கே போகும்
+    const BACK_PAGE  = "Page5.html";  // நேரடியாகத் திறந்தால் Back இங்கே போகும்
+    const LOGIN_PAGE = "home.html";   // "ஏற்கனவே கணக்கு உள்ளதா" இணைப்பு (தேவையானால் மாற்றுங்கள்)
+
+    const TEXT = {
+      en: {
+        name: "Full name", mobile: "Mobile number",
+        otpTitle: "Enter the 4-digit OTP",
+        resendIn: "Resend OTP in {s}s", resend: "Resend OTP", sent: "OTP sent",
+        create: "CREATE ACCOUNT", or: "or continue with",
+        have: "Already have an account?", login: "Log in",
+        errName: "Please enter your name",
+        errPhone: "Enter a valid mobile number",
+        errOtp: "Enter the 4-digit OTP"
+      },
+      ta: {
+        name: "முழு பெயர்", mobile: "மொபைல் எண்",
+        otpTitle: "4 இலக்க OTP-ஐ உள்ளிடுங்கள்",
+        resendIn: "{s} விநாடியில் OTP மீண்டும் அனுப்பலாம்", resend: "OTP மீண்டும் அனுப்பு", sent: "OTP அனுப்பப்பட்டது",
+        create: "கணக்கை உருவாக்கு", or: "அல்லது இதன் மூலம் தொடரவும்",
+        have: "ஏற்கனவே கணக்கு உள்ளதா?", login: "உள்நுழை",
+        errName: "உங்கள் பெயரை உள்ளிடுங்கள்",
+        errPhone: "சரியான மொபைல் எண்ணை உள்ளிடுங்கள்",
+        errOtp: "4 இலக்க OTP-ஐ உள்ளிடுங்கள்"
+      },
+      si: {
+        name: "සම්පූර්ණ නම", mobile: "ජංගම දුරකථන අංකය",
+        otpTitle: "ඉලක්කම් 4 OTP කේතය ඇතුළත් කරන්න",
+        resendIn: "තත්පර {s}කින් OTP නැවත යවන්න", resend: "OTP නැවත යවන්න", sent: "OTP යවන ලදී",
+        create: "ගිණුම සාදන්න", or: "හෝ මෙයින් ඉදිරියට යන්න",
+        have: "දැනටමත් ගිණුමක් තිබේද?", login: "ඇතුල් වන්න",
+        errName: "ඔබේ නම ඇතුළත් කරන්න",
+        errPhone: "වලංගු ජංගම අංකයක් ඇතුළත් කරන්න",
+        errOtp: "ඉලක්කම් 4 OTP කේතය ඇතුළත් කරන්න"
+      }
+    };
+
+    var lang = new URLSearchParams(location.search).get("lang");
+    if (!lang) { try { lang = localStorage.getItem("lang"); } catch (e) {} }
+    if (!TEXT[lang]) lang = "en";
+
+    var $ = function (id) { return document.getElementById(id); };
+    var boxes = Array.prototype.slice.call(document.querySelectorAll("#otpBoxes input"));
+    var seconds = 0, timer = null;
+
+    function applyLang() {
+      var t = TEXT[lang];
+      document.documentElement.lang = lang;
+      $("langSel").value = lang;
+      $("nameLabel").textContent   = t.name;
+      $("mobileLabel").textContent = t.mobile;
+      $("otpTitle").textContent    = t.otpTitle;
+      $("create").textContent      = t.create;
+      $("orText").textContent      = t.or;
+      $("haveText").textContent    = t.have;
+      $("loginLink").textContent   = t.login;
+      $("loginLink").href          = LOGIN_PAGE + "?lang=" + lang;
+      $("msg").textContent = "";
+      renderResend();
+    }
+
+    function renderResend() {
+      var t = TEXT[lang], box = $("resend");
+      box.textContent = "";
+      if (seconds > 0) {
+        box.textContent = t.resendIn.replace("{s}", seconds);
+      } else {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = t.resend;
+        b.onclick = function () { startTimer(); $("msg").textContent = ""; boxes[0].focus(); };
+        box.appendChild(b);
+      }
+    }
+
+    function startTimer() {
+      clearInterval(timer);
+      seconds = 30;
+      renderResend();
+      timer = setInterval(function () {
+        seconds--;
+        if (seconds <= 0) { seconds = 0; clearInterval(timer); }
+        renderResend();
+      }, 1000);
+    }
+
+    // OTP கட்டங்கள்: இலக்கம் மட்டும், தானாக அடுத்த கட்டத்துக்கு நகரும்
+    boxes.forEach(function (box, i) {
+      box.addEventListener("input", function () {
+        box.value = box.value.replace(/\D/g, "").slice(0, 1);
+        if (box.value && i < boxes.length - 1) boxes[i + 1].focus();
+      });
+      box.addEventListener("keydown", function (e) {
+        if (e.key === "Backspace" && !box.value && i > 0) boxes[i - 1].focus();
+      });
+      box.addEventListener("paste", function (e) {
+        var text = (e.clipboardData || window.clipboardData).getData("text").replace(/\D/g, "");
+        if (!text) return;
+        e.preventDefault();
+        boxes.forEach(function (b, j) { b.value = text[j] || ""; });
+        boxes[Math.min(text.length, boxes.length) - 1].focus();
+      });
+    });
+
+    $("phone").addEventListener("input", function () {
+      this.value = this.value.replace(/\D/g, "");
+    });
+
+    $("langSel").onchange = function () {
+      lang = this.value;
+      try { localStorage.setItem("lang", lang); } catch (e) {}
+      applyLang();
+    };
+
+    $("back").onclick = function () {
+      if (history.length > 1) {
+        history.back();
+      } else {
+        location.href = BACK_PAGE + "?lang=" + lang;
+      }
+    };
+
+    $("create").onclick = function () {
+      var t = TEXT[lang];
+      var name = $("name").value.trim();
+      var phone = $("phone").value.replace(/^0/, "");
+      var otp = boxes.map(function (b) { return b.value; }).join("");
+
+      if (!name)                    { $("msg").textContent = t.errName;  $("name").focus();  return; }
+      if (!/^\d{9}$/.test(phone))   { $("msg").textContent = t.errPhone; $("phone").focus(); return; }
+      if (!/^\d{4}$/.test(otp))     { $("msg").textContent = t.errOtp;   boxes[0].focus();   return; }
+
+      try {
+        localStorage.setItem("lang", lang);
+        localStorage.setItem("userName", name);
+        localStorage.setItem("userPhone", "+94" + phone);
+      } catch (e) {}
+      location.href = HOME_PAGE + "?lang=" + lang;
+    };
+
+    // Social பட்டன்கள்: தற்போது நேரடியாக home பக்கத்துக்குப் போகும்
+    ["google", "facebook"].forEach(function (id) {
+      $(id).onclick = function () { location.href = HOME_PAGE + "?lang=" + lang; };
+    });
+
+    applyLang();
+    startTimer();
+  </script>
+</body>
+</html>
