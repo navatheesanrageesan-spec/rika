@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Import shop</title>
+<style>
+  body { font-family:system-ui,sans-serif; background:#fbf6e6; padding:20px; max-width:480px; margin:auto; color:#111; }
+  h2 { color:#14532d; }
+  button { width:100%; padding:14px; border:0; border-radius:10px; background:#1e9a4b; color:#fff; font-size:1.05rem; font-weight:700; }
+  button:disabled { background:#aaa; }
+  #msg { margin-top:14px; min-height:1.4em; font-weight:600; }
+</style>
+</head>
+<body>
+  <h2>Import: Subway Port City</h2>
+  <p id="info"></p>
+  <button id="go" type="button">Import shop</button>
+  <div id="msg"></div>
+
+<script type="module">
+  import { db } from "./firebase-config.js";
+  import { doc, setDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+  const SHOP_ID = "sh_subway_port_city";
+
+  function item(i, name, cat, price, variants) {
+    return {
+      id: SHOP_ID + "_f" + i, name: name, cat: cat, price: price, offer: 0, img: "",
+      variants: variants || [], addons: [], fees: [],
+      stock: 50, low: 5, inStock: true, meals: [], tags: []
+    };
+  }
+  const sizes = function (extra) { return [{ n: "6 inch", p: 0 }, { n: "Footlong", p: extra }]; };
+
+  const menu = [
+    item(1,  "Italian B.M.T™",             "Submarine",    2066, sizes(1853)),
+    item(2,  "Tuna",                        "Submarine",    2066, sizes(1853)),
+    item(3,  "Roast Beef",                  "Submarine",    1695, sizes(1483)),
+    item(4,  "Veggie Delite™ (6 inch)",     "Submarine",    1430),
+    item(5,  "Chicken Teriyaki Footlong",   "Submarine",    3496),
+    item(6,  "Spicy Pizza Footlong",        "Submarine",    3496),
+    item(7,  "Subway Club™ Footlong",       "Submarine",    3496),
+    item(8,  "Roast Beef Wrap",             "Wraps",        1695),
+    item(9,  "Italian B.M.T™ Salad",        "Healthy Food", 2383),
+    item(10, "Tuna Salad",                  "Healthy Food", 2383),
+    item(11, "Devilled Pepper Beef Salad",  "Healthy Food", 2436)
+  ];
+
+  $("info").textContent = menu.length + " items will be added.";
+  function $(id) { return document.getElementById(id); }
+
+  $("go").onclick = async function () {
+    $("go").disabled = true;
+    try {
+      await setDoc(doc(db, "shops", SHOP_ID), {
+        name: "Subway Port City", img: "", fee: 0, time: "20-30", km: 1, rating: 4.0, menu: menu
+      }, { merge: true });
+      $("msg").style.color = "#1e9a4b";
+      $("msg").textContent = "Done ✔ Shop added. You can delete import.html now.";
+    } catch (e) {
+      $("msg").style.color = "#c62828";
+      $("msg").textContent = "Error: " + e.message;
+      $("go").disabled = false;
+    }
+  };
+</script>
+</body>
+</html>
