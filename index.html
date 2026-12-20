@@ -30,19 +30,31 @@
   <button id="start">Get Started</button>
 
   <script>
-    const WAIT_SECONDS = 10;         // 3 வினாடிக்கு அப்புறம் பட்டன் வரும்
-    const NEXT_PAGE = "Page2.html";  // Get Started அழுத்தினா language பக்கம்
+    const WAIT_SECONDS = 3;             // புது பயனருக்கு: பட்டன் வர நேரம் (3 வினாடி)
+    const LOGGED_IN_SECONDS = 3;        // ஏற்கனவே லாகின் ஆனவருக்கு: லோகோ காட்டும் நேரம்
+    const NEXT_PAGE = "Page2.html";     // புது பயனர்: மொழி தேர்வு பக்கம்
+    const HOME_PAGE = "home.html";      // ஏற்கனவே லாகின் ஆனவர்: ஹோம் பக்கம்
 
-    setTimeout(function () {
-      var logo = document.getElementById("logo");
-      logo.style.animation = "none";
-      logo.style.opacity = 1;
-      document.getElementById("start").classList.add("show");
-    }, WAIT_SECONDS * 1000);
+    var loggedIn = false;
+    try { loggedIn = localStorage.getItem("loggedIn") === "yes"; } catch (e) {}
 
-    document.getElementById("start").onclick = function () {
-      window.location.href = NEXT_PAGE;
-    };
+    if (loggedIn) {
+      // நேரா ஹோம் பக்கம், இடையில் எந்த பக்கமும் வராது
+      setTimeout(function () {
+        location.replace(HOME_PAGE);
+      }, LOGGED_IN_SECONDS * 1000);
+    } else {
+      setTimeout(function () {
+        var logo = document.getElementById("logo");
+        logo.style.animation = "none";
+        logo.style.opacity = 1;
+        document.getElementById("start").classList.add("show");
+      }, WAIT_SECONDS * 1000);
+
+      document.getElementById("start").onclick = function () {
+        window.location.href = NEXT_PAGE;
+      };
+    }
   </script>
 </body>
 </html>
