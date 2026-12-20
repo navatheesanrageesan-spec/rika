@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RIKA Food & Delivery</title>
+<style>
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html, body { margin:0; background:#fbf6e6; overflow-x:hidden; }
+  body {
+    font-family:system-ui, "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif;
+    color:#111; display:flex; justify-content:center;
+  }
+  .app { width:100%; max-width:420px; padding:14px 0 90px; }
+  .pad { padding:0 16px; }
+
+  .head { display:flex; justify-content:space-between; align-items:flex-start; }
+  .deliver small { color:#555; font-size:.85rem; }
+  .deliver b { display:block; font-size:1.05rem; margin-top:2px; }
+  .head-right { display:flex; align-items:center; gap:14px; }
+  .logo { height:46px; }
+  .icon-btn { position:relative; background:none; border:0; font-size:24px; cursor:pointer; padding:0; }
+  .badge {
+    position:absolute; top:-6px; right:-8px; background:#1e9a4b; color:#fff;
+    font-size:.7rem; border-radius:999px; min-width:18px; height:18px;
+    display:none; align-items:center; justify-content:center; padding:0 4px;
+  }
+  .lang-row { display:flex; justify-content:flex-end; margin:8px 0; }
+  #langSel { border:1px solid #ccc; border-radius:999px; padding:6px 10px; background:#fff; font-size:.95rem; }
+
+  .search {
+    display:flex; align-items:center; gap:10px; width:100%;
+    background:#fff; border:1px solid #ddd; border-radius:14px;
+    padding:12px 14px; color:#777; font-size:1rem; cursor:pointer; text-align:left;
+  }
+
+  .banners {
+    display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory;
+    padding:16px 16px 6px; scrollbar-width:none;
+  }
+  .banners::-webkit-scrollbar, .row::-webkit-scrollbar { display:none; }
+  .banner { flex:0 0 88%; scroll-snap-align:center; border-radius:18px; overflow:hidden; cursor:pointer; }
+  .banner img { width:100%; display:block; aspect-ratio:16/6.5; object-fit:cover; }
+  .bdots { display:flex; justify-content:center; gap:6px; margin:6px 0 4px; }
+  .bdot { width:8px; height:8px; border-radius:50%; background:#ccc; }
+  .bdot.on { width:22px; border-radius:999px; background:#1e9a4b; }
+
+  .sec-head { display:flex; justify-content:space-between; align-items:center; margin:18px 16px 10px; }
+  .sec-head h2 { margin:0; font-size:1.25rem; }
+  .sec-head a { color:#1e9a4b; font-weight:600; text-decoration:none; cursor:pointer; }
+
+  .row { display:flex; gap:14px; overflow-x:auto; padding:0 16px 4px; scroll-snap-type:x proximity; scrollbar-width:none; }
+
+  .cat { flex:0 0 auto; width:84px; text-align:center; scroll-snap-align:start; cursor:pointer; }
+  .cat .circle { width:84px; height:84px; border-radius:50%; background:#f6e9c8; overflow:hidden; }
+  .cat img { width:100%; height:100%; object-fit:cover; display:block; }
+  .cat span { display:block; margin-top:6px; font-size:.85rem; }
+
+  .card {
+    flex:0 0 44%; scroll-snap-align:start; background:#fff; border-radius:16px;
+    padding:8px; box-shadow:0 2px 8px rgba(0,0,0,.08); cursor:pointer;
+  }
+  .card img { width:100%; aspect-ratio:1/0.8; object-fit:cover; border-radius:12px; display:block; background:#f6e9c8; }
+  .card h3 { margin:8px 2px 2px; font-size:.98rem; }
+  .card .meta { margin:0 2px; font-size:.8rem; color:#666; }
+  .card .price { margin:4px 2px 2px; font-weight:700; }
+  .star { color:#f4b730; }
+
+  /* கடைகள் */
+  .shop {
+    flex:0 0 72%; scroll-snap-align:start; background:#fff; border-radius:16px;
+    overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,.08); cursor:pointer;
+  }
+  .shop img { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; background:#f6e9c8; }
+  .shop .info { padding:10px 12px 12px; }
+  .shop h3 { margin:0 0 4px; font-size:1.02rem; }
+  .shop .meta { margin:0; font-size:.82rem; color:#666; }
+  .shop .fee { margin:6px 0 0; font-size:.82rem; color:#1e9a4b; font-weight:700; }
+
+  .nav {
+    position:fixed; bottom:0; left:50%; transform:translateX(-50%);
+    width:100%; max-width:420px; background:#fff; border-top:1px solid #e5e5e5;
+    display:flex; justify-content:space-around;
+    padding:8px 0 calc(8px + env(safe-area-inset-bottom, 0px));
+  }
+  .nav a { text-align:center; text-decoration:none; color:#777; font-size:.76rem; cursor:pointer; flex:1; }
+  .nav a .ni { display:block; font-size:22px; }
+  .nav a.on { color:#1e9a4b; font-weight:700; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="pad">
+    <div class="head">
+      <div class="deliver">
+        <small id="tDeliver"></small>
+        <b>Colombo 03, Galle Road ▾</b>
+      </div>
+      <div class="head-right">
+        <img class="logo" src="1797680489370.png" alt="RIKA">
+        <button class="icon-btn" id="cartBtn" aria-label="Cart">🛒<span class="badge" id="cartBadge"></span></button>
+        <button class="icon-btn" id="bellBtn" aria-label="Notifications">🔔</button>
+      </div>
+    </div>
+
+    <div class="lang-row">
+      <select id="langSel">
+        <option value="en">EN</option>
+        <option value="ta">TA</option>
+        <option value="si">SI</option>
+      </select>
+    </div>
+
+    <button class="search" id="searchBtn"><span>🔍</span><span id="tSearch"></span></button>
+  </div>
+
+  <div class="banners" id="banners"></div>
+  <div class="bdots" id="bdots"></div>
+
+  <div class="sec-head"><h2 id="tCategories"></h2><a id="catAll"></a></div>
+  <div class="row" id="cats"></div>
+
+  <div id="sections"></div>
+
+  <!-- அருகிலுள்ள கடைகள் -->
+  <div class="sec-head"><h2 id="tShops"></h2><a id="shopsAll"></a></div>
+  <div class="row" id="shops"></div>
+</div>
+
+<div class="nav">
+  <a class="on" id="nHome"><span class="ni">🏠</span><span id="tHome"></span></a>
+  <a id="nSearch"><span class="ni">🔍</span><span id="tSearchNav"></span></a>
+  <a id="nOrders"><span class="ni">🧾</span><span id="tOrders"></span></a>
+  <a id="nMart"><span class="ni">🛍️</span><span id="tMart"></span></a>
+  <a id="nProfile"><span class="ni">👤</span><span id="tProfile"></span></a>
+</div>
+
+<script>
+  // ============ இங்க மட்டும் மாத்தினா போதும் ============
+  const REQUIRE_LOGIN = false;      // ஆப் தயாரானதும் true ஆக்குங்க
+  const PAGES = {
+    login:      "index.html",
+    search:     "search.html",
+    orders:     "orders.html",
+    mart:       "market.html",
+    profile:    "profile.html",
+    cart:       "cart.html",
+    bell:       "notifications.html",
+    categories: "categories.html",
+    food:       "food.html",         // ?id=... போன்று போகும்
+    shop:       "shop.html",         // ?id=... போன்று போகும்
+    shopsAll:   "seeall_shops.html"
+  };
+  const AUTO_SLIDE_SECONDS = 4;
+
+  const BANNERS = [
+    { img:"1797772412374.jpg", page:"offer1.html" },
+    { img:"1797772735504.jpg", page:"offer2.html" },
+    { img:"1797772756247.jpg", page:"offer3.html" }
+  ];
+
+  const CATS = [
+    { id:"kottu",   img:"1797774461088.jpg", page:"cat_kottu.html" },
+    { id:"rice",    img:"1797774477050.jpg", page:"cat_rice.html" },
+    { id:"fried",   img:"1797774483812.jpg", page:"cat_fried.html" },
+    { id:"burger",  img:"1797774489911.jpg", page:"cat_burger.html" },
+    { id:"sub",     img:"1797774496980.jpg", page:"cat_sub.html" },
+    { id:"bev",     img:"1797774505907.jpg", page:"cat_bev.html" },
+    { id:"dessert", img:"1797774511747.jpg", page:"cat_dessert.html" },
+    { id:"veg",     img:"1797774521412.jpg", page:"cat_veg.html" },
+    { id:"sea",     img:"1797774526313.jpg", page:"cat_sea.html" },
+    { id:"short",   img:"1797774534224.jpg", page:"cat_short.html" },
+    { id:"health",  img:"1797774544260.jpg", page:"cat_health.html" }
+  ];
+
+  const SECTION_ORDER = ["popular", "restaurants", "special", "free", "top"];
+  const SEE_ALL_PAGES = {
+    popular:     "seeall_popular.html",
+    restaurants: "seeall_restaurants.html",
+    special:     "seeall_special.html",
+    free:        "seeall_free.html",
+    top:         "seeall_top.html"
+  };
+
+  // ============ சோதனை (sample) உணவுகள் ============
+  // உணவக ஆப் தயாரானதும் இந்த பட்டியலை மட்டும் உண்மையான டேட்டாவா மாத்தினா போதும்.
+  const FOODS = {
+    popular: [
+      { id:"p1", name:"Cheese Chicken Kottu", img:"1797774461088.jpg", rating:4.8, time:"20-25", price:850 },
+      { id:"p2", name:"Rice & Curry (Chicken)", img:"1797774477050.jpg", rating:4.9, time:"15-20", price:650 },
+      { id:"p3", name:"Chicken Fried Rice", img:"1797774483812.jpg", rating:4.7, time:"20-30", price:900 },
+      { id:"p4", name:"Beef Burger", img:"1797774489911.jpg", rating:4.6, time:"15-25", price:1100 },
+      { id:"p5", name:"Short Eats Combo", img:"1797774534224.jpg", rating:4.5, time:"10-15", price:450 }
+    ],
+    restaurants: [
+      { id:"r1", name:"Rika Kitchen", img:"1797774477050.jpg", rating:4.9, time:"15-20", price:0 },
+      { id:"r2", name:"Colombo Kottu House", img:"1797774461088.jpg", rating:4.8, time:"20-25", price:0 },
+      { id:"r3", name:"Burger Point", img:"1797774489911.jpg", rating:4.7, time:"15-25", price:0 },
+      { id:"r4", name:"Green Bowl", img:"1797774521412.jpg", rating:4.6, time:"20-30", price:0 },
+      { id:"r5", name:"Ocean Catch", img:"1797774526313.jpg", rating:4.6, time:"25-35", price:0 }
+    ],
+    special: [
+      { id:"s1", name:"Seafood Platter", img:"1797774526313.jpg", rating:4.8, time:"25-35", price:1800 },
+      { id:"s2", name:"Chocolate Cake", img:"1797774511747.jpg", rating:4.9, time:"15-20", price:700 },
+      { id:"s3", name:"Veg Delight", img:"1797774521412.jpg", rating:4.5, time:"20-25", price:600 },
+      { id:"s4", name:"Chicken Submarine", img:"1797774496980.jpg", rating:4.6, time:"15-20", price:750 },
+      { id:"s5", name:"Fresh Fruit Juice", img:"1797774505907.jpg", rating:4.7, time:"10-15", price:350 }
+    ],
+    free: [
+      { id:"f1", name:"Egg Kottu", img:"1797774461088.jpg", rating:4.5, time:"20-25", price:700 },
+      { id:"f2", name:"Veg Rice & Curry", img:"1797774477050.jpg", rating:4.6, time:"15-20", price:500 },
+      { id:"f3", name:"Veg Fried Rice", img:"1797774483812.jpg", rating:4.4, time:"20-25", price:650 },
+      { id:"f4", name:"Healthy Salad Bowl", img:"1797774544260.jpg", rating:4.7, time:"15-20", price:800 },
+      { id:"f5", name:"Cupcake Box", img:"1797774511747.jpg", rating:4.8, time:"15-25", price:550 }
+    ],
+    top: [
+      { id:"t1", name:"Chicken Kottu Special", img:"1797774461088.jpg", rating:5.0, time:"20-25", price:950 },
+      { id:"t2", name:"Rice & Curry (Fish)", img:"1797774477050.jpg", rating:4.9, time:"15-20", price:700 },
+      { id:"t3", name:"Crispy Burger", img:"1797774489911.jpg", rating:4.9, time:"15-25", price:1000 },
+      { id:"t4", name:"Samosa & Rolls", img:"1797774534224.jpg", rating:4.8, time:"10-15", price:400 },
+      { id:"t5", name:"Healthy Wrap", img:"1797774544260.jpg", rating:4.8, time:"15-20", price:850 }
+    ]
+  };
+
+  // ============ சோதனை (sample) கடைகள் (10) ============
+  // கடை படங்கள் வந்ததும் img பேரை மாத்துங்க. உணவக ஆப் தயாரானதும் இந்த பட்டியலை மாத்தினா போதும்.
+  // fee: 0 என்றால் இலவச டெலிவரி. km: தூரம்.
+  const SHOPS = [
+    { id:"sh1",  name:"Rika Kitchen",        img:"1797774477050.jpg", rating:4.9, time:"15-20", km:0.8, fee:0 },
+    { id:"sh2",  name:"Colombo Kottu House", img:"1797774461088.jpg", rating:4.8, time:"20-25", km:1.2, fee:100 },
+    { id:"sh3",  name:"Burger Point",        img:"1797774489911.jpg", rating:4.7, time:"15-25", km:1.5, fee:150 },
+    { id:"sh4",  name:"Green Bowl",          img:"1797774521412.jpg", rating:4.6, time:"20-30", km:1.9, fee:0 },
+    { id:"sh5",  name:"Ocean Catch",         img:"1797774526313.jpg", rating:4.6, time:"25-35", km:2.3, fee:200 },
+    { id:"sh6",  name:"Sweet Treats Bakery", img:"1797774511747.jpg", rating:4.8, time:"15-20", km:2.6, fee:120 },
+    { id:"sh7",  name:"Fried Rice Express",  img:"1797774483812.jpg", rating:4.5, time:"20-30", km:2.9, fee:0 },
+    { id:"sh8",  name:"Sub Station",         img:"1797774496980.jpg", rating:4.5, time:"15-25", km:3.1, fee:150 },
+    { id:"sh9",  name:"Juice Junction",      img:"1797774505907.jpg", rating:4.7, time:"10-15", km:3.4, fee:100 },
+    { id:"sh10", name:"Healthy Bites",       img:"1797774544260.jpg", rating:4.6, time:"15-25", km:3.8, fee:180 }
+  ];
+
+  // ============ மொழி எழுத்துகள் ============
+  const TEXT = {
+    en: {
+      deliver:"Deliver to:", search:"Search dishes, restaurants, kottu...",
+      categories:"Categories", shops:"Nearby Shops", seeAll:"See All →", min:"min", free:"Free Delivery", feeWord:"Delivery",
+      home:"Home", searchNav:"Search", orders:"Orders", mart:"Quick Mart", profile:"Profile",
+      sec:{ popular:"Popular Near You", restaurants:"Top Restaurants", special:"Today's Special", free:"Free Delivery", top:"Top Rated" },
+      cat:{ kottu:"Kottu", rice:"Rice & Curry", fried:"Fried Rice", burger:"Burgers", sub:"Submarines", bev:"Beverages", dessert:"Desserts & Cakes", veg:"Vegetarian", sea:"Seafood", short:"Short Eats", health:"Healthy Food" }
+    },
+    ta: {
+      deliver:"டெலிவரி முகவரி:", search:"உணவு, உணவகம், கொத்து தேடுங்கள்...",
+      categories:"வகைகள்", shops:"அருகிலுள்ள கடைகள்", seeAll:"அனைத்தும் →", min:"நிமி", free:"இலவச டெலிவரி", feeWord:"டெலிவரி",
+      home:"முகப்பு", searchNav:"தேடல்", orders:"ஆர்டர்கள்", mart:"க்விக் மார்ட்", profile:"சுயவிவரம்",
+      sec:{ popular:"உங்களுக்கு அருகில் பிரபலம்", restaurants:"சிறந்த உணவகங்கள்", special:"இன்றைய ஸ்பெஷல்", free:"இலவச டெலிவரி", top:"அதிக மதிப்பீடு" },
+      cat:{ kottu:"கொத்து", rice:"சோறு & கறி", fried:"ஃப்ரைட் ரைஸ்", burger:"பர்கர்கள்", sub:"சப்மரின்கள்", bev:"பானங்கள்", dessert:"இனிப்பு & கேக்", veg:"சைவம்", sea:"கடல் உணவு", short:"சிற்றுண்டி", health:"ஆரோக்கிய உணவு" }
+    },
+    si: {
+      deliver:"බෙදාහැරීමේ ස්ථානය:", search:"ආහාර, අවන්හල්, කොත්තු සොයන්න...",
+      categories:"වර්ග", shops:"ඔබ අසල ඇති කඩ", seeAll:"සියල්ල →", min:"විනාඩි", free:"නොමිලේ බෙදාහැරීම", feeWord:"බෙදාහැරීම",
+      home:"මුල් පිටුව", searchNav:"සොයන්න", orders:"ඇණවුම්", mart:"ක්වික් මාර්ට්", profile:"පැතිකඩ",
+      sec:{ popular:"ඔබ අසල ජනප්‍රිය", restaurants:"හොඳම අවන්හල්", special:"අද විශේෂ", free:"නොමිලේ බෙදාහැරීම", top:"ඉහළම ශ්‍රේණිගත" },
+      cat:{ kottu:"කොත්තු", rice:"බත් & කරි", fried:"ෆ්‍රයිඩ් රයිස්", burger:"බර්ගර්", sub:"සබ්මැරීන්", bev:"පාන වර්ග", dessert:"අතුරුපස & කේක්", veg:"නිර්මාංශ", sea:"මුහුදු ආහාර", short:"කෙටි කෑම", health:"සෞඛ්‍ය ආහාර" }
+    }
+  };
+
+  // ============ ஆரம்பம் ============
+  var loggedIn = false;
+  try { loggedIn = localStorage.getItem("loggedIn") === "yes"; } catch (e) {}
+  if (REQUIRE_LOGIN && !loggedIn) { location.replace(PAGES.login); }
+
+  var lang = new URLSearchParams(location.search).get("lang");
+  if (!lang) { try { lang = localStorage.getItem("lang"); } catch (e) {} }
+  if (!TEXT[lang]) lang = "en";
+
+  function $(id) { return document.getElementById(id); }
+  function go(page, extra) {
+    location.href = page + "?lang=" + lang + (extra ? "&" + extra : "");
+  }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  function buildBanners() {
+    var box = $("banners"), dots = $("bdots");
+    BANNERS.forEach(function (b, i) {
+      var d = el("div", "banner");
+      var im = el("img"); im.src = b.img; im.alt = "";
+      d.appendChild(im);
+      d.onclick = function () { go(b.page); };
+      box.appendChild(d);
+      dots.appendChild(el("span", i === 0 ? "bdot on" : "bdot"));
+    });
+    var cur = 0;
+    function show(i) {
+      var item = box.children[i];
+      box.scrollTo({ left: item.offsetLeft - (box.clientWidth - item.clientWidth) / 2, behavior:"smooth" });
+    }
+    var timer = setInterval(function () {
+      cur = (cur + 1) % BANNERS.length;
+      show(cur);
+    }, AUTO_SLIDE_SECONDS * 1000);
+    box.addEventListener("scroll", function () {
+      var center = box.scrollLeft + box.clientWidth / 2, best = 0, dist = 1e9;
+      Array.prototype.forEach.call(box.children, function (c, i) {
+        var d = Math.abs(c.offsetLeft + c.clientWidth / 2 - center);
+        if (d < dist) { dist = d; best = i; }
+      });
+      cur = best;
+      Array.prototype.forEach.call(dots.children, function (d, i) {
+        d.className = i === best ? "bdot on" : "bdot";
+      });
+    });
+    box.addEventListener("touchstart", function () { clearInterval(timer); }, { passive:true });
+  }
+
+  function render() {
+    var t = TEXT[lang];
+    document.documentElement.lang = lang;
+    $("langSel").value = lang;
+    $("tDeliver").textContent = t.deliver;
+    $("tSearch").textContent = t.search;
+    $("tCategories").textContent = t.categories;
+    $("catAll").textContent = t.seeAll;
+    $("tShops").textContent = t.shops;
+    $("shopsAll").textContent = t.seeAll;
+    $("tHome").textContent = t.home;
+    $("tSearchNav").textContent = t.searchNav;
+    $("tOrders").textContent = t.orders;
+    $("tMart").textContent = t.mart;
+    $("tProfile").textContent = t.profile;
+
+    var cats = $("cats"); cats.innerHTML = "";
+    CATS.forEach(function (c) {
+      var d = el("div", "cat");
+      var circle = el("div", "circle");
+      var im = el("img"); im.src = c.img; im.alt = "";
+      circle.appendChild(im);
+      d.appendChild(circle);
+      d.appendChild(el("span", "", t.cat[c.id]));
+      d.onclick = function () { go(c.page); };
+      cats.appendChild(d);
+    });
+
+    var secs = $("sections"); secs.innerHTML = "";
+    SECTION_ORDER.forEach(function (key) {
+      var head = el("div", "sec-head");
+      head.appendChild(el("h2", "", t.sec[key]));
+      var a = el("a", "", t.seeAll);
+      a.onclick = function () { go(SEE_ALL_PAGES[key]); };
+      head.appendChild(a);
+      secs.appendChild(head);
+
+      var row = el("div", "row");
+      FOODS[key].forEach(function (f) {
+        var c = el("div", "card");
+        var im = el("img"); im.src = f.img; im.alt = "";
+        c.appendChild(im);
+        c.appendChild(el("h3", "", f.name));
+        var meta = el("p", "meta");
+        meta.appendChild(el("span", "star", "★ "));
+        meta.appendChild(document.createTextNode(f.rating.toFixed(1) + " • " + f.time + " " + t.min));
+        c.appendChild(meta);
+        c.appendChild(el("p", "price", f.price > 0 ? "LKR " + f.price : t.free));
+        c.onclick = function () { go(PAGES.food, "id=" + f.id); };
+        row.appendChild(c);
+      });
+      secs.appendChild(row);
+    });
+
+    // கடைகள் (10)
+    var shops = $("shops"); shops.innerHTML = "";
+    SHOPS.forEach(function (s) {
+      var c = el("div", "shop");
+      var im = el("img"); im.src = s.img; im.alt = "";
+      c.appendChild(im);
+      var info = el("div", "info");
+      info.appendChild(el("h3", "", s.name));
+      var meta = el("p", "meta");
+      meta.appendChild(el("span", "star", "★ "));
+      meta.appendChild(document.createTextNode(s.rating.toFixed(1) + " • " + s.time + " " + t.min + " • " + s.km.toFixed(1) + " km"));
+      info.appendChild(meta);
+      info.appendChild(el("p", "fee", s.fee > 0 ? t.feeWord + ": LKR " + s.fee : t.free));
+      c.appendChild(info);
+      c.onclick = function () { go(PAGES.shop, "id=" + s.id); };
+      shops.appendChild(c);
+    });
+  }
+
+  $("langSel").onchange = function () {
+    lang = this.value;
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    render();
+  };
+  $("searchBtn").onclick = function () { go(PAGES.search); };
+  $("cartBtn").onclick   = function () { go(PAGES.cart); };
+  $("bellBtn").onclick   = function () { go(PAGES.bell); };
+  $("catAll").onclick    = function () { go(PAGES.categories); };
+  $("shopsAll").onclick  = function () { go(PAGES.shopsAll); };
+  $("nSearch").onclick   = function () { go(PAGES.search); };
+  $("nOrders").onclick   = function () { go(PAGES.orders); };
+  $("nMart").onclick     = function () { go(PAGES.mart); };
+  $("nProfile").onclick  = function () { go(PAGES.profile); };
+
+  var count = 0;
+  try { count = parseInt(localStorage.getItem("cartCount") || "0", 10) || 0; } catch (e) {}
+  if (count > 0) { $("cartBadge").textContent = count; $("cartBadge").style.display = "flex"; }
+
+  buildBanners();
+  render();
+</script>
+</body>
+</html>
