@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Easy Payment & Secure Checkout</title>
+<style>
+  * { box-sizing:border-box; }
+  html, body { height:100%; margin:0; overflow:hidden; }
+  body {
+    background:#fbf6e6;
+    font-family:system-ui, "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif;
+    display:flex; justify-content:center;
+  }
+  .screen {
+    width:100%; max-width:420px; height:100dvh;
+    padding:14px 20px 12px; text-align:center;
+    display:flex; flex-direction:column;
+  }
+  .top { display:flex; justify-content:space-between; align-items:center; flex:none; }
+  .top button { background:none; border:0; cursor:pointer; }
+  #back { font-size:28px; color:#14532d; }
+  #skip { font-size:1.05rem; color:#777; }
+
+  .hero-wrap { flex:1; min-height:0; display:flex; align-items:center; justify-content:center; }
+  .hero { max-width:100%; max-height:100%; object-fit:contain; }
+
+  h1 { flex:none; color:#14532d; font-size:clamp(1.2rem, 4.2vw, 1.6rem); margin:8px 0 6px; }
+  .desc { flex:none; color:#333; line-height:1.4; margin:0 0 10px; font-size:clamp(.9rem, 3.4vw, 1.05rem); }
+
+  .dots { flex:none; display:flex; justify-content:center; gap:8px; margin-bottom:12px; }
+  .dot { width:12px; height:12px; border-radius:50%; background:#ccc; }
+  .dot.active { width:44px; border-radius:999px; background:#1e9a4b; }
+
+  .next {
+    flex:none; width:100%; padding:14px; border:3px solid #f4b730; border-radius:999px;
+    background:#1e9a4b; color:#fff; font-size:1.15rem; font-weight:700; cursor:pointer;
+  }
+  .footer { flex:none; color:#666; font-size:.8rem; margin-top:10px; }
+</style>
+</head>
+<body>
+  <div class="screen">
+    <div class="top">
+      <button id="back" aria-label="Back">←</button>
+      <button id="skip">Skip</button>
+    </div>
+
+    <div class="hero-wrap">
+      <img class="hero" src="1797770039030.png" alt="">
+    </div>
+
+    <h1 id="title"></h1>
+    <p class="desc" id="desc"></p>
+
+    <div class="dots">
+      <span class="dot"></span><span class="dot"></span><span class="dot active"></span>
+    </div>
+
+    <button class="next" id="next"></button>
+    <div class="footer">RIKA Food &amp; Delivery • Sri Lanka</div>
+  </div>
+
+  <script>
+    const NEXT_PAGE = "Page6.html";   // GET STARTED அழுத்தினா 6வது பக்கம்
+    const SKIP_PAGE = "Page6.html";   // Skip அழுத்தினாலும் 6வது பக்கம்
+
+    const TEXT = {
+      en: {
+        title: "Easy Payment & Secure Checkout",
+        desc: "Pay seamlessly via Card, Mobile Wallet, or Cash on Delivery for your favorite Sri Lankan meals.",
+        next: "GET STARTED →",
+        skip: "Skip"
+      },
+      ta: {
+        title: "எளிய கட்டணம் & பாதுகாப்பான செக்அவுட்",
+        desc: "உங்களுக்கு பிடித்த இலங்கை உணவுகளுக்கு கார்டு, மொபைல் வாலட் அல்லது டெலிவரியின் போது பணம் மூலம் எளிதாக செலுத்துங்கள்.",
+        next: "தொடங்குங்கள் →",
+        skip: "தவிர்"
+      },
+      si: {
+        title: "පහසු ගෙවීම් සහ ආරක්ෂිත චෙක්අවුට්",
+        desc: "ඔබේ ප්‍රියතම ශ්‍රී ලාංකික ආහාර සඳහා කාඩ්පත, ජංගම මුදල් පසුම්බිය හෝ බෙදාහැරීමේදී මුදල් මගින් පහසුවෙන් ගෙවන්න.",
+        next: "ආරම්භ කරන්න →",
+        skip: "මඟ හරින්න"
+      }
+    };
+
+    var lang = new URLSearchParams(location.search).get("lang");
+    if (!lang) { try { lang = localStorage.getItem("lang"); } catch (e) {} }
+    if (!TEXT[lang]) lang = "en";
+
+    document.documentElement.lang = lang;
+    document.getElementById("title").textContent = TEXT[lang].title;
+    document.getElementById("desc").textContent  = TEXT[lang].desc;
+    document.getElementById("next").textContent  = TEXT[lang].next;
+    document.getElementById("skip").textContent  = TEXT[lang].skip;
+
+    document.getElementById("back").onclick = function () { history.back(); };
+    document.getElementById("next").onclick = function () {
+      location.href = NEXT_PAGE + "?lang=" + lang;
+    };
+    document.getElementById("skip").on
