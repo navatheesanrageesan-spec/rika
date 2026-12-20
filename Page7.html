@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Create Account</title>
+<style>
+  * { box-sizing:border-box; }
+  html, body { height:100%; margin:0; overflow:hidden; }
+  body {
+    background:#fdfcf6;
+    font-family:system-ui, "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif;
+    display:flex; justify-content:center;
+  }
+  .screen {
+    width:100%; max-width:420px; height:100dvh;
+    padding:12px 20px 10px; text-align:center;
+    display:flex; flex-direction:column;
+  }
+  .top { flex:none; display:flex; justify-content:space-between; align-items:center; }
+  #back { background:none; border:0; font-size:28px; color:#14532d; cursor:pointer; }
+  #langSel {
+    border:1px solid #ddd; border-radius:999px; padding:8px 12px;
+    background:#fff; font-size:1rem; color:#222;
+  }
+
+  .hero-wrap { flex:1; min-height:0; display:flex; align-items:center; justify-content:center; }
+  .hero { max-width:100%; max-height:100%; object-fit:contain; }
+
+  .field {
+    flex:none; display:flex; gap:10px; align-items:center; text-align:left;
+    border:2px solid #1e9a4b; border-radius:14px; padding:8px 12px; background:#fff;
+    margin-bottom:8px;
+  }
+  .field label { display:block; font-size:.75rem; color:#666; }
+  .field input { border:0; outline:0; font-size:1.1rem; width:100%; background:transparent; }
+  .code { background:#f3f3f3; border:1px solid #ddd; border-radius:10px; padding:10px; font-weight:600; }
+
+  #otpBlock { flex:none; }
+  .otp-title { margin:4px 0 6px; color:#222; font-size:.95rem; }
+  .otp { display:flex; justify-content:center; gap:12px; }
+  .otp input {
+    width:48px; height:48px; text-align:center; font-size:1.5rem;
+    border:1px solid #ccc; border-radius:10px; background:#fff;
+  }
+  .resend { margin:6px 0 2px; font-size:.85rem; color:#666; min-height:1.2em; }
+  .resend button { background:none; border:0; color:#1e9a4b; font-weight:700; cursor:pointer; font-size:.85rem; }
+
+  .msg { flex:none; color:#c62828; font-size:.85rem; min-height:1.2em; margin:2px 0; }
+
+  .create {
+    flex:none; width:100%; padding:14px; border:3px solid #f4b730; border-radius:999px;
+    background:#1e9a4b; color:#fff; font-size:1.15rem; font-weight:700; cursor:pointer;
+  }
+  .or { flex:none; margin:8px 0 6px; font-size:.9rem; color:#666; }
+  .social { flex:none; display:flex; gap:12px; }
+  .social button {
+    flex:1; padding:11px; border:1px solid #ddd; border-radius:10px;
+    background:#fff; font-size:1rem; cursor:pointer;
+  }
+  .have { flex:none; color:#666; font-size:.9rem; margin-top:8px; }
+  .have a { color:#1e9a4b; font-weight:700; text-decoration:none; }
+</style>
+</head>
+<body>
+  <div class="screen">
+    <div class="top">
+      <button id="back" aria-label="Back">←</button>
+      <select id="langSel">
+        <option value="en">EN</option>
+        <option value="ta">TA</option>
+        <option value="si">SI</option>
+      </select>
+    </div>
+
+    <div class="hero-wrap">
+      <img class="hero" src="signup.png" alt="">
+    </div>
+
+    <div class="field">
+      <div style="flex:1">
+        <label id="nameLabel"></label>
+        <input id="name" type="text" autocomplete="name">
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="code">+94</span>
+      <div style="flex:1">
+        <label id="mobileLabel"></label>
+        <input id="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="77 123 4567">
+      </div>
+    </div>
+
+    <div id="otpBlock">
+      <div class="otp-title" id="otpTitle"></div>
+      <div class="otp" id="otpBoxes">
+        <input maxlength="1" inputmo
