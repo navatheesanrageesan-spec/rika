@@ -2,215 +2,367 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shop</title>
 <style>
-  * { box-sizing:border-box; }
-  body { margin:0; background:#fbf6e6; font-family:system-ui,"Noto Sans Tamil","Noto Sans Sinhala",sans-serif; color:#1b1b1b; display:flex; justify-content:center; }
-  button { font:inherit; cursor:pointer; }
-  .app { width:100%; max-width:420px; padding-bottom:40px; }
-  .hero { position:relative; }
-  .cover { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:#f0dcb0; }
-  .cover-ph { width:100%; aspect-ratio:4/3; background:#f0dcb0; display:flex; align-items:center; justify-content:center; font-size:64px; }
-  .hero::after { content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(20,40,25,.55), rgba(0,0,0,0) 45%); pointer-events:none; }
-  #back { position:absolute; top:14px; left:14px; z-index:2; width:40px; height:40px; border-radius:50%; border:0; background:rgba(255,255,255,.92); color:#14532d; font-size:22px; }
-  .info { position:relative; margin:-26px 12px 0; background:#fff; border-radius:22px; padding:16px 18px; box-shadow:0 10px 28px rgba(60,40,10,.14); z-index:1; }
-  h1 { margin:0 0 6px; font-size:1.45rem; color:#14532d; line-height:1.2; }
-  .meta { margin:0; color:#6b6b6b; font-size:.9rem; }
-  .star { color:#e8a21a; }
-  .fee { display:inline-block; margin:10px 0 0; padding:4px 12px; border-radius:999px; background:#e3f4e8; color:#17803e; font-weight:700; font-size:.85rem; }
-  .fee.paid { background:#fdeee6; color:#b2461f; }
-  .tools { position:sticky; top:0; z-index:3; background:#fbf6e6; padding:14px 12px 8px; }
-  #q { width:100%; padding:11px 16px; border:1px solid #e6d9bb; border-radius:999px; font-size:1rem; background:#fff; }
-  .chips { display:flex; gap:8px; overflow-x:auto; padding:10px 0 2px; scrollbar-width:none; }
-  .chips::-webkit-scrollbar { display:none; }
-  .chip { flex:none; padding:7px 14px; border-radius:999px; border:1px solid #dccfae; background:#fff; color:#444; font-size:.88rem; font-weight:600; }
-  .chip.on { background:#c4512b; border-color:#c4512b; color:#fff; }
-  h2.cat { margin:18px 16px 4px; font-size:1.1rem; color:#14532d; }
-  .food { display:flex; gap:12px; align-items:center; background:#fff; border-radius:18px; margin:10px 12px; padding:10px; box-shadow:0 3px 12px rgba(60,40,10,.08); cursor:pointer; }
-  .food.out { opacity:.55; }
-  .food img, .ph { width:84px; height:84px; border-radius:14px; object-fit:cover; background:#f0dcb0; flex:none; display:flex; align-items:center; justify-content:center; font-size:30px; }
-  .food .t { flex:1; min-width:0; }
-  .food h3 { margin:0 0 4px; font-size:1rem; }
-  .price { display:flex; gap:8px; align-items:baseline; font-weight:800; color:#c4512b; }
-  .price s { color:#999; font-weight:500; font-size:.85rem; }
-  .tags { display:flex; flex-wrap:wrap; gap:5px; margin-top:6px; }
-  .tag { font-size:.72rem; padding:2px 8px; border-radius:999px; background:#f6ead0; color:#6a5420; }
-  .tag.bad { background:#fbe0dd; color:#b3261e; font-weight:700; }
-  .empty { text-align:center; color:#777; margin:30px 16px; }
-  /* detail sheet */
-  #bd { position:fixed; inset:0; background:rgba(0,0,0,.45); z-index:10; display:flex; align-items:flex-end; justify-content:center; }
-  #bd[hidden] { display:none; }
-  .sheet { width:100%; max-width:420px; max-height:88vh; overflow-y:auto; background:#fbf6e6; border-radius:24px 24px 0 0; padding-bottom:24px; }
-  .sheet img.big, .sheet .big-ph { width:100%; aspect-ratio:16/10; object-fit:cover; display:flex; align-items:center; justify-content:center; font-size:54px; background:#f0dcb0; }
-  .sbody { padding:16px 18px 0; }
-  .sbody h2 { margin:0 0 6px; font-size:1.3rem; color:#14532d; }
-  .sbody h4 { margin:18px 0 6px; font-size:.95rem; }
-  .row { display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid #eee2c6; font-size:.95rem; }
-  .row span:last-child { font-weight:700; }
-  #close { display:block; width:calc(100% - 36px); margin:20px 18px 0; padding:13px; border:0; border-radius:14px; background:#c4512b; color:#fff; font-weight:700; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html, body { margin:0; background:#f3faf3; overflow-x:hidden; }
+  body { font-family:system-ui,"Noto Sans Tamil","Noto Sans Sinhala",sans-serif; color:#111; display:flex; justify-content:center; }
+  .app { width:100%; max-width:420px; padding-bottom:110px; }
+
+  .topbar { position:sticky; top:0; z-index:5; display:flex; justify-content:space-between; align-items:center;
+    padding:10px 16px; background:#fff; border-bottom:1px solid #e5e5e5; }
+  .topbar .r { display:flex; gap:20px; }
+  .ib { background:none; border:0; font-size:24px; color:#14532d; cursor:pointer; padding:0; }
+  .ib.on { color:#e53935; }
+
+  .scard { position:relative; margin:22px 14px 0; background:#fff; border-radius:18px; padding:14px; box-shadow:0 2px 10px rgba(0,0,0,.08); }
+  .srow { display:flex; gap:12px; align-items:center; }
+  .logo { width:64px; height:64px; border-radius:14px; object-fit:cover; background:#f6e9c8; flex:none;
+    display:flex; align-items:center; justify-content:center; font-size:30px; border:1px solid #eee; }
+  img.logo { display:block; }
+  .scard h1 { margin:0; font-size:1.3rem; }
+  .sub { margin:3px 0 0; font-size:.82rem; color:#666; }
+  .star { color:#f4b730; }
+  .tags { display:inline-block; margin-top:6px; background:#efefd0; border-radius:8px; padding:3px 8px; font-size:.78rem; color:#555; }
+  .fee { margin:6px 0 0; font-size:.82rem; color:#1e9a4b; font-weight:700; }
+  .promo { margin:10px 0 0; padding-top:8px; border-top:1px solid #eee; font-size:.85rem; font-weight:600; }
+  .mascot { position:absolute; top:-16px; right:8px; display:flex; align-items:center; gap:6px; background:#fff3d6;
+    border:1px solid #f0d9a8; border-radius:999px; padding:3px 12px 3px 3px; font-size:.78rem; font-weight:600; box-shadow:0 2px 6px rgba(0,0,0,.1); }
+  .mascot .m { width:34px; height:34px; border-radius:50%; object-fit:cover; background:#fff; display:flex; align-items:center; justify-content:center; font-size:22px; }
+  img.m { display:block; }
+
+  h2 { margin:18px 14px 8px; font-size:1.15rem; }
+
+  .cats { display:flex; gap:10px; overflow-x:auto; padding:4px 14px 8px; scrollbar-width:none; }
+  .cats::-webkit-scrollbar, .hero::-webkit-scrollbar, .chips::-webkit-scrollbar { display:none; }
+  .catb { flex:0 0 auto; width:96px; background:#fff; border:2px solid #e5e5e5; border-radius:14px; padding:8px 4px; text-align:center; cursor:pointer; font-size:.82rem; }
+  .catb.on { border-color:#1e9a4b; }
+  .catb .ci { height:44px; display:flex; align-items:center; justify-content:center; font-size:34px; }
+  .catb .ci img { height:44px; max-width:80px; object-fit:contain; display:block; }
+
+  .hero { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; padding:6px 14px; scrollbar-width:none; }
+  .slide { flex:0 0 88%; scroll-snap-align:center; border-radius:18px; overflow:hidden; cursor:pointer; aspect-ratio:16/7;
+    background:linear-gradient(135deg,#d9f2df,#f6e9c8); display:flex; align-items:center; justify-content:center; font-size:42px; }
+  .slide img { width:100%; height:100%; object-fit:cover; display:block; }
+  .dots { display:flex; justify-content:center; gap:6px; margin:6px 0 0; }
+  .dot { width:8px; height:8px; border-radius:50%; background:#ccc; }
+  .dot.on { width:22px; border-radius:999px; background:#1e9a4b; }
+
+  .chips { display:flex; gap:8px; overflow-x:auto; padding:0 14px 10px; scrollbar-width:none; }
+  .chip { flex:0 0 auto; padding:6px 14px; border:1px solid #ccc; border-radius:999px; background:#fff; font-size:.88rem; cursor:pointer; }
+  .chip.on { background:#1e9a4b; color:#fff; border-color:#1e9a4b; }
+
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:0 14px; }
+  .fc { background:#fff; border-radius:14px; padding:8px; box-shadow:0 2px 8px rgba(0,0,0,.08); cursor:pointer; display:flex; flex-direction:column; }
+  .pic { width:100%; aspect-ratio:1/.85; border-radius:10px; object-fit:cover; background:#f6e9c8; display:flex; align-items:center; justify-content:center; font-size:36px; }
+  img.pic { display:block; }
+  .fc h3 { margin:8px 2px 2px; font-size:.92rem; }
+  .fc .rt { margin:0 2px; font-size:.78rem; color:#666; min-height:1em; }
+  .fc .bot { display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:6px; }
+  .fc .pr { font-weight:700; font-size:.9rem; }
+  .addb { border:0; background:#1e9a4b; color:#fff; border-radius:8px; padding:6px 10px; font-weight:700; font-size:.85rem; cursor:pointer; }
+  .empty { grid-column:1 / -1; text-align:center; color:#666; margin:24px 0; }
+
+  .bar { position:fixed; left:50%; transform:translateX(-50%); bottom:calc(10px + env(safe-area-inset-bottom,0px));
+    width:calc(100% - 24px); max-width:396px; background:#fff; border:2px solid #1e9a4b; border-radius:18px;
+    padding:8px 8px 8px 14px; display:none; align-items:center; justify-content:space-between; gap:8px; box-shadow:0 4px 14px rgba(0,0,0,.15); }
+  .bar b { font-size:.9rem; }
+  .bar button { background:#1e9a4b; color:#fff; border:0; border-radius:12px; padding:12px; font-weight:700; font-size:.82rem; cursor:pointer; }
+  .toast { position:fixed; top:70px; left:50%; transform:translateX(-50%); background:#14532d; color:#fff; padding:8px 16px;
+    border-radius:999px; font-size:.85rem; display:none; z-index:9; }
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="hero"><button id="back" type="button" aria-label="Back">←</button><div id="cover"></div></div>
-  <div class="info">
-    <h1 id="name"></h1>
-    <p class="meta" id="meta"></p>
-    <span class="fee" id="fee"></span>
+  <div class="topbar">
+    <button class="ib" id="back" type="button" aria-label="Back">←</button>
+    <div class="r">
+      <button class="ib" id="searchB" type="button" aria-label="Search">🔍</button>
+      <button class="ib" id="fav" type="button" aria-label="Favorite">♡</button>
+      <button class="ib" id="share" type="button" aria-label="Share">⬆</button>
+    </div>
   </div>
-  <div class="tools" id="tools" hidden>
-    <input id="q" type="search" autocomplete="off">
-    <div class="chips" id="chips"></div>
-  </div>
-  <div id="menu"></div>
+
+  <div class="scard" id="scard"></div>
+
+  <h2 id="tCats"></h2>
+  <div class="cats" id="cats"></div>
+
+  <div class="hero" id="hero"></div>
+  <div class="dots" id="dots"></div>
+
+  <h2 id="tMenu"></h2>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
 </div>
-<div id="bd" hidden><div class="sheet" id="sheet"></div></div>
+
+<div class="bar" id="bar"><b id="barText"></b><button id="barBtn" type="button"></button></div>
+<div class="toast" id="toast"></div>
 
 <script type="module">
   import { db } from "./firebase-config.js";
-  import { doc, onSnapshot }
-    from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+  import { doc, onSnapshot } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+  // ===== இங்க மட்டும் மாத்தினா போதும் =====
+  const PAGES = { cart:"cart.html", food:"food.html", promo:"promo.html", search:"search.html", home:"home.html" };
+  const MASCOT = "elephant.png";
+  const AUTO_SLIDE_SECONDS = 4;
 
   const TEXT = {
-    en: { free:"Free Delivery", delivery:"Delivery", min:"min", none:"No items yet", notfound:"Shop not found", search:"Search food", all:"All", out:"Out of stock", variants:"Sizes", addons:"Add-ons", fees:"Extra charges", close:"Close", noresult:"Nothing found", other:"Other" },
-    ta: { free:"இலவச டெலிவரி", delivery:"டெலிவரி", min:"நிமி", none:"இன்னும் உணவுகள் இல்லை", notfound:"கடை கிடைக்கவில்லை", search:"உணவைத் தேடுங்கள்", all:"அனைத்தும்", out:"கையிருப்பு இல்லை", variants:"அளவுகள்", addons:"கூடுதல் சேர்க்கைகள்", fees:"கூடுதல் கட்டணங்கள்", close:"மூடு", noresult:"எதுவும் கிடைக்கவில்லை", other:"மற்றவை" },
-    si: { free:"නොමිලේ බෙදාහැරීම", delivery:"බෙදාහැරීම", min:"විනාඩි", none:"තවම ආහාර නැත", notfound:"කඩය හමු නොවීය", search:"ආහාර සොයන්න", all:"සියල්ල", out:"තොග නැත", variants:"ප්‍රමාණ", addons:"අමතර", fees:"අමතර ගාස්තු", close:"වසන්න", noresult:"කිසිවක් නැත", other:"වෙනත්" }
+    en: { menu:"Menu", cats:"Categories", all:"All", add:"+ Add", items:"Items added", viewCart:"VIEW CART & CHECKOUT →",
+          free:"Free Delivery", delivery:"Delivery", min:"mins", none:"No items yet", notfound:"Shop not found",
+          replaceCart:"Your cart has items from another shop. Clear it and start a new cart?", added:"Added to cart", copied:"Link copied" },
+    ta: { menu:"மெனு", cats:"வகைகள்", all:"அனைத்தும்", add:"+ சேர்", items:"உணவுகள் சேர்க்கப்பட்டன", viewCart:"கார்ட் பார்க்க →",
+          free:"இலவச டெலிவரி", delivery:"டெலிவரி", min:"நிமி", none:"இன்னும் உணவுகள் இல்லை", notfound:"கடை கிடைக்கவில்லை",
+          replaceCart:"உங்கள் கார்ட்டில் வேறு கடையின் உணவுகள் உள்ளன. அதை அழித்துப் புதிதாகத் தொடங்கவா?", added:"கார்ட்டில் சேர்க்கப்பட்டது", copied:"இணைப்பு நகலெடுக்கப்பட்டது" },
+    si: { menu:"මෙනුව", cats:"වර්ග", all:"සියල්ල", add:"+ එක් කරන්න", items:"අයිතම එක් කර ඇත", viewCart:"කාට් බලන්න →",
+          free:"නොමිලේ බෙදාහැරීම", delivery:"බෙදාහැරීම", min:"විනාඩි", none:"තවම ආහාර නැත", notfound:"කඩය හමු නොවීය",
+          replaceCart:"ඔබේ කාට් එකේ වෙනත් කඩයක ආහාර ඇත. එය හිස් කර අලුතින් ආරම්භ කරන්නද?", added:"කාට් එකට එක් කළා", copied:"සබැඳිය පිටපත් කළා" }
   };
 
-  const params = new URLSearchParams(location.search);
-  const id = params.get("id");
-  let lang = params.get("lang");
+  var params = new URLSearchParams(location.search);
+  var shopId = params.get("id");
+  var lang = params.get("lang");
   if (!lang) { try { lang = localStorage.getItem("lang"); } catch (e) {} }
   if (!TEXT[lang]) lang = "en";
-  const t = TEXT[lang];
+  var t = TEXT[lang];
   document.documentElement.lang = lang;
-  $q().placeholder = t.search;
-  function $q() { return document.getElementById("q"); }
 
-  const $ = x => document.getElementById(x);
-  const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
-  let S = null, catSel = "", query = "";
+  var $ = function (x) { return document.getElementById(x); };
+  var shop = null, curCat = null, curTag = "all", slideTimer = null;
 
-  $("back").onclick = () => {
-    if (history.length > 1) history.back();
-    else location.href = "home.html?lang=" + lang;
-  };
-
-  function picture(src, cls, phCls) {
-    const ph = mk("div", phCls, "🍽️");
+  function go(page, extra) { location.href = page + "?lang=" + lang + (extra ? "&" + extra : ""); }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+  function money(n) { return "Rs. " + Number(n || 0).toLocaleString("en-US"); }
+  function pic(src, cls, emoji) {
+    var ph = el("div", cls, emoji || "🍽️");
     if (!src) return ph;
-    const im = document.createElement("img");
-    im.className = cls; im.src = src; im.alt = "";
-    im.onerror = () => im.replaceWith(ph);
+    var im = el("img", cls); im.src = src; im.alt = "";
+    im.onerror = function () { im.replaceWith(ph); };
     return im;
   }
-
-  const isOut = f => f.inStock === false || f.stock === 0;
-  const rs = n => "Rs. " + n;
-  const tagsOf = f => [...(f.meals || []), ...(f.tags || [])];
-
-  function priceEl(f) {
-    const p = mk("div", "price");
-    if (f.offer > 0) { p.append(mk("span", "", rs(f.offer)), mk("s", "", rs(f.price))); }
-    else p.append(mk("span", "", rs(f.price)));
-    return p;
+  function toast(msg) {
+    var tt = $("toast"); tt.textContent = msg; tt.style.display = "block";
+    setTimeout(function () { tt.style.display = "none"; }, 1500);
   }
 
-  function header(s) {
-    document.title = s.name;
-    $("name").textContent = s.name;
-    const meta = $("meta"); meta.textContent = "";
-    if (s.rating) meta.appendChild(mk("span", "star", "★ "));
-    const parts = [];
-    if (s.rating) parts.push(Number(s.rating).toFixed(1));
-    if (s.time) parts.push(s.time + " " + t.min);
-    if (s.km) parts.push(Number(s.km).toFixed(1) + " km");
-    meta.appendChild(document.createTextNode(parts.join(" • ")));
-    const fee = $("fee");
-    fee.textContent = s.fee > 0 ? t.delivery + ": LKR " + s.fee : t.free;
-    fee.className = "fee" + (s.fee > 0 ? " paid" : "");
-    const cover = $("cover"); cover.innerHTML = "";
-    cover.appendChild(picture(s.img, "cover", "cover-ph"));
+  // ===== கார்ட் =====
+  function getCart() {
+    try { return JSON.parse(localStorage.getItem("cart") || "{}"); } catch (e) { return {}; }
+  }
+  function totals(c) {
+    var n = 0, s = 0;
+    Object.keys(c.items || {}).forEach(function (k) { var i = c.items[k]; n += i.qty; s += i.qty * i.price; });
+    return { n: n, s: s };
+  }
+  function saveCart(c) {
+    try {
+      localStorage.setItem("cart", JSON.stringify(c));
+      localStorage.setItem("cartCount", String(totals(c).n));
+    } catch (e) {}
+  }
+  function addToCart(f) {
+    var c = getCart();
+    if (c.shopId && c.shopId !== shopId && Object.keys(c.items || {}).length) {
+      if (!confirm(t.replaceCart)) return;
+      c = {};
+    }
+    c.shopId = shopId; c.shopName = shop.name; c.items = c.items || {};
+    var it = c.items[f.id] || { name: f.name, price: f.price, img: f.img || "", qty: 0 };
+    it.qty++;
+    c.items[f.id] = it;
+    saveCart(c);
+    renderBar();
+    toast(t.added);
+  }
+  function renderBar() {
+    var c = getCart(), tt = totals(c), bar = $("bar");
+    if (c.shopId === shopId && tt.n > 0) {
+      $("barText").textContent = tt.n + " " + t.items + " • " + money(tt.s);
+      bar.style.display = "flex";
+    } else {
+      bar.style.display = "none";
+    }
   }
 
-  function renderMenu() {
-    const items = S.menu || [], box = $("menu");
+  // ===== காட்சி =====
+  function getCats() {
+    if (shop.cats && shop.cats.length) return shop.cats;
+    var seen = {}, out = [];
+    (shop.menu || []).forEach(function (f) {
+      if (f.cat && !seen[f.cat]) { seen[f.cat] = 1; out.push({ id: f.cat, name: f.cat }); }
+    });
+    return out;
+  }
+
+  function renderCard() {
+    var box = $("scard"); box.innerHTML = "";
+    var m = el("div", "mascot");
+    m.appendChild(pic(MASCOT, "m", "🐘"));
+    m.appendChild(document.createTextNode(shop.mascotText || (shop.name + " Favorites!")));
+    box.appendChild(m);
+
+    var row = el("div", "srow");
+    row.appendChild(pic(shop.logo || shop.img, "logo", "🍽️"));
+    var info = el("div");
+    info.appendChild(el("h1", "", shop.name));
+    var sub = el("p", "sub");
+    var parts = [];
+    if (shop.area) parts.push(shop.area);
+    if (shop.km) parts.push(Number(shop.km).toFixed(1) + " km");
+    if (shop.time) parts.push(shop.time + " " + t.min);
+    sub.appendChild(document.createTextNode(parts.join(" • ") + (parts.length && shop.rating ? " • " : "")));
+    if (shop.rating) {
+      sub.appendChild(el("span", "star", "★ "));
+      sub.appendChild(document.createTextNode(Number(shop.rating).toFixed(1)));
+    }
+    info.appendChild(sub);
+    if (shop.tags) info.appendChild(el("span", "tags", shop.tags));
+    info.appendChild(el("p", "fee", shop.fee > 0 ? t.delivery + ": " + money(shop.fee) : t.free));
+    row.appendChild(info);
+    box.appendChild(row);
+    if (shop.promoText) box.appendChild(el("div", "promo", "🏷️ " + shop.promoText));
+  }
+
+  function renderCats() {
+    var cats = getCats(), box = $("cats");
     box.innerHTML = "";
-    $("tools").hidden = !items.length;
-    if (!items.length) { box.appendChild(mk("div", "empty", t.none)); return; }
-
-    const cats = [];
-    items.forEach(f => { const c = f.cat || t.other; if (!cats.includes(c)) cats.push(c); });
-    if (catSel && !cats.includes(catSel)) catSel = "";
-    const chips = $("chips"); chips.innerHTML = "";
-    [["", t.all], ...cats.map(c => [c, c])].forEach(([v, label]) => {
-      const b = mk("button", "chip" + (catSel === v ? " on" : ""), label); b.type = "button";
-      b.onclick = () => { catSel = v; renderMenu(); };
-      chips.appendChild(b);
+    $("tCats").style.display = box.style.display = cats.length ? "" : "none";
+    cats.forEach(function (c) {
+      var b = el("div", "catb" + (c.id === curCat ? " on" : ""));
+      var ci = el("div", "ci");
+      ci.appendChild(pic(c.img, "", c.icon || "🍽️"));
+      b.appendChild(ci);
+      b.appendChild(el("div", "", c.name));
+      b.onclick = function () { curCat = c.id; curTag = "all"; renderCats(); renderChips(); renderGrid(); };
+      box.appendChild(b);
     });
+  }
 
-    const q = query.trim().toLowerCase();
-    let shown = 0;
-    cats.filter(c => !catSel || c === catSel).forEach(c => {
-      const list = items.filter(f => (f.cat || t.other) === c && (!q || (f.name || "").toLowerCase().includes(q)));
-      if (!list.length) return;
-      box.appendChild(mk("h2", "cat", c));
-      list.forEach(f => { shown++; box.appendChild(card(f)); });
+  function renderHero() {
+    var box = $("hero"), dots = $("dots");
+    box.innerHTML = ""; dots.innerHTML = "";
+    var promos = (shop.promos && shop.promos.length) ? shop.promos : ["", "", ""];
+    promos.forEach(function (p, i) {
+      var s = el("div", "slide");
+      s.appendChild(pic(p, "", "🎉"));
+      s.firstChild.style.width = "100%"; s.firstChild.style.height = "100%";
+      s.onclick = function () { go(PAGES.promo, "id=" + shopId + "&n=" + (i + 1)); };
+      box.appendChild(s);
+      dots.appendChild(el("span", i === 0 ? "dot on" : "dot"));
     });
-    if (!shown) box.appendChild(mk("div", "empty", t.noresult));
+    var cur = 0;
+    clearInterval(slideTimer);
+    slideTimer = setInterval(function () {
+      cur = (cur + 1) % promos.length;
+      var item = box.children[cur];
+      box.scrollTo({ left: item.offsetLeft - (box.clientWidth - item.clientWidth) / 2, behavior: "smooth" });
+    }, AUTO_SLIDE_SECONDS * 1000);
+    box.onscroll = function () {
+      var center = box.scrollLeft + box.clientWidth / 2, best = 0, dist = 1e9;
+      Array.prototype.forEach.call(box.children, function (c, i) {
+        var d = Math.abs(c.offsetLeft + c.clientWidth / 2 - center);
+        if (d < dist) { dist = d; best = i; }
+      });
+      cur = best;
+      Array.prototype.forEach.call(dots.children, function (d, i) { d.className = i === best ? "dot on" : "dot"; });
+    };
+    box.ontouchstart = function () { clearInterval(slideTimer); };
   }
 
-  function card(f) {
-    const d = mk("div", "food" + (isOut(f) ? " out" : ""));
-    d.appendChild(picture(f.img, "", "ph"));
-    const tx = mk("div", "t");
-    tx.append(mk("h3", "", f.name), priceEl(f));
-    const tg = mk("div", "tags");
-    if (isOut(f)) tg.appendChild(mk("span", "tag bad", t.out));
-    tagsOf(f).forEach(x => tg.appendChild(mk("span", "tag", x)));
-    if (tg.children.length) tx.appendChild(tg);
-    d.appendChild(tx);
-    d.onclick = () => openSheet(f);
-    return d;
+  function inCat() {
+    return (shop.menu || []).filter(function (f) { return !curCat || f.cat === curCat; });
   }
 
-  function section(title, rows) {
-    const w = mk("div");
-    w.appendChild(mk("h4", "", title));
-    rows.forEach(([a, b]) => { const r = mk("div", "row"); r.append(mk("span", "", a), mk("span", "", b)); w.appendChild(r); });
-    return w;
+  function renderChips() {
+    var box = $("chips"), tags = [];
+    inCat().forEach(function (f) { if (f.tag && tags.indexOf(f.tag) < 0) tags.push(f.tag); });
+    box.innerHTML = "";
+    box.style.display = tags.length ? "" : "none";
+    ["all"].concat(tags).forEach(function (g) {
+      var c = el("div", "chip" + (g === curTag ? " on" : ""), g === "all" ? t.all : g);
+      c.onclick = function () { curTag = g; renderChips(); renderGrid(); };
+      box.appendChild(c);
+    });
   }
 
-  function openSheet(f) {
-    const sh = $("sheet"); sh.innerHTML = "";
-    sh.appendChild(picture(f.img, "big", "big-ph"));
-    const b = mk("div", "sbody");
-    b.append(mk("h2", "", f.name), priceEl(f));
-    const tg = mk("div", "tags");
-    if (isOut(f)) tg.appendChild(mk("span", "tag bad", t.out));
-    tagsOf(f).forEach(x => tg.appendChild(mk("span", "tag", x)));
-    if (tg.children.length) b.appendChild(tg);
-    const extra = p => p > 0 ? "+ " + rs(p) : "—";
-    if ((f.variants || []).length) b.appendChild(section(t.variants, f.variants.map(v => [v.n, extra(v.p)])));
-    if ((f.addons || []).length) b.appendChild(section(t.addons, f.addons.map(v => [v.n, extra(v.p)])));
-    if ((f.fees || []).length) b.appendChild(section(t.fees, f.fees.map(v => [v.n, v.t === "%" ? v.p + "%" : rs(v.p)])));
-    sh.appendChild(b);
-    const c = mk("button", "", t.close); c.id = "close"; c.type = "button"; c.onclick = closeSheet;
-    sh.appendChild(c);
-    $("bd").hidden = false; document.body.style.overflow = "hidden";
+  function renderGrid() {
+    var box = $("grid"); box.innerHTML = "";
+    var list = inCat().filter(function (f) { return curTag === "all" || f.tag === curTag; });
+    if (!list.length) { box.appendChild(el("div", "empty", t.none)); return; }
+    list.forEach(function (f) {
+      var c = el("div", "fc");
+      c.appendChild(pic(f.img, "pic", "🍽️"));
+      c.appendChild(el("h3", "", f.name));
+      var rt = el("p", "rt");
+      if (f.rating) { rt.appendChild(el("span", "star", "★ ")); rt.appendChild(document.createTextNode(Number(f.rating).toFixed(1))); }
+      c.appendChild(rt);
+      var bot = el("div", "bot");
+      bot.appendChild(el("span", "pr", money(f.price)));
+      var a = el("button", "addb", t.add); a.type = "button";
+      a.onclick = function (e) { e.stopPropagation(); addToCart(f); };
+      bot.appendChild(a);
+      c.appendChild(bot);
+      c.onclick = function () { go(PAGES.food, "id=" + f.id + "&shop=" + shopId); };
+      box.appendChild(c);
+    });
   }
-  function closeSheet() { $("bd").hidden = true; document.body.style.overflow = ""; }
-  $("bd").onclick = e => { if (e.target === $("bd")) closeSheet(); };
-  $("q").oninput = () => { query = $("q").value; if (S) renderMenu(); };
 
-  if (!id) {
-    $("name").textContent = t.notfound;
+  function render() {
+    document.title = shop.name;
+    $("tCats").textContent = t.cats;
+    $("tMenu").textContent = t.menu;
+    $("barBtn").textContent = t.viewCart;
+    var cats = getCats();
+    if (cats.length && !cats.some(function (c) { return c.id === curCat; })) curCat = cats[0].id;
+    if (!cats.length) curCat = null;
+    renderCard(); renderCats(); renderHero(); renderChips(); renderGrid(); renderBar();
+  }
+
+  // ===== பட்டன்கள் =====
+  $("back").onclick = function () {
+    if (history.length > 1) history.back(); else go(PAGES.home);
+  };
+  $("searchB").onclick = function () { go(PAGES.search, "shop=" + shopId); };
+  $("barBtn").onclick = function () { go(PAGES.cart); };
+  $("bar").onclick = function (e) { if (e.target.id !== "barBtn") go(PAGES.cart); };
+
+  var favKey = "fav_" + shopId;
+  function showFav() {
+    var on = false;
+    try { on = localStorage.getItem(favKey) === "1"; } catch (e) {}
+    $("fav").textContent = on ? "♥" : "♡";
+    $("fav").className = on ? "ib on" : "ib";
+  }
+  $("fav").onclick = function () {
+    try { localStorage.setItem(favKey, localStorage.getItem(favKey) === "1" ? "0" : "1"); } catch (e) {}
+    showFav();
+  };
+  showFav();
+
+  $("share").onclick = function () {
+    if (navigator.share) {
+      navigator.share({ title: shop ? shop.name : "RIKA", url: location.href }).catch(function () {});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(location.href); toast(t.copied);
+    }
+  };
+
+  // ===== Firebase =====
+  if (!shopId) {
+    $("scard").textContent = t.notfound;
   } else {
-    onSnapshot(doc(db, "shops", id), snap => {
-      if (!snap.exists()) { $("name").textContent = t.notfound; return; }
-      S = snap.data(); header(S); renderMenu();
-    }, err => { $("name").textContent = "Error: " + err.message; });
+    onSnapshot(doc(db, "shops", shopId), function (snap) {
+      if (!snap.exists()) { $("scard").textContent = t.notfound; return; }
+      shop = snap.data();
+      render();
+    }, function (err) { $("scard").textContent = "Error: " + err.message; });
   }
 </script>
 </body>
