@@ -14,8 +14,7 @@
   .screen { width:100%; max-width:420px; padding:20px; text-align:center; position:relative; }
   .back { position:absolute; left:20px; top:28px; background:none; border:0; font-size:28px; color:#14532d; cursor:pointer; }
   .logo { width:180px; margin-top:10px; }
-  .mascot { width:110px; margin-top:8px; }
-  h1 { color:#14532d; font-size:1.8rem; margin:14px 0 6px; }
+  h1 { color:#14532d; font-size:1.8rem; margin:22px 0 6px; }
   .sub { color:#333; margin:0 0 22px; }
 
   .option {
@@ -47,8 +46,6 @@
   <div class="screen">
     <button class="back" onclick="history.back()" aria-label="Back">←</button>
     <img class="logo" src="1797680489370.png" alt="RIKA Food & Delivery">
-    <br>
-    <img class="mascot" src="mascot.png" alt="">
     <h1>Choose Your Language</h1>
     <p class="sub">Select your preferred language to continue</p>
 
@@ -75,7 +72,7 @@
   </div>
 
   <script>
-    const NEXT_PAGE = "home.html";   // அடுத்த பக்கத்தோட பேர்
+    const NEXT_PAGE = "Page3.html";
     let selected = "en";
 
     document.querySelectorAll(".option").forEach(function (btn) {
@@ -89,27 +86,9 @@
     });
 
     document.getElementById("continue").onclick = function () {
-      localStorage.setItem("lang", selected);
-      window.location.href = NEXT_PAGE;
+      try { localStorage.setItem("lang", selected); } catch (e) {}
+      window.location.href = NEXT_PAGE + "?lang=" + selected;
     };
   </script>
 </body>
-</html><script>
-  const NEXT_PAGE = "Page3.html";
-  let selected = "en";
-
-  document.querySelectorAll(".option").forEach(function (btn) {
-    btn.onclick = function () {
-      document.querySelectorAll(".option").forEach(function (b) {
-        b.classList.remove("selected");
-      });
-      btn.classList.add("selected");
-      selected = btn.dataset.lang;
-    };
-  });
-
-  document.getElementById("continue").onclick = function () {
-    try { localStorage.setItem("lang", selected); } catch (e) {}
-    window.location.href = NEXT_PAGE + "?lang=" + selected;
-  };
-</script>
+</html>
