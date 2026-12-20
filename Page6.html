@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Welcome Back</title>
+<style>
+  * { box-sizing:border-box; }
+  html, body { height:100%; margin:0; overflow:hidden; }
+  body {
+    background:#fdfcf6;
+    font-family:system-ui, "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif;
+    display:flex; justify-content:center;
+  }
+  .screen {
+    width:100%; max-width:420px; height:100dvh;
+    padding:12px 20px 10px; text-align:center;
+    display:flex; flex-direction:column;
+  }
+  .top { flex:none; display:flex; justify-content:space-between; align-items:center; }
+  #back { background:none; border:0; font-size:28px; color:#14532d; cursor:pointer; }
+  #langSel {
+    border:1px solid #ddd; border-radius:999px; padding:8px 12px;
+    background:#fff; font-size:1rem; color:#222;
+  }
+
+  .hero-wrap { flex:1; min-height:0; display:flex; align-items:center; justify-content:center; }
+  .hero { max-width:100%; max-height:100%; object-fit:contain; }
+
+  h1 { flex:none; color:#14532d; font-size:clamp(1.4rem, 5vw, 1.8rem); margin:6px 0 2px; }
+  .sub { flex:none; color:#333; margin:0 0 10px; font-size:clamp(.85rem, 3.3vw, 1rem); }
+
+  .phone {
+    flex:none; display:flex; gap:10px; align-items:center; text-align:left;
+    border:2px solid #1e9a4b; border-radius:14px; padding:8px 10px; background:#fff;
+  }
+  .code { background:#f3f3f3; border:1px solid #ddd; border-radius:10px; padding:10px; font-weight:600; }
+  .phone label { display:block; font-size:.75rem; color:#666; }
+  .phone input { border:0; outline:0; font-size:1.1rem; width:100%; background:transparent; }
+
+  .otp-title { flex:none; margin:10px 0 6px; color:#222; font-size:.95rem; }
+  .otp { flex:none; display:flex; justify-content:center; gap:12px; }
+  .otp input {
+    width:48px; height:50px; text-align:center; font-size:1.5rem;
+    border:1px solid #ccc; border-radius:10px; background:#fff;
+  }
+  .resend { flex:none; margin:6px 0 2px; font-size:.85rem; color:#666; min-height:1.2em; }
+  .resend button { background:none; border:0; color:#1e9a4b; font-weight:700; cursor:pointer; font-size:.85rem; }
+  .msg { flex:none; color:#c62828; font-size:.85rem; min-height:1.2em; }
+
+  .continue {
+    flex:none; width:100%; padding:14px; border:3px solid #f4b730; border-radius:999px;
+    background:#1e9a4b; color:#fff; font-size:1.15rem; font-weight:700; cursor:pointer;
+  }
+  .or { flex:none; margin:8px 0 6px; font-size:.9rem; color:#666; }
+  .social { flex:none; display:flex; gap:12px; }
+  .social button {
+    flex:1; padding:11px; border:1px solid #ddd; border-radius:10px;
+    background:#fff; font-size:1rem; cursor:pointer;
+  }
+  .terms { flex:none; color:#666; font-size:.8rem; margin-top:8px; }
+</style>
+</head>
+<body>
+  <div class="screen">
+    <div class="top">
+      <button id="back" aria-label="Back">←</button>
+      <select id="langSel">
+        <option value="en">EN</option>
+        <option value="ta">TA</option>
+        <option value="si">SI</option>
+      </select>
+    </div>
+
+    <div class="hero-wrap">
+      <img class="hero" src="1797770653161.png" alt="">
+    </div>
+
+    <h1 id="welcome"></h1>
+    <p class="sub" id="sub"></p>
+
+    <div class="phone">
+      <span class="code">+94</span>
+      <div style="flex:1">
+        <label id="mobileLabel"></label>
+        <input id="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="77 123 4567">
+      </div>
+    </div>
+
+    <div class="otp-title" id="otpTitle"></div>
+    <div class="otp" id="otpBoxes">
+      <input maxlength="1" inputmode="numeric">
+      <input maxlength="1" inputmode="numeric">
+      <input maxlength="1" inputmode="numeric">
+      <input maxlength="1" inputmode="numeric">
+    </div>
+    <div class="resend" id="resend"></div>
+    <div class="msg" id="msg"></div>
+
+    <button class="continue" id="continue"></button>
+    <div class="or" id="orText"></div>
+    <div class="social">
+      <button id="google">Google</button>
+      <button id="apple">Apple</button>
+    </div>
+    <div class="terms" id="terms"></div>
+  </div>
+
+  <script>
+    const HOME_PAGE   = "home.html";    // ஏற்கனவே கணக்கு இருந்தா
+    const SIGNUP_PAGE = "Page7.html";   // கணக்கு இல்லன்னா சைன்அப் பக்கம்
+    const RESEND_SECONDS = 45;
+
+    const TEXT = {
+      en: {
+        welcome:"Welcome Back", sub:"Enter your mobile number to continue",
+        mobile:"Mobile Number", otp:"Enter 4-Digit OTP",
+        resendIn:"Resend OTP in ", resendBtn:"Resend OTP",
+        cont:"CONTINUE →", or:"Or continue with", terms:"Terms & Privacy Policy",
+        errPhone:"Enter a valid mobile number", errOtp:"Enter the 4-digit OTP", errWrong:"Incorrect OTP. Try again."
+      },
+      ta: {
+        welcome:"மீண்டும் வரவேற்கிறோம்", sub:"தொடர உங்கள் மொபைல் எண்ணை உள்ளிடவும்",
+        mobile:"மொபைல் எண்", otp:"4 இலக்க OTP ஐ உள்ளிடவும்",
+        resendIn:"OTP மீண்டும் அனுப்ப ", resendBtn:"OTP மீண்டும் அனுப்பு",
+        cont:"தொடரவும் →", or:"அல்லது இதன் மூலம் தொடரவும்", terms:"விதிமுறைகள் & தனியுரிமைக் கொள்கை",
+        errPhone:"சரியான மொபைல் எண்ணை உள்ளிடவும்", errOtp:"4 இலக்க OTP ஐ உள்ளிடவும்", errWrong:"OTP தவறு. மீண்டும் முயற்சிக்கவும்."
+      },
+      si: {
+        welcome:"නැවත සාදරයෙන් පිළිගනිමු", sub:"ඉදිරියට යාමට ඔබේ ජංගම දුරකථන අංකය ඇතුළත් කරන්න",
+        mobile:"ජංගම දුරකථන අංකය", otp:"ඉලක්කම් 4 OTP ඇතුළත් කරන්න",
+        resendIn:"OTP නැවත යැවීමට ", resendBtn:"OTP නැවත යවන්න",
+        cont:"ඉදිරියට →", or:"හෝ මෙයින් ඉදිරියට යන්න", terms:"නියමයන් සහ පෞද්ගලිකත්ව ප්‍රතිපත්තිය",
+        errPhone:"වලංගු ජංගම අංකයක් ඇතුළත් කරන්න", errOtp:"ඉලක්කම් 4 OTP ඇතුළත් කරන්න", errWrong:"OTP වැරදියි. නැවත උත්සාහ කරන්න."
+      }
+    };
+
+    // ---------- பின்னணி (backend) பகுதி ----------
+    // இவை இப்போ சோதனைக்கான தற்காலிக வரிகள். உண்மையான SMS சேவை / டேட்டாபேஸ் வந்ததும்
+    // இந்த 3 function உள்ளே மட்டும் மாத்தினா போதும், மத்த கோடு அப்படியே இருக்கும்.
+    function sendOtp(phone) {
+      // TODO: SMS சேவை மூலம் OTP அனுப்பு
+      return Promise.resolve(true);
+    }
+    function verifyOtp(phone, otp) {
+      // TODO: சர்வரில் OTP சரிபார். (தற்காலிகம்: எந்த 4 இலக்கமும் ஏற்கும்)
+      return Promise.resolve(true);
+    }
+    function userExists(phone) {
+      // TODO: டேட்டாபேஸில் இந்த நம்பர் இருக்கான்னு பார். (தற்காலிகம்: போனுக்குள்ள சேமிச்ச பட்டியல்)
+      var users = [];
+      try { users = JSON.parse(localStorage.getItem("users") || "[]"); } catch (e) {}
+      return Promise.resolve(users.indexOf(phone) >= 0);
+    }
+    // ---------------------------------------------
+
+    var lang = new URLSearchParams(location.search).get("lang");
+    if (!lang) { try { lang = localStorage.getItem("lang"); } catch (e) {} }
+    if (!TEXT[lang]) lang = "en";
+
+    var phoneInput = document.getElementById("phone");
+    var boxes = document.querySelectorAll("#otpBoxes input");
+    var msg = document.getElementById("msg");
+    var resend = document.getElementById("resend");
+    var secondsLeft = 0, timer = null, otpSentFor = "";
+
+    function $(id) { return document.getElementById(id); }
+
+    function render() {
+      var t = TEXT[lang];
+      document.documentElement.lang = lang;
+      $("langSel").value = lang;
+      $("welcome").textContent = t.welcome;
+      $("sub").textContent = t.sub;
+      $("mobileLabel").textContent = t.mobile;
+      $("otpTitle").textContent = t.otp;
+      $("continue").textContent = t.cont;
+      $("orText").textContent = t.or;
+      $("terms").textContent = t.terms;
+      drawResend();
+    }
+
+    function drawResend() {
+      var t = TEXT[lang];
+      resend.innerHTML = "";
+      if (!otpSentFor) return;
+      if (secondsLeft > 0) {
+        var m = Math.floor(secondsLeft / 60), s = secondsLeft % 60;
+        resend.textContent = t.resendIn + m + ":" + (s < 10 ? "0" : "") + s;
+      } else {
+        var b = document.createElement("button");
+        b.textContent = t.resendBtn;
+        b.onclick = function () { startOtp(cleanPhone()); };
+        resend.appendChild(b);
+      }
+    }
+
+    function startTimer() {
+      clearInterval(timer);
+      secondsLeft = RESEND_SECONDS;
+      drawResend();
+      timer = setInterval(function () {
+        secondsLeft--;
+        drawResend();
+        if (secondsLeft <= 0) clearInterval(timer);
+      }, 1000);
+    }
+
+    function cleanPhone() {
+      var d = phoneInput.value.replace(/\D/g, "");
+      if (d.charAt(0) === "0") d = d.slice(1);
+      return d;
+    }
+
+    function startOtp(phone) {
+      otpSentFor = phone;
+      sendOtp(phone);
+      startTimer();
+    }
+
+    phoneInput.addEventListener("input", function () {
+      msg.textContent = "";
+      var p = cleanPhone();
+      if (p.length === 9 && p !== otpSentFor) startOtp(p);
+    });
+
+    boxes.forEach(function (box, i) {
+      box.addEventListener("input", function () {
+        box.value = box.value.replace(/\D/g, "");
+        msg.textContent = "";
+        if (box.value && i < boxes.length - 1) boxes[i + 1].focus();
+      });
+      box.addEventListener("keydown", function (e) {
+        if (e.key === "Backspace" && !box.value && i > 0) boxes[i - 1].focus();
+      });
+    });
+
+    $("continue").onclick = function () {
+      var t = TEXT[lang];
+      var phone = cleanPhone();
+      var otp = Array.prototype.map.call(boxes, function (b) { return b.value; }).join("");
+
+      if (phone.length !== 9) { msg.textContent = t.errPhone; return; }
+      if (otp.length !== 4)   { msg.textContent = t.errOtp;   return; }
+
+      verifyOtp(phone, otp).then(function (ok) {
+        if (!ok) { msg.textContent = t.errWrong; return; }
+        return userExists(phone).then(function (exists) {
+          try { localStorage.setItem("phone", phone); } catch (e) {}
+          if (exists) {
+            // ஏற்கனவே கணக்கு இருக்கு → லாகின் அடையாளம் சேமிச்சு ஹோம் பக்கம்
+            try { localStorage.setItem("loggedIn", "yes"); } catch (e) {}
+            location.replace(HOME_PAGE);
+          } else {
+            // கணக்கு இல்ல → சைன்அப் பக்கம்
+            location.href = SIGNUP_PAGE + "?lang=" + lang;
+          }
+        });
+      });
+    };
+
+    $("langSel").onchange = function () {
+      lang = this.value;
+      try { localStorage.setItem("lang", lang); } catch (e) {}
+      render();
+    };
+    $("back").onclick = function () { history.back(); };
+
+    // TODO: Google / Apple லாகின் பின்னாடி இணைக்கணும்
+    $("google").onclick = function () {};
+    $("apple").onclick = function () {};
+
+    render();
+  </script>
+</body>
+</html>
