@@ -22,6 +22,11 @@
   .badge { font-size:.7rem; border-radius:6px; padding:1px 6px; color:#fff; background:#e08a00; margin-left:4px; }
   .badge.out { background:#c62828; }
   .msg { color:#1e9a4b; min-height:1.2em; margin-top:6px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .topbar button { width:auto; margin:0 0 12px; padding:8px 14px; background:#fff; color:#c62828; border:1px solid #e2b9b6; }
+  #login { background:#fff; border-radius:18px; padding:18px; box-shadow:0 6px 20px rgba(60,40,10,.1); margin-top:10px; }
+  #login .alt { background:none; color:#c4512b; }
+  .hint { margin:0 0 10px; font-size:.82rem; color:#b2461f; min-height:1em; }
 
   /* Add Item screen */
   #sheet { position:fixed; inset:0; z-index:20; background:#fbf6e6; display:flex; flex-direction:column; align-items:center; }
@@ -62,10 +67,18 @@
 </head>
 <body>
 <div class="app">
-  <h1>RIKA Merchant Dashboard</h1>
-
-  <select id="shopSel"></select>
-  <button id="newShop" type="button">+ New shop</button>
+  <div id="login">
+    <h1>RIKA Merchant</h1>
+    <div id="lPick"><label>Shop name</label><select id="lShop"></select><p class="hint" id="lHint"></p></div>
+    <div id="lNameBox" style="display:none"><label>New shop name</label><input id="lName"></div>
+    <label>4-digit number</label>
+    <input id="lCode" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off">
+    <label>Password</label>
+    <input id="lPass" type="password" placeholder="Password" autocomplete="current-password">
+    <button id="lGo" type="button">Log in</button>
+    <button id="lNew" type="button" class="alt">+ Create new shop</button>
+  </div>
+  <div class="topbar" id="topbar" style="display:none"><h1>RIKA Merchant</h1><button id="out" type="button">Log out</button></div>
 
   <div id="editor" style="display:none">
     <h2>Shop details</h2>
@@ -164,20 +177,26 @@
     fees:     { rows:"fRows", chips:"fChips", typed:true,  pre: () => FEES }
   };
 
-  function msg(t) { $("msg").textContent = t; }
+  function msg(t, bad) { $("msg").textContent = t; $("msg").style.color = bad ? "#c62828" : ""; }
+  let creating = false, first = true;
 
   onSnapshot(collection(db, "shops"), snap => {
     shops = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    const sel = $("shopSel");
-    const keep = cur ? cur.id : "";
+    const sel = $("lShop"), keep = sel.value;
     sel.innerHTML = '<option value="">-- Select shop --</option>';
     shops.forEach(s => {
       const o = document.createElement("option");
       o.value = s.id; o.textContent = s.name;
       sel.appendChild(o);
     });
-    sel.value = keep;
-  }, err => msg("Error: " + err.message));
+    sel.value = keep; hintUpd();
+    if (first) {
+      first = false;
+      let sid = ""; try { sid = sessionStorage.getItem("rikaShop") || ""; } catch (e) {}
+      const s = shops.find(x => x.id === sid);
+      if (s && s.pw) enter(s);
+    }
+  }, err => msg("Error: " + err.message, 1));
 
   function load(s) {
     cur = s;
@@ -328,22 +347,73 @@
     await doSave();
   };
 
-  /* ---------- shop ---------- */
-  $("shopSel").onchange = () => {
-    const s = shops.find(x => x.id === $("shopSel").value);
-    load(s ? JSON.parse(JSON.stringify(s)) : null);
+  /* ---------- login ---------- */
+  async function hash(id, code, pass) {
+    const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(id + ":" + code + ":" + pass));
+    return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
+  }
+  function hintUpd() {
+    const s = shops.find(x => x.id === $("lShop").value);
+    $("lHint").textContent = s && !s.pw ? "This shop has no login yet. Enter a new 4-digit number and password to set it." : "";
+  }
+  function enter(s) {
+    $("login").style.display = "none"; $("topbar").style.display = "flex";
+    load(JSON.parse(JSON.stringify(s)));
+    try { sessionStorage.setItem("rikaShop", s.id); } catch (e) {}
+  }
+  function logout() {
+    try { sessionStorage.removeItem("rikaShop"); } catch (e) {}
+    load(null);
+    $("topbar").style.display = "none"; $("login").style.display = "block";
+    $("lCode").value = ""; $("lPass").value = ""; msg("");
+  }
+  function setMode(c) {
+    creating = c;
+    $("lPick").style.display = c ? "none" : "block";
+    $("lNameBox").style.display = c ? "block" : "none";
+    $("lGo").textContent = c ? "Create shop" : "Log in";
+    $("lNew").textContent = c ? "← Back to log in" : "+ Create new shop";
     msg("");
+  }
+  $("lShop").onchange = hintUpd;
+  $("lNew").onclick = () => setMode(!creating);
+  $("out").onclick = logout;
+
+  $("lGo").onclick = async () => {
+    const code = $("lCode").value.trim(), pass = $("lPass").value;
+    if (!/^\d{4}$/.test(code)) return msg("Enter a 4-digit number", 1);
+    if (pass.length < 4) return msg("Password needs at least 4 characters", 1);
+    try {
+      if (creating) {
+        const name = $("lName").value.trim();
+        if (!name) return msg("Enter the shop name", 1);
+        if (shops.some(x => (x.name || "").trim().toLowerCase() === name.toLowerCase())) return msg("This shop name is already used", 1);
+        const id = "sh" + Date.now();
+        const s = { name, img: "", fee: 0, time: "20-30", km: 1, rating: 4.5, menu: [], pw: await hash(id, code, pass) };
+        await setDoc(doc(db, "shops", id), s);
+        enter({ id, ...s }); setMode(false); $("lName").value = ""; msg("Shop created ✔");
+        return;
+      }
+      const s = shops.find(x => x.id === $("lShop").value);
+      if (!s) return msg("Choose your shop", 1);
+      const h = await hash(s.id, code, pass);
+      if (!s.pw) {
+        await setDoc(doc(db, "shops", s.id), { pw: h }, { merge: true });
+        enter({ ...s, pw: h }); msg("Login set ✔");
+        return;
+      }
+      if (s.pw !== h) return msg("Wrong number or password", 1);
+      enter(s); msg("");
+    } catch (e) { msg("Error: " + e.message, 1); }
   };
 
-  $("newShop").onclick = () => {
-    $("shopSel").value = "";
-    load({ id: "sh" + Date.now(), name: "", img: "", fee: 0, time: "20-30", km: 1, rating: 4.5, menu: [] });
-    msg("");
-  };
-
+  /* ---------- save / delete ---------- */
   async function doSave() {
     cur.name = $("name").value.trim();
-    if (!cur.name) { msg("Enter shop name, then press Save shop"); return; }
+    if (!cur.name) { msg("Enter shop name, then press Save shop", 1); return; }
+    if (shops.some(x => x.id !== cur.id && (x.name || "").trim().toLowerCase() === cur.name.toLowerCase())) {
+      msg("This shop name is already used", 1); return;
+    }
     cur.img  = $("img").value.trim();
     cur.fee  = Number($("fee").value) || 0;
     cur.time = $("time").value.trim();
@@ -352,7 +422,7 @@
       const { id, ...data } = cur;
       await setDoc(doc(db, "shops", id), data);
       msg("Saved ✔");
-    } catch (e) { msg("Error: " + e.message); }
+    } catch (e) { msg("Error: " + e.message, 1); }
   }
   $("save").onclick = doSave;
 
@@ -360,9 +430,9 @@
     if (!confirm("Delete this shop?")) return;
     try {
       await deleteDoc(doc(db, "shops", cur.id));
-      load(null);
+      logout();
       msg("Deleted");
-    } catch (e) { msg("Error: " + e.message); }
+    } catch (e) { msg("Error: " + e.message, 1); }
   };
 </script>
 </body>
