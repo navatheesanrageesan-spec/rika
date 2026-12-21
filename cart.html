@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Basket</title>
+<style>
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html, body { margin:0; background:#fbf6e6; overflow-x:hidden; }
+  body { font-family:system-ui,"Noto Sans Tamil","Noto Sans Sinhala",sans-serif; color:#111; display:flex; justify-content:center; }
+  .app { width:100%; max-width:420px; padding-bottom:130px; }
+
+  .top { display:flex; align-items:center; justify-content:space-between; padding:12px 14px 6px; }
+  .circle { width:40px; height:40px; border-radius:12px; background:#e3f3e6; color:#14532d; border:1px solid #bfe0c6; font-size:20px; cursor:pointer; }
+  .brand { display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:800; color:#14532d; font-size:1.15rem; }
+  .brand img { width:34px; height:34px; border-radius:50%; object-fit:cover; }
+  .spacer { width:40px; }
+  .pill { display:block; margin:6px auto 0; width:fit-content; max-width:92%; background:#fff; border:1px solid #e5e5e5; border-radius:999px;
+    padding:8px 16px; font-size:.88rem; color:#333; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.06); }
+
+  h1 { margin:18px 16px 2px; font-size:1.4rem; }
+  .sub { margin:0 16px 8px; color:#666; font-size:.9rem; }
+
+  .ci { display:flex; gap:12px; background:#fff; border-radius:18px; padding:12px; margin:12px 16px; box-shadow:0 2px 10px rgba(0,0,0,.08); }
+  .ci .im { width:92px; height:92px; border-radius:14px; object-fit:cover; background:#f6e9c8; flex:none; display:flex; align-items:center; justify-content:center; font-size:34px; cursor:pointer; }
+  .ci img.im { display:block; }
+  .ci .rt { flex:1; min-width:0; display:flex; flex-direction:column; }
+  .ci h3 { margin:0 0 6px; font-size:1.02rem; cursor:pointer; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .chip { font-size:.78rem; padding:3px 9px; border-radius:8px; }
+  .c0 { background:#fdebc8; } .c1 { background:#dff3e4; } .c2 { background:#fde0dc; } .c3 { background:#e5e9fb; }
+  .row { display:flex; align-items:center; justify-content:space-between; margin-top:auto; padding-top:8px; }
+  .step { display:flex; align-items:center; border:2px solid #1e9a4b; border-radius:12px; overflow:hidden; }
+  .step button { width:34px; height:36px; border:0; background:#eef9f0; font-size:20px; color:#14532d; cursor:pointer; }
+  .step span { min-width:28px; text-align:center; font-weight:700; }
+  .lp { font-weight:800; color:#14532d; }
+
+  h2 { margin:22px 16px 4px; font-size:1.15rem; }
+  .scroll { display:flex; gap:12px; overflow-x:auto; padding:6px 16px 8px; scrollbar-width:none; }
+  .scroll::-webkit-scrollbar { display:none; }
+  .sp { flex:0 0 150px; background:#fff; border-radius:16px; padding:8px; box-shadow:0 2px 8px rgba(0,0,0,.08); cursor:pointer; }
+  .sp .im { width:100%; aspect-ratio:1/.8; border-radius:12px; object-fit:cover; background:#f6e9c8; display:flex; align-items:center; justify-content:center; font-size:34px; }
+  .sp img.im { display:block; }
+  .sp h4 { margin:6px 2px 4px; font-size:.9rem; min-height:2.3em; }
+  .sp .bt { display:flex; align-items:center; justify-content:space-between; }
+  .sp .pp { font-weight:800; color:#14532d; font-size:.85rem; }
+  .plus { width:30px; height:30px; border:0; border-radius:9px; background:#1e9a4b; color:#fff; font-size:20px; cursor:pointer; }
+
+  .pf { flex:0 0 auto; min-width:170px; background:#fff; border:1px solid #e5e5e5; border-radius:14px; padding:12px; display:flex; align-items:center; gap:10px; cursor:pointer; }
+  .pf .ic { font-size:24px; }
+  .pf .tx { flex:1; font-size:.88rem; }
+  .pf small { display:block; color:#1e9a4b; font-size:.75rem; }
+  .sw { width:44px; height:26px; border-radius:999px; background:#bbb; position:relative; flex:none; transition:background .2s; }
+  .sw::after { content:""; position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%; background:#fff; transition:left .2s; }
+  .sw.on { background:#1e9a4b; } .sw.on::after { left:21px; }
+
+  .sum { margin:18px 16px 0; background:#fff; border:1px dashed #d9c9a8; border-radius:16px; padding:12px 14px; }
+  .sr { display:flex; justify-content:space-between; padding:6px 0; font-size:.95rem; }
+  .sr.tot { font-weight:800; border-top:1px solid #eee; margin-top:4px; padding-top:10px; font-size:1.05rem; }
+  .sr.promo { cursor:pointer; color:#1e9a4b; font-weight:700; }
+  .green { color:#1e9a4b; }
+
+  .bar { position:fixed; left:50%; transform:translateX(-50%); bottom:0; width:100%; max-width:420px; background:#fff;
+    border-top:1px solid #e5e5e5; padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px)); }
+  #go { width:100%; height:52px; border:0; border-radius:16px; background:#14532d; color:#fff; font-size:1rem; font-weight:800; cursor:pointer; }
+  .empty { text-align:center; margin:60px 24px; color:#666; }
+  .empty button { margin-top:16px; padding:12px 22px; border:0; border-radius:12px; background:#1e9a4b; color:#fff; font-weight:700; font-size:1rem; cursor:pointer; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <button class="circle" id="back" type="button" aria-label="Back">←</button>
+    <div class="brand" id="brand"></div>
+    <div class="spacer"></div>
+  </div>
+  <span class="pill" id="pill"></span>
+
+  <div id="main"></div>
+</div>
+
+<div class="bar" id="bar" style="display:none"><button id="go" type="button"></button></div>
+
+<script type="module">
+  import { db } from "./firebase-config.js";
+  import { doc, getDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+  // ===== இங்க மட்டும் மாத்தினா போதும் =====
+  const PAGES = {
+    checkout: "checkout.html",
+    promo:    "promo.html",
+    food:     "food.html",
+    shop:     "shop.html",
+    home:     "home.html",
+    cooking:  "cooking_note.html",
+    gift:     "gift.html"
+  };
+
+  const TEXT = {
+    en: { deliver:"Deliver to:", setLoc:"Set location", title:"Your Fresh Basket 🧺", items:"Items",
+          specials:"Chef's Specials to Add", specialsSub:"Craving something extra? Add to your feast",
+          prefs:"Custom Preferences & Add-ons", cutlery:"Add Cutlery & Napkins", note:"Cooking note for the kitchen",
+          gift:"Make it a gift order", subtotal:"Subtotal", delivery:"Delivery fee", free:"Free", promo:"Apply a promo",
+          promoOn:"Promo discount", total:"Total", checkout:"PROCEED TO CHECKOUT", empty:"Your basket is empty",
+          browse:"Browse shops", on:"On", added:"Added" },
+    ta: { deliver:"டெலிவரி முகவரி:", setLoc:"இடத்தை அமைக்கவும்", title:"உங்கள் கூடை 🧺", items:"உணவுகள்",
+          specials:"சமையல்காரரின் சிறப்புகள்", specialsSub:"இன்னும் ஏதாவது வேண்டுமா? சேர்த்துக்கொள்ளுங்கள்",
+          prefs:"விருப்பத் தேர்வுகள்", cutlery:"கரண்டி, நாப்கின் சேர்", note:"சமையலறைக்குக் குறிப்பு",
+          gift:"பரிசாக அனுப்பு", subtotal:"மொத்தம்", delivery:"டெலிவரி கட்டணம்", free:"இலவசம்", promo:"ப்ரோமோவைப் பயன்படுத்து",
+          promoOn:"ப்ரோமோ தள்ளுபடி", total:"இறுதித் தொகை", checkout:"செக் அவுட்", empty:"உங்கள் கூடை காலியாக உள்ளது",
+          browse:"கடைகளைப் பார்", on:"இயக்கம்", added:"சேர்க்கப்பட்டது" },
+    si: { deliver:"බෙදාහැරීමේ ස්ථානය:", setLoc:"ස්ථානය සකසන්න", title:"ඔබේ කූඩය 🧺", items:"අයිතම",
+          specials:"සූපවේදියාගේ විශේෂ", specialsSub:"තව යමක් අවශ්‍යද? එකතු කරන්න",
+          prefs:"අභිරුචි තේරීම්", cutlery:"හැඳි, නැප්කින් එක් කරන්න", note:"කුස්සියට සටහනක්",
+          gift:"තෑගි ඇණවුමක් කරන්න", subtotal:"උප එකතුව", delivery:"බෙදාහැරීමේ ගාස්තුව", free:"නොමිලේ", promo:"ප්‍රෝමෝ යොදන්න",
+          promoOn:"ප්‍රෝමෝ වට්ටම", total:"මුළු මුදල", checkout:"චෙක්අවුට් වන්න", empty:"ඔබේ කූඩය හිස්ය",
+          browse:"කඩ බලන්න", on:"සක්‍රීයයි", added:"එක් කළා" }
+  };
+
+  var params = new URLSearchParams(location.search);
+  var lang = params.get("lang");
+  if (!lang) { try { lang = localStorage.getItem("lang"); } catch (e) {} }
+  if (!TEXT[lang]) lang = "en";
+  var t = TEXT[lang];
+  document.documentElement.lang = lang;
+
+  var $ = function (x) { return document.getElementById(x); };
+  var shop = null, shopId = "";
+
+  function go(page, extra) { location.href = page + "?lang=" + lang + (extra ? "&" + extra : ""); }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+  function money(n) { return "Rs. " + Math.round(n).toLocaleString("en-US"); }
+  function toMin(s) { var p = s.split(":"); return (+p[0]) * 60 + (+p[1]); }
+  function availableNow(x) {
+    if (!x.from || !x.to || x.from === x.to) return true;
+    var d = new Date(), m = d.getHours() * 60 + d.getMinutes();
+    var a = toMin(x.from), b = toMin(x.to);
+    return a < b ? (m >= a && m < b) : (m >= a || m < b);
+  }
+  function pic(src, cls, emoji) {
+    var ph = el("div", cls, emoji);
+    if (!src) return ph;
+    var im = el("img", cls); im.src = src; im.alt = "";
+    im.onerror = function () { im.replaceWith(ph); };
+    return im;
+  }
+
+  // ----- கார்ட் -----
+  function getCart() { try { return JSON.parse(localStorage.getItem("cart") || "{}"); } catch (e) { return {}; } }
+  function count(c) { var n = 0; Object.keys(c.items || {}).forEach(function (k) { n += c.items[k].qty; }); return n; }
+  function subtotal(c) { var s = 0; Object.keys(c.items || {}).forEach(function (k) { s += c.items[k].qty * c.items[k].price; }); return s; }
+  function saveCart(c) {
+    if (!count(c)) c = {};
+    try { localStorage.setItem("cart", JSON.stringify(c)); localStorage.setItem("cartCount", String(count(c))); } catch (e) {}
+  }
+  function foodIdOf(key) { return key.split("|")[0]; }
+
+  function quickAdd(f) {
+    if (f.variants && f.variants.length) { go(PAGES.food, "id=" + f.id + "&shop=" + shopId); return; }
+    var sub = f.offer > 0 ? f.offer : f.price, fee = 0;
+    (f.fees || []).forEach(function (x) { fee += x.t === "%" ? sub * (x.p || 0) / 100 : (x.p || 0); });
+    var c = getCart();
+    c.items = c.items || {};
+    var it = c.items[f.id] || { name: f.name, price: sub + fee, img: f.img || "", opts: "", qty: 0 };
+    it.qty++;
+    c.items[f.id] = it;
+    saveCart(c);
+    render();
+  }
+
+  // ----- காட்சி -----
+  function render() {
+    var c = getCart();
+    var main = $("main"); main.innerHTML = "";
+    var n = count(c);
+
+    // மேலே
+    shopId = c.shopId || shopId;
+    var brand = $("brand"); brand.innerHTML = "";
+    if (n) {
+      if (shop && (shop.logo || shop.img)) brand.appendChild(pic(shop.logo || shop.img, "", "🍽️"));
+      brand.appendChild(el("span", "", c.shopName || (shop && shop.name) || ""));
+      brand.onclick = function () { go(PAGES.shop, "id=" + shopId); };
+    }
+    var u = null;
+    try { u = JSON.parse(localStorage.getItem("userLoc") || "null"); } catch (e) {}
+    $("pill").textContent = t.deliver + " " + ((u && u.name) ? u.name : t.setLoc) + " ▾";
+    $("pill").onclick = function () { go(PAGES.home); };
+
+    if (!n) {
+      $("bar").style.display = "none";
+      var e = el("div", "empty");
+      e.appendChild(el("div", "", "🧺"));
+      e.lastChild.style.fontSize = "56px";
+      e.appendChild(el("p", "", t.empty));
+      var b = el("button", "", t.browse); b.type = "button";
+      b.onclick = function () { go(PAGES.home); };
+      e.appendChild(b);
+      main.appendChild(e);
+      return;
+    }
+
+    main.appendChild(el("h1", "", t.title));
+    main.appendChild(el("p", "sub", n + " " + t.items));
+
+    // உணவுகள் (எத்தனை வேண்டுமானாலும்)
+    Object.keys(c.items).forEach(function (key) {
+      var it = c.items[key];
+      var card = el("div", "ci");
+      var im = pic(it.img, "im", "🍽️");
+      im.onclick = function () { go(PAGES.food, "id=" + foodIdOf(key) + "&shop=" + shopId); };
+      card.appendChild(im);
+
+      var rt = el("div", "rt");
+      var h = el("h3", "", it.name);
+      h.onclick = im.onclick;
+      rt.appendChild(h);
+      if (it.opts) {
+        var ch = el("div", "chips");
+        it.opts.split(", ").forEach(function (o, i) { ch.appendChild(el("span", "chip c" + (i % 4), o)); });
+        rt.appendChild(ch);
+      }
+      var row = el("div", "row");
+      var st = el("div", "step");
+      var mi = el("button", "", "−"); mi.type = "button";
+      var q = el("span", "", String(it.qty));
+      var pl = el("button", "", "+"); pl.type = "button";
+      mi.onclick = function () { it.qty--; if (it.qty <= 0) delete c.items[key]; saveCart(c); render(); };
+      pl.onclick = function () { it.qty++; saveCart(c); render(); };
+      st.append(mi, q, pl);
+      row.appendChild(st);
+      row.appendChild(el("span", "lp", money(it.price * it.qty)));
+      rt.appendChild(row);
+      card.appendChild(rt);
+      main.appendChild(card);
+    });
+
+    // Chef's Specials
+    if (shop && shop.menu) {
+      var inCart = {};
+      Object.keys(c.items).forEach(function (k) { inCart[foodIdOf(k)] = 1; });
+      var list = shop.menu.filter(function (f) {
+        return !inCart[f.id] && f.inStock !== false && f.stock !== 0 && availableNow(f);
+      });
+      if (list.length) {
+        main.appendChild(el("h2", "", t.specials));
+        main.appendChild(el("p", "sub", "🔥 " + t.specialsSub));
+        var sc = el("div", "scroll");
+        list.forEach(function (f) {
+          var d = el("div", "sp");
+          d.appendChild(pic(f.img, "im", "🍽️"));
+          d.appendChild(el("h4", "", f.name));
+          var bt = el("div", "bt");
+          bt.appendChild(el("span", "pp", money(f.offer > 0 ? f.offer : f.price)));
+          var p = el("button", "plus", "+"); p.type = "button";
+          p.onclick = function (ev) { ev.stopPropagation(); quickAdd(f); };
+          bt.appendChild(p);
+          d.appendChild(bt);
+          d.onclick = function () { go(PAGES.food, "id=" + f.id + "&shop=" + shopId); };
+          sc.appendChild(d);
+        });
+        main.appendChild(sc);
+      }
+    }
+
+    // விருப்பத் தேர்வுகள்
+    main.appendChild(el("h2", "", t.prefs));
+    var pr = el("div", "scroll");
+
+    var p1 = el("div", "pf");
+    p1.appendChild(el("span", "ic", "🍴"));
+    p1.appendChild(el("span", "tx", t.cutlery));
+    var sw = el("span", "sw" + (c.cutlery ? " on" : ""));
+    p1.appendChild(sw);
+    p1.onclick = function () { c.cutlery = !c.cutlery; saveCart(c); render(); };
+    pr.appendChild(p1);
+
+    var p2 = el("div", "pf");
+    p2.appendChild(el("span", "ic", "✍️"));
+    var tx2 = el("span", "tx", t.note);
+    if (c.note) tx2.appendChild(el("small", "", c.note.length > 24 ? c.note.slice(0, 24) + "…" : c.note));
+    p2.appendChild(tx2);
+    p2.appendChild(el("span", "ic", "✏️"));
+    p2.onclick = function () { go(PAGES.cooking); };
+    pr.appendChild(p2);
+
+    var p3 = el("div", "pf");
+    p3.appendChild(el("span", "ic", "🎁"));
+    var tx3 = el("span", "tx", t.gift);
+    if (c.gift) tx3.appendChild(el("small", "", t.on));
+    p3.appendChild(tx3);
+    p3.onclick = function () { go(PAGES.gift); };
+    pr.appendChild(p3);
+    main.appendChild(pr);
+
+    // கணக்கு
+    var sub = subtotal(c);
+    var del = (shop && shop.fee > 0) ? shop.fee : 0;
+    var disc = (c.promo && c.promo.amount > 0) ? Math.min(c.promo.amount, sub) : 0;
+    var total = sub + del - disc;
+
+    var box = el("div", "sum");
+    var r1 = el("div", "sr"); r1.append(el("span", "", t.subtotal), el("span", "", money(sub))); box.appendChild(r1);
+    if (shop) {
+      var r2 = el("div", "sr"); r2.append(el("span", "", t.delivery), el("span", "", del > 0 ? money(del) : t.free)); box.appendChild(r2);
+    }
+    if (disc > 0) {
+      var r3 = el("div", "sr green"); r3.append(el("span", "", t.promoOn + (c.promo.code ? " (" + c.promo.code + ")" : "")), el("span", "", "−" + money(disc)));
+      box.appendChild(r3);
+    }
+    var rp = el("div", "sr promo"); rp.append(el("span", "", "🏷️ " + t.promo), el("span", "", "›"));
+    rp.onclick = function () { go(PAGES.promo); };
+    box.appendChild(rp);
+    var rt2 = el("div", "sr tot"); rt2.append(el("span", "", t.total), el("span", "", money(total)));
+    box.appendChild(rt2);
+    main.appendChild(box);
+
+    $("bar").style.display = "block";
+    $("go").textContent = t.checkout + " • " + money(total) + " →";
+    $("go").onclick = function () { go(PAGES.checkout); };
+  }
+
+  $("back").onclick = function () {
+    if (history.length > 1) history.back(); else go(PAGES.home);
+  };
+
+  render();
+
+  // கடையின் விவரம் (Chef's Specials, டெலிவரி கட்டணம்)
+  var c0 = getCart();
+  if (c0.shopId) {
+    shopId = c0.shopId;
+    getDoc(doc(db, "shops", shopId)).then(function (snap) {
+      if (snap.exists()) { shop = snap.data(); render(); }
+    }).catch(function () {});
+  }
+</script>
+</body>
+</html>
