@@ -7,68 +7,107 @@
 <style>
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   html, body { margin:0; background:#fbf6e6; overflow-x:hidden; }
-  body { font-family:system-ui,"Noto Sans Tamil","Noto Sans Sinhala",sans-serif; color:#111; display:flex; justify-content:center; }
-  .app { width:100%; max-width:420px; padding-bottom:130px; }
+  body { font-family:system-ui,"Noto Sans Tamil","Noto Sans Sinhala",sans-serif; color:#1a1a1a; display:flex; justify-content:center;
+    background:radial-gradient(circle at 50% 0%, #fffdf3 0%, #f7f0da 60%, #f3ebcf 100%); }
+  .app { position:relative; width:100%; max-width:420px; padding-bottom:170px; overflow:hidden; }
 
-  .top { display:flex; align-items:center; justify-content:space-between; padding:12px 14px 6px; }
-  .circle { width:40px; height:40px; border-radius:12px; background:#e3f3e6; color:#14532d; border:1px solid #bfe0c6; font-size:20px; cursor:pointer; }
-  .brand { display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:800; color:#14532d; font-size:1.15rem; }
-  .brand img { width:34px; height:34px; border-radius:50%; object-fit:cover; }
-  .spacer { width:40px; }
-  .pill { display:block; margin:6px auto 0; width:fit-content; max-width:92%; background:#fff; border:1px solid #e5e5e5; border-radius:999px;
-    padding:8px 16px; font-size:.88rem; color:#333; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.06); }
+  /* இலைகள் */
+  .leaf { position:absolute; font-size:96px; opacity:.16; pointer-events:none; user-select:none; }
+  .l1 { top:-14px; left:-24px; transform:rotate(-30deg); }
+  .l2 { top:-6px; right:-26px; transform:rotate(35deg) scaleX(-1); }
+  .l3 { top:300px; right:-40px; transform:rotate(60deg); font-size:80px; opacity:.1; }
 
-  h1 { margin:18px 16px 2px; font-size:1.4rem; }
-  .sub { margin:0 16px 8px; color:#666; font-size:.9rem; }
+  .top { position:relative; display:flex; align-items:center; justify-content:space-between; padding:16px 16px 4px; }
+  .circle { width:46px; height:46px; border-radius:20px 6px 20px 6px; background:#e3f3e6; color:#14532d; border:1.5px solid #a9d3b1;
+    font-size:22px; cursor:pointer; box-shadow:0 3px 8px rgba(20,83,45,.15); }
+  .brand { display:flex; flex-direction:column; align-items:center; cursor:pointer; }
+  .brand .bt { display:flex; align-items:center; gap:8px; }
+  .brand .logo { width:40px; height:40px; border-radius:50%; object-fit:cover; background:#fff; border:2px solid #cfe7d4; display:flex; align-items:center; justify-content:center; font-size:22px; }
+  .brand b { font-size:1.45rem; letter-spacing:.5px; color:#1d7a45; text-transform:uppercase; font-weight:900; }
+  .brand small { margin-top:2px; font-size:.72rem; letter-spacing:1.4px; color:#2b6b45; text-transform:uppercase; font-weight:600; }
+  .spacer { width:46px; }
+  .pill { position:relative; display:block; margin:12px auto 0; width:fit-content; max-width:92%; background:#fffdf8; border:1.5px solid #e6dcc0;
+    border-radius:999px; padding:10px 18px; font-size:.9rem; color:#333; cursor:pointer; box-shadow:0 4px 12px rgba(0,0,0,.08); }
+  .pill b { color:#111; }
 
-  .ci { display:flex; gap:12px; background:#fff; border-radius:18px; padding:12px; margin:12px 16px; box-shadow:0 2px 10px rgba(0,0,0,.08); }
-  .ci .im { width:92px; height:92px; border-radius:14px; object-fit:cover; background:#f6e9c8; flex:none; display:flex; align-items:center; justify-content:center; font-size:34px; cursor:pointer; }
+  h1 { position:relative; margin:22px 18px 2px; font-size:1.55rem; font-weight:900; }
+  .sub { position:relative; margin:0 18px 6px; color:#666; font-size:.92rem; }
+
+  /* உணவு அட்டை */
+  .cw { position:relative; margin:18px 18px; }
+  .cw::before, .cw::after, .cw .g1, .cw .g2 { content:""; position:absolute; width:46%; height:46%; border-radius:26px; z-index:0; }
+  .cw::before { left:-9px; top:-8px; background:#e08a72; }
+  .cw::after  { right:-9px; bottom:-8px; background:#e08a72; }
+  .cw .g1 { right:-9px; top:-8px; background:#a3cfab; }
+  .cw .g2 { left:-9px; bottom:-8px; background:#a3cfab; }
+  .ci { position:relative; z-index:1; display:flex; gap:12px; background:#fffefb; border:2.5px solid #bfe0c6; border-radius:22px; padding:12px; box-shadow:0 6px 18px rgba(0,0,0,.1); }
+  .ci .im { width:104px; height:104px; border-radius:16px; object-fit:cover; background:#f6e9c8; flex:none; display:flex; align-items:center; justify-content:center; font-size:38px; cursor:pointer; }
   .ci img.im { display:block; }
   .ci .rt { flex:1; min-width:0; display:flex; flex-direction:column; }
-  .ci h3 { margin:0 0 6px; font-size:1.02rem; cursor:pointer; }
+  .ci h3 { margin:0 0 7px; font-size:1.08rem; font-weight:800; color:#14532d; cursor:pointer; line-height:1.2; }
   .chips { display:flex; flex-wrap:wrap; gap:6px; }
-  .chip { font-size:.78rem; padding:3px 9px; border-radius:8px; }
-  .c0 { background:#fdebc8; } .c1 { background:#dff3e4; } .c2 { background:#fde0dc; } .c3 { background:#e5e9fb; }
-  .row { display:flex; align-items:center; justify-content:space-between; margin-top:auto; padding-top:8px; }
-  .step { display:flex; align-items:center; border:2px solid #1e9a4b; border-radius:12px; overflow:hidden; }
-  .step button { width:34px; height:36px; border:0; background:#eef9f0; font-size:20px; color:#14532d; cursor:pointer; }
-  .step span { min-width:28px; text-align:center; font-weight:700; }
-  .lp { font-weight:800; color:#14532d; }
+  .chip { font-size:.76rem; padding:4px 9px; border-radius:10px; border:1px solid rgba(0,0,0,.06); }
+  .c0 { background:#fbe9c6; } .c1 { background:#d9f0df; } .c2 { background:#fddcd6; } .c3 { background:#e3e8fb; }
 
-  h2 { margin:22px 16px 4px; font-size:1.15rem; }
-  .scroll { display:flex; gap:12px; overflow-x:auto; padding:6px 16px 8px; scrollbar-width:none; }
+  .foot-row { position:relative; z-index:1; display:flex; align-items:flex-end; justify-content:space-between; padding:12px 6px 2px; margin-top:6px; border-top:1px solid #eee4cc; }
+  .stp { text-align:center; }
+  .wood { display:flex; align-items:center; background:linear-gradient(180deg,#ecd2a3,#c9a56f); border-radius:16px; padding:5px; box-shadow:0 3px 7px rgba(120,80,20,.3), inset 0 1px 0 rgba(255,255,255,.5); }
+  .wood button { width:38px; height:38px; border:0; border-radius:11px; font-size:22px; font-weight:700; color:#fff; cursor:pointer; box-shadow:0 2px 4px rgba(0,0,0,.25); }
+  .wood .m { background:linear-gradient(180deg,#bf9560,#a37b46); }
+  .wood .p { background:linear-gradient(180deg,#2eaa5c,#1b7e42); }
+  .wood span { min-width:44px; text-align:center; font-weight:900; font-size:1.4rem; color:#2d2d2d; }
+  .stp small { display:block; margin-top:5px; color:#777; font-size:.76rem; }
+  .pr { text-align:right; }
+  .pr b { display:block; font-size:1.3rem; font-weight:900; color:#1d7a45; }
+  .pr small { color:#888; font-size:.78rem; }
+
+  h2 { position:relative; margin:26px 18px 2px; font-size:1.2rem; font-weight:900; }
+  .scroll { position:relative; display:flex; gap:12px; overflow-x:auto; padding:8px 18px 10px; scrollbar-width:none; }
   .scroll::-webkit-scrollbar { display:none; }
-  .sp { flex:0 0 150px; background:#fff; border-radius:16px; padding:8px; box-shadow:0 2px 8px rgba(0,0,0,.08); cursor:pointer; }
-  .sp .im { width:100%; aspect-ratio:1/.8; border-radius:12px; object-fit:cover; background:#f6e9c8; display:flex; align-items:center; justify-content:center; font-size:34px; }
+
+  .sp { flex:0 0 156px; background:#fffefb; border:1.5px solid #ece3c8; border-radius:18px; padding:8px; box-shadow:0 4px 12px rgba(0,0,0,.08); cursor:pointer; }
+  .sp .im { width:100%; aspect-ratio:1/.82; border-radius:13px; object-fit:cover; background:#f6e9c8; display:flex; align-items:center; justify-content:center; font-size:34px; }
   .sp img.im { display:block; }
-  .sp h4 { margin:6px 2px 4px; font-size:.9rem; min-height:2.3em; }
+  .sp h4 { margin:8px 2px 6px; font-size:.9rem; font-weight:800; min-height:2.4em; line-height:1.2; }
   .sp .bt { display:flex; align-items:center; justify-content:space-between; }
-  .sp .pp { font-weight:800; color:#14532d; font-size:.85rem; }
-  .plus { width:30px; height:30px; border:0; border-radius:9px; background:#1e9a4b; color:#fff; font-size:20px; cursor:pointer; }
+  .sp .pp { font-weight:900; color:#1d7a45; font-size:.88rem; }
+  .plus { width:32px; height:32px; border:0; border-radius:10px; background:linear-gradient(180deg,#25894f,#14532d); color:#fff; font-size:20px; cursor:pointer; box-shadow:0 2px 5px rgba(0,0,0,.25); }
 
-  .pf { flex:0 0 auto; min-width:170px; background:#fff; border:1px solid #e5e5e5; border-radius:14px; padding:12px; display:flex; align-items:center; gap:10px; cursor:pointer; }
-  .pf .ic { font-size:24px; }
-  .pf .tx { flex:1; font-size:.88rem; }
-  .pf small { display:block; color:#1e9a4b; font-size:.75rem; }
-  .sw { width:44px; height:26px; border-radius:999px; background:#bbb; position:relative; flex:none; transition:background .2s; }
-  .sw::after { content:""; position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%; background:#fff; transition:left .2s; }
-  .sw.on { background:#1e9a4b; } .sw.on::after { left:21px; }
+  .pf { flex:0 0 auto; min-width:178px; background:#fffefb; border:1.5px solid #ece3c8; border-radius:16px; padding:13px; display:flex; align-items:center; gap:10px; cursor:pointer; box-shadow:0 3px 9px rgba(0,0,0,.06); }
+  .pf .ic { font-size:26px; }
+  .pf .tx { flex:1; font-size:.88rem; line-height:1.25; }
+  .pf small { display:block; color:#1d7a45; font-size:.75rem; font-weight:700; }
+  .sw { width:46px; height:27px; border-radius:999px; background:#cfcabb; position:relative; flex:none; transition:background .2s; }
+  .sw::after { content:""; position:absolute; top:3px; left:3px; width:21px; height:21px; border-radius:50%; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.3); transition:left .2s; }
+  .sw.on { background:#1d7a45; } .sw.on::after { left:22px; }
 
-  .sum { margin:18px 16px 0; background:#fff; border:1px dashed #d9c9a8; border-radius:16px; padding:12px 14px; }
-  .sr { display:flex; justify-content:space-between; padding:6px 0; font-size:.95rem; }
-  .sr.tot { font-weight:800; border-top:1px solid #eee; margin-top:4px; padding-top:10px; font-size:1.05rem; }
-  .sr.promo { cursor:pointer; color:#1e9a4b; font-weight:700; }
-  .green { color:#1e9a4b; }
+  /* டிக்கெட் கணக்கு */
+  .sum { position:relative; margin:30px 20px 0; background:#fffdf5; padding:16px 16px 14px; border-left:1px dashed #e0d3b0; border-right:1px dashed #e0d3b0; box-shadow:0 4px 14px rgba(0,0,0,.06); }
+  .sum::before, .sum::after { content:""; position:absolute; left:-1px; right:-1px; height:8px; }
+  .sum::before { top:-8px; background:radial-gradient(circle at 8px 8px, transparent 6.5px, #fffdf5 7px) 0 0/16px 8px repeat-x; }
+  .sum::after  { bottom:-8px; background:radial-gradient(circle at 8px 0, transparent 6.5px, #fffdf5 7px) 0 0/16px 8px repeat-x; }
+  .sr { display:flex; justify-content:space-between; padding:6px 0; font-size:.98rem; }
+  .sr b { font-weight:800; }
+  .sr.promo { cursor:pointer; color:#1d7a45; font-weight:800; }
+  .sr.tot { margin-top:6px; padding-top:10px; border-top:1px dashed #dccfa8; font-size:1.1rem; font-weight:900; }
+  .green { color:#1d7a45; }
+  .saved { margin-top:10px; text-align:center; padding:11px 8px; border-radius:14px; font-weight:900; font-size:.92rem; color:#6a4a00;
+    background:linear-gradient(90deg,#f4d77c,#fbeaae,#f4d77c); border:1.5px solid #e9c553; box-shadow:0 3px 8px rgba(190,150,20,.25); }
 
-  .bar { position:fixed; left:50%; transform:translateX(-50%); bottom:0; width:100%; max-width:420px; background:#fff;
-    border-top:1px solid #e5e5e5; padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px)); }
-  #go { width:100%; height:52px; border:0; border-radius:16px; background:#14532d; color:#fff; font-size:1rem; font-weight:800; cursor:pointer; }
-  .empty { text-align:center; margin:60px 24px; color:#666; }
-  .empty button { margin-top:16px; padding:12px 22px; border:0; border-radius:12px; background:#1e9a4b; color:#fff; font-weight:700; font-size:1rem; cursor:pointer; }
+  .bar { position:fixed; left:50%; transform:translateX(-50%); bottom:0; width:100%; max-width:420px;
+    background:linear-gradient(180deg, rgba(251,246,230,0), #fbf6e6 30%); padding:18px 16px calc(10px + env(safe-area-inset-bottom,0px)); }
+  #go { width:100%; height:58px; border:3px solid #e7c35a; border-radius:20px; color:#fff; font-size:.98rem; font-weight:900; letter-spacing:.3px; cursor:pointer;
+    background:linear-gradient(180deg,#25894f,#14532d); box-shadow:0 6px 16px rgba(20,83,45,.4); }
+  .tag { text-align:center; font-size:.76rem; color:#666; margin-top:7px; }
+
+  .empty { position:relative; text-align:center; margin:70px 24px; color:#666; }
+  .empty button { margin-top:16px; padding:13px 24px; border:0; border-radius:14px; background:linear-gradient(180deg,#25894f,#14532d); color:#fff; font-weight:800; font-size:1rem; cursor:pointer; }
 </style>
 </head>
 <body>
 <div class="app">
+  <span class="leaf l1">🍃</span><span class="leaf l2">🍃</span><span class="leaf l3">🌿</span>
+
   <div class="top">
     <button class="circle" id="back" type="button" aria-label="Back">←</button>
     <div class="brand" id="brand"></div>
@@ -79,7 +118,10 @@
   <div id="main"></div>
 </div>
 
-<div class="bar" id="bar" style="display:none"><button id="go" type="button"></button></div>
+<div class="bar" id="bar" style="display:none">
+  <button id="go" type="button"></button>
+  <div class="tag" id="tag"></div>
+</div>
 
 <script type="module">
   import { db } from "./firebase-config.js";
@@ -98,24 +140,58 @@
 
   const TEXT = {
     en: { deliver:"Deliver to:", setLoc:"Set location", title:"Your Fresh Basket 🧺", items:"Items",
+          tagline:"Crafted for you", each:"each",
           specials:"Chef's Specials to Add", specialsSub:"Craving something extra? Add to your feast",
           prefs:"Custom Preferences & Add-ons", cutlery:"Add Cutlery & Napkins", note:"Cooking note for the kitchen",
           gift:"Make it a gift order", subtotal:"Subtotal", delivery:"Delivery fee", free:"Free", promo:"Apply a promo",
-          promoOn:"Promo discount", total:"Total", checkout:"PROCEED TO CHECKOUT", empty:"Your basket is empty",
-          browse:"Browse shops", on:"On", added:"Added" },
+          promoOn:"Promo discount", total:"Total", checkout:"PROCEED TO SECURE CHECKOUT",
+          saved:"YOU SAVED %s TODAY!", foot:"Fast & Fresh Delivery • Real-time Tracking",
+          empty:"Your basket is empty", browse:"Browse shops", on:"On" },
     ta: { deliver:"டெலிவரி முகவரி:", setLoc:"இடத்தை அமைக்கவும்", title:"உங்கள் கூடை 🧺", items:"உணவுகள்",
+          tagline:"உங்களுக்காகவே", each:"ஒன்றுக்கு",
           specials:"சமையல்காரரின் சிறப்புகள்", specialsSub:"இன்னும் ஏதாவது வேண்டுமா? சேர்த்துக்கொள்ளுங்கள்",
           prefs:"விருப்பத் தேர்வுகள்", cutlery:"கரண்டி, நாப்கின் சேர்", note:"சமையலறைக்குக் குறிப்பு",
           gift:"பரிசாக அனுப்பு", subtotal:"மொத்தம்", delivery:"டெலிவரி கட்டணம்", free:"இலவசம்", promo:"ப்ரோமோவைப் பயன்படுத்து",
-          promoOn:"ப்ரோமோ தள்ளுபடி", total:"இறுதித் தொகை", checkout:"செக் அவுட்", empty:"உங்கள் கூடை காலியாக உள்ளது",
-          browse:"கடைகளைப் பார்", on:"இயக்கம்", added:"சேர்க்கப்பட்டது" },
+          promoOn:"ப்ரோமோ தள்ளுபடி", total:"இறுதித் தொகை", checkout:"பாதுகாப்பான செக்அவுட்",
+          saved:"இன்று நீங்கள் %s சேமித்தீர்கள்!", foot:"வேகமான, புதிய டெலிவரி • நேரடிக் கண்காணிப்பு",
+          empty:"உங்கள் கூடை காலியாக உள்ளது", browse:"கடைகளைப் பார்", on:"இயக்கம்" },
     si: { deliver:"බෙදාහැරීමේ ස්ථානය:", setLoc:"ස්ථානය සකසන්න", title:"ඔබේ කූඩය 🧺", items:"අයිතම",
+          tagline:"ඔබ වෙනුවෙන්ම", each:"බැගින්",
           specials:"සූපවේදියාගේ විශේෂ", specialsSub:"තව යමක් අවශ්‍යද? එකතු කරන්න",
           prefs:"අභිරුචි තේරීම්", cutlery:"හැඳි, නැප්කින් එක් කරන්න", note:"කුස්සියට සටහනක්",
           gift:"තෑගි ඇණවුමක් කරන්න", subtotal:"උප එකතුව", delivery:"බෙදාහැරීමේ ගාස්තුව", free:"නොමිලේ", promo:"ප්‍රෝමෝ යොදන්න",
-          promoOn:"ප්‍රෝමෝ වට්ටම", total:"මුළු මුදල", checkout:"චෙක්අවුට් වන්න", empty:"ඔබේ කූඩය හිස්ය",
-          browse:"කඩ බලන්න", on:"සක්‍රීයයි", added:"එක් කළා" }
+          promoOn:"ප්‍රෝමෝ වට්ටම", total:"මුළු මුදල", checkout:"ආරක්ෂිත චෙක්අවුට්",
+          saved:"අද ඔබ %s ඉතිරි කළා!", foot:"වේගවත්, නැවුම් බෙදාහැරීම • සජීවී ලුහුබැඳීම",
+          empty:"ඔබේ කූඩය හිස්ය", browse:"කඩ බලන්න", on:"සක්‍රීයයි" }
   };
+
+  // chip-இல் வரும் குறி (பெயரில் உள்ள சொல்லை வைத்து)
+  const CHIP = [
+    [["bread","bun","toast","பன்","පාන්"], "🍞"],
+    [["cheese","சீஸ்","චීස්"], "🧀"],
+    [["tomato","தக்காளி","තක්කාලි"], "🍅"],
+    [["onion","வெங்காயம்","ලූණු"], "🧅"],
+    [["chilli","chili","spicy","jalape","sambal","மிளகாய்","මිරිස්"], "🌶️"],
+    [["sauce","ketchup","mayo","dressing","gravy","bbq","சாஸ்","සෝස්"], "🥫"],
+    [["egg","முட்டை","බිත්තර"], "🥚"],
+    [["chicken","கோழி","කුකුළු"], "🍗"],
+    [["beef","meat","patty","bacon","sausage","ham"], "🥩"],
+    [["fish","tuna","மீன்"], "🐟"],
+    [["prawn","shrimp","இறால்"], "🦐"],
+    [["lettuce","salad","cabbage","veg","cucumber"], "🥬"],
+    [["carrot"], "🥕"], [["garlic"], "🧄"], [["mushroom"], "🍄"], [["olive"], "🫒"], [["corn"], "🌽"],
+    [["fries","chips"], "🍟"], [["rice","சாதம்","බත්"], "🍚"], [["noodle","pasta"], "🍜"],
+    [["papadum","papad"], "🥠"], [["ice cream"], "🍨"], [["chocolate"], "🍫"],
+    [["coffee"], "☕"], [["juice","cola","soda","drink"], "🥤"],
+    [["large","family","jumbo","regular","small","medium","half","full","mini","single","double","combo"], "🍽️"]
+  ];
+  function chipEmoji(n) {
+    var s = " " + n.toLowerCase();
+    for (var i = 0; i < CHIP.length; i++) {
+      if (CHIP[i][0].some(function (k) { return s.indexOf(k) > -1; })) return CHIP[i][1];
+    }
+    return "✨";
+  }
 
   var params = new URLSearchParams(location.search);
   var lang = params.get("lang");
@@ -182,21 +258,28 @@
     // மேலே
     shopId = c.shopId || shopId;
     var brand = $("brand"); brand.innerHTML = "";
+    brand.onclick = null;
     if (n) {
-      if (shop && (shop.logo || shop.img)) brand.appendChild(pic(shop.logo || shop.img, "", "🍽️"));
-      brand.appendChild(el("span", "", c.shopName || (shop && shop.name) || ""));
+      var bt = el("div", "bt");
+      bt.appendChild(pic(shop && (shop.logo || shop.img), "logo", "🧑‍🍳"));
+      bt.appendChild(el("b", "", c.shopName || (shop && shop.name) || ""));
+      brand.appendChild(bt);
+      brand.appendChild(el("small", "", "🌿 " + ((shop && shop.tags) ? shop.tags : t.tagline)));
       brand.onclick = function () { go(PAGES.shop, "id=" + shopId); };
     }
     var u = null;
     try { u = JSON.parse(localStorage.getItem("userLoc") || "null"); } catch (e) {}
-    $("pill").textContent = t.deliver + " " + ((u && u.name) ? u.name : t.setLoc) + " ▾";
-    $("pill").onclick = function () { go(PAGES.home); };
+    var pill = $("pill"); pill.innerHTML = "";
+    pill.appendChild(document.createTextNode("📍 " + t.deliver + " "));
+    pill.appendChild(el("b", "", (u && u.name) ? u.name : t.setLoc));
+    pill.appendChild(document.createTextNode(" ▾"));
+    pill.onclick = function () { go(PAGES.home); };
 
     if (!n) {
       $("bar").style.display = "none";
       var e = el("div", "empty");
-      e.appendChild(el("div", "", "🧺"));
-      e.lastChild.style.fontSize = "56px";
+      var big = el("div", "", "🧺"); big.style.fontSize = "56px";
+      e.appendChild(big);
       e.appendChild(el("p", "", t.empty));
       var b = el("button", "", t.browse); b.type = "button";
       b.onclick = function () { go(PAGES.home); };
@@ -211,6 +294,10 @@
     // உணவுகள் (எத்தனை வேண்டுமானாலும்)
     Object.keys(c.items).forEach(function (key) {
       var it = c.items[key];
+      var wrap = el("div", "cw");
+      wrap.appendChild(el("span", "g1"));
+      wrap.appendChild(el("span", "g2"));
+
       var card = el("div", "ci");
       var im = pic(it.img, "im", "🍽️");
       im.onclick = function () { go(PAGES.food, "id=" + foodIdOf(key) + "&shop=" + shopId); };
@@ -222,22 +309,38 @@
       rt.appendChild(h);
       if (it.opts) {
         var ch = el("div", "chips");
-        it.opts.split(", ").forEach(function (o, i) { ch.appendChild(el("span", "chip c" + (i % 4), o)); });
+        it.opts.split(", ").forEach(function (o, i) { ch.appendChild(el("span", "chip c" + (i % 4), chipEmoji(o) + " " + o)); });
         rt.appendChild(ch);
       }
-      var row = el("div", "row");
-      var st = el("div", "step");
-      var mi = el("button", "", "−"); mi.type = "button";
+      card.appendChild(rt);
+
+      var fr = el("div", "foot-row");
+      var stp = el("div", "stp");
+      var wood = el("div", "wood");
+      var mi = el("button", "m", "−"); mi.type = "button";
       var q = el("span", "", String(it.qty));
-      var pl = el("button", "", "+"); pl.type = "button";
+      var pl = el("button", "p", "+"); pl.type = "button";
       mi.onclick = function () { it.qty--; if (it.qty <= 0) delete c.items[key]; saveCart(c); render(); };
       pl.onclick = function () { it.qty++; saveCart(c); render(); };
-      st.append(mi, q, pl);
-      row.appendChild(st);
-      row.appendChild(el("span", "lp", money(it.price * it.qty)));
-      rt.appendChild(row);
-      card.appendChild(rt);
-      main.appendChild(card);
+      wood.append(mi, q, pl);
+      stp.appendChild(wood);
+      fr.appendChild(stp);
+      var pr = el("div", "pr");
+      pr.appendChild(el("b", "", money(it.price * it.qty)));
+      pr.appendChild(el("small", "", money(it.price) + " " + t.each));
+      fr.appendChild(pr);
+
+      wrap.appendChild(card);
+      card.appendChild(el("div")); card.lastChild.remove();
+      // அட்டைக்குக் கீழே எண்ணிக்கை வரிசை
+      var holder = el("div", "ci");
+      holder.style.cssText = "margin-top:-4px;border-top:0;border-radius:0 0 22px 22px;padding:0 12px 10px";
+      card.style.borderRadius = "22px 22px 0 0";
+      card.style.boxShadow = "none";
+      holder.appendChild(fr);
+      fr.style.width = "100%";
+      wrap.appendChild(holder);
+      main.appendChild(wrap);
     });
 
     // Chef's Specials
@@ -249,18 +352,18 @@
       });
       if (list.length) {
         main.appendChild(el("h2", "", t.specials));
-        main.appendChild(el("p", "sub", "🔥 " + t.specialsSub));
+        main.appendChild(el("p", "sub", "🔥 " + t.specialsSub + " 🌿"));
         var sc = el("div", "scroll");
         list.forEach(function (f) {
           var d = el("div", "sp");
           d.appendChild(pic(f.img, "im", "🍽️"));
           d.appendChild(el("h4", "", f.name));
-          var bt = el("div", "bt");
-          bt.appendChild(el("span", "pp", money(f.offer > 0 ? f.offer : f.price)));
+          var bt2 = el("div", "bt");
+          bt2.appendChild(el("span", "pp", money(f.offer > 0 ? f.offer : f.price)));
           var p = el("button", "plus", "+"); p.type = "button";
           p.onclick = function (ev) { ev.stopPropagation(); quickAdd(f); };
-          bt.appendChild(p);
-          d.appendChild(bt);
+          bt2.appendChild(p);
+          d.appendChild(bt2);
           d.onclick = function () { go(PAGES.food, "id=" + f.id + "&shop=" + shopId); };
           sc.appendChild(d);
         });
@@ -270,15 +373,14 @@
 
     // விருப்பத் தேர்வுகள்
     main.appendChild(el("h2", "", t.prefs));
-    var pr = el("div", "scroll");
+    var pf = el("div", "scroll");
 
     var p1 = el("div", "pf");
     p1.appendChild(el("span", "ic", "🍴"));
     p1.appendChild(el("span", "tx", t.cutlery));
-    var sw = el("span", "sw" + (c.cutlery ? " on" : ""));
-    p1.appendChild(sw);
+    p1.appendChild(el("span", "sw" + (c.cutlery ? " on" : "")));
     p1.onclick = function () { c.cutlery = !c.cutlery; saveCart(c); render(); };
-    pr.appendChild(p1);
+    pf.appendChild(p1);
 
     var p2 = el("div", "pf");
     p2.appendChild(el("span", "ic", "✍️"));
@@ -287,7 +389,7 @@
     p2.appendChild(tx2);
     p2.appendChild(el("span", "ic", "✏️"));
     p2.onclick = function () { go(PAGES.cooking); };
-    pr.appendChild(p2);
+    pf.appendChild(p2);
 
     var p3 = el("div", "pf");
     p3.appendChild(el("span", "ic", "🎁"));
@@ -295,8 +397,8 @@
     if (c.gift) tx3.appendChild(el("small", "", t.on));
     p3.appendChild(tx3);
     p3.onclick = function () { go(PAGES.gift); };
-    pr.appendChild(p3);
-    main.appendChild(pr);
+    pf.appendChild(p3);
+    main.appendChild(pf);
 
     // கணக்கு
     var sub = subtotal(c);
@@ -305,24 +407,27 @@
     var total = sub + del - disc;
 
     var box = el("div", "sum");
-    var r1 = el("div", "sr"); r1.append(el("span", "", t.subtotal), el("span", "", money(sub))); box.appendChild(r1);
+    var r1 = el("div", "sr"); r1.append(el("span", "", t.subtotal + ":"), el("b", "", money(sub))); box.appendChild(r1);
     if (shop) {
-      var r2 = el("div", "sr"); r2.append(el("span", "", t.delivery), el("span", "", del > 0 ? money(del) : t.free)); box.appendChild(r2);
+      var r2 = el("div", "sr"); r2.append(el("span", "", t.delivery + ":"), el("b", "", del > 0 ? money(del) : t.free)); box.appendChild(r2);
     }
     if (disc > 0) {
-      var r3 = el("div", "sr green"); r3.append(el("span", "", t.promoOn + (c.promo.code ? " (" + c.promo.code + ")" : "")), el("span", "", "−" + money(disc)));
+      var r3 = el("div", "sr green");
+      r3.append(el("span", "", t.promoOn + (c.promo.code ? " (" + c.promo.code + ")" : "") + ":"), el("b", "", "−" + money(disc)));
       box.appendChild(r3);
     }
     var rp = el("div", "sr promo"); rp.append(el("span", "", "🏷️ " + t.promo), el("span", "", "›"));
     rp.onclick = function () { go(PAGES.promo); };
     box.appendChild(rp);
-    var rt2 = el("div", "sr tot"); rt2.append(el("span", "", t.total), el("span", "", money(total)));
+    var rt2 = el("div", "sr tot"); rt2.append(el("span", "", t.total + ":"), el("span", "", money(total)));
     box.appendChild(rt2);
+    if (disc > 0) box.appendChild(el("div", "saved", "🎊 ✨ " + t.saved.replace("%s", money(disc)) + " 🎊"));
     main.appendChild(box);
 
     $("bar").style.display = "block";
-    $("go").textContent = t.checkout + " • " + money(total) + " →";
+    $("go").textContent = "🛍️ " + t.checkout + " • " + money(total) + " →";
     $("go").onclick = function () { go(PAGES.checkout); };
+    $("tag").textContent = t.foot;
   }
 
   $("back").onclick = function () {
