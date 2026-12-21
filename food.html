@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Item</title>
+<style>
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html, body { margin:0; background:#fbf6e6; overflow-x:hidden; }
+  body { font-family:system-ui,"Noto Sans Tamil","Noto Sans Sinhala",sans-serif; color:#111; display:flex; justify-content:center; }
+  .app { width:100%; max-width:420px; padding-bottom:120px; }
+
+  .top { display:flex; align-items:center; justify-content:space-between; padding:10px 14px; }
+  .circle { width:40px; height:40px; border-radius:50%; background:#1e9a4b; color:#fff; border:0; font-size:20px; cursor:pointer; }
+  .logo { height:42px; }
+  .right { display:flex; align-items:center; }
+  .ib { position:relative; background:none; border:0; font-size:24px; cursor:pointer; padding:0; margin-left:14px; }
+  .badge { position:absolute; top:-6px; right:-8px; background:#1e9a4b; color:#fff; font-size:.7rem; border-radius:999px;
+    min-width:18px; height:18px; display:none; align-items:center; justify-content:center; padding:0 4px; }
+  .deliver { padding:0 16px 10px; font-size:.88rem; color:#555; }
+  .deliver b { color:#111; }
+
+  .hero { position:relative; width:100%; aspect-ratio:16/10; background:#f6e9c8; overflow:hidden; }
+  .hero img.main { width:100%; height:100%; object-fit:cover; display:block; }
+  .hero .ph { width:100%; height:100%; display:flex; align-items:center; justify-content:center; font-size:72px; }
+  .fx { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+  .bit { position:absolute; font-size:30px; opacity:0; transform:translateY(-260px) rotate(0deg) scale(.6);
+    transition:transform .6s cubic-bezier(.3,1.5,.5,1), opacity .25s; filter:drop-shadow(0 2px 2px rgba(0,0,0,.35)); }
+  .bit.in { opacity:1; }
+  .melt { position:absolute; left:14%; right:14%; top:10%; height:0; opacity:.9; border-radius:0 0 50% 50% / 0 0 40px 40px;
+    transition:height 1s ease; box-shadow:inset 0 -6px 10px rgba(0,0,0,.15); }
+  .melt.in { height:40%; }
+
+  .body { padding:14px 16px; }
+  h1 { margin:0 0 6px; font-size:1.4rem; color:#14532d; }
+  .price { margin:0 0 6px; font-size:1.25rem; font-weight:800; color:#14532d; }
+  .price .was { font-size:.95rem; color:#888; text-decoration:line-through; font-weight:500; margin-left:8px; }
+  .info { margin:4px 0; font-size:.9rem; color:#555; line-height:1.4; }
+  .warn { margin:8px 0; padding:8px 12px; border-radius:10px; background:#fde8e6; color:#c62828; font-size:.9rem; font-weight:600; }
+
+  .gh { display:flex; align-items:center; justify-content:space-between; margin:20px 0 4px; }
+  .gh h2 { margin:0; font-size:1.1rem; }
+  .req { font-size:.78rem; background:#dff3e4; color:#14532d; padding:3px 8px; border-radius:6px; }
+  .opt { display:flex; align-items:center; gap:10px; background:#fff; border:2px solid #e5e5e5; border-radius:12px; padding:10px 12px; margin:8px 0; cursor:pointer; }
+  .opt.on { border-color:#1e9a4b; background:#eef9f0; }
+  .opt .n { flex:1; font-weight:600; }
+  .opt .p { color:#555; font-size:.9rem; }
+  .mark { width:22px; height:22px; border:2px solid #aaa; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:14px; color:#fff; flex:none; }
+  .mark.sq { border-radius:6px; }
+  .opt.on .mark { background:#1e9a4b; border-color:#1e9a4b; }
+  .fee { display:flex; justify-content:space-between; padding:6px 2px; font-size:.9rem; color:#555; border-bottom:1px dashed #ddd; }
+
+  .bar { position:fixed; left:50%; transform:translateX(-50%); bottom:0; width:100%; max-width:420px; background:#fff;
+    border-top:1px solid #e5e5e5; padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px)); display:flex; gap:10px; align-items:center; }
+  .step { display:flex; align-items:center; border:2px solid #1e9a4b; border-radius:12px; overflow:hidden; }
+  .step button { width:38px; height:44px; border:0; background:#eef9f0; font-size:22px; color:#14532d; cursor:pointer; }
+  .step span { min-width:32px; text-align:center; font-weight:700; }
+  #addBtn { flex:1; height:48px; border:0; border-radius:12px; background:#1e9a4b; color:#fff; font-size:1rem; font-weight:700; cursor:pointer; }
+  #addBtn:disabled { background:#aaa; }
+  .toast { position:fixed; top:70px; left:50%; transform:translateX(-50%); background:#14532d; color:#fff; padding:8px 16px;
+    border-radius:999px; font-size:.85rem; display:none; z-index:9; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <button class="circle" id="back" type="button" aria-label="Back">←</button>
+    <img class="logo" src="1797680489370.png" alt="RIKA">
+    <div class="right">
+      <button class="ib" id="cartBtn" type="button" aria-label="Cart">🛒<span class="badge" id="cartBadge"></span></button>
+      <button class="ib" id="bellBtn" type="button" aria-label="Notifications">🔔</button>
+    </div>
+  </div>
+  <div class="deliver"><span id="tDeliver"></span> <b id="locText"></b></div>
+
+  <div class="hero" id="hero"></div>
+  <div class="body" id="body"></div>
+</div>
+
+<div class="bar" id="bar" style="display:none">
+  <div class="step"><button id="minus" type="button">−</button><span id="qty">1</span><button id="plus" type="button">+</button></div>
+  <button id="addBtn" type="button"></button>
+</div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+  import { db } from "./firebase-config.js";
+  import { doc, getDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+  // ===== இங்க மட்டும் மாத்தினா போதும் =====
+  const PAGES = { cart:"cart.html", bell:"notifications.html", shop:"shop.html", home:"home.html" };
+
+  // add-on பெயரில் இந்த சொற்கள் இருந்தால் அந்த அனிமேஷன் வரும் (மேலிருந்து கீழ் வரிசைப்படி).
+  // k = சொற்கள் (English / தமிழ் / සිංහල), e = விழும் துண்டுகள், n = எத்தனை, melt = ஊற்றும் நிறம்
+  // புதிதாக சேர்க்க: ஒரு வரி copy செய்து மாத்துங்க.
+  const TOP = [
+    // ---- ஊற்றுபவை ----
+    { k:["cheese","mozzarella","cheddar","parmesan","சீஸ்","චීස්"], melt:"#ffc83d" },
+    { k:["mayo","garlic sauce","white sauce","cream sauce","tartar","ranch","yogurt","raita","தயிர்","මයෝ","මේයෝ"], melt:"#fff3cf" },
+    { k:["bbq","barbecue","teriyaki","soy sauce","gravy","chocolate sauce","caramel","கிரேவி","ග්‍රේවි"], melt:"#7b3f14" },
+    { k:["ketchup","tomato sauce","chilli sauce","hot sauce","sriracha","sambal","sauce","dressing","கெட்சப்","சாஸ்","සෝස්"], melt:"#e0451f" },
+    { k:["honey","syrup","தேன்","මීපැණි"], melt:"#f0a30a" },
+    // ---- காய்கறிகள் ----
+    { k:["onion","வெங்காயம்","ලූණු"], e:["🧅"], n:9 },
+    { k:["tomato","தக்காளி","තක්කාලි"], e:["🍅"], n:8 },
+    { k:["lettuce","salad","cabbage","vegetable","veg","கீரை","முட்டைக்கோஸ்","සලාද","ගෝවා"], e:["🥬","🥒"], n:8 },
+    { k:["cucumber","வெள்ளரி","කොමඩු"], e:["🥒"], n:8 },
+    { k:["carrot","கேரட்","කැරට්"], e:["🥕"], n:8 },
+    { k:["capsicum","bell pepper","குடைமிளகாய்","කැප්සිකම්"], e:["🫑"], n:7 },
+    { k:["chilli","chili","jalape","spicy","மிளகாய்","මිරිස්"], e:["🌶️"], n:8 },
+    { k:["bread","toast","bun","பன்","පාන්"], e:["🍞"], n:5 },
+    { k:["garlic","பூண்டு","සුදුලූණු"], e:["🧄"], n:8 },
+    { k:["mushroom","காளான்","හතු"], e:["🍄"], n:7 },
+    { k:["olive","ஆலிவ்"], e:["🫒"], n:8 },
+    { k:["corn","சோளம்","ඉරිඟු"], e:["🌽"], n:8 },
+    { k:["fries","chips"], e:["🍟"], n:8 },
+    { k:["potato","wedges","உருளை","අල"], e:["🥔"], n:6 },
+    { k:["pineapple","அன்னாசி","අන්නාසි"], e:["🍍"], n:7 },
+    { k:["avocado"], e:["🥑"], n:6 },
+    // ---- இறைச்சி / கடல் ----
+    { k:["egg","முட்டை","බිත්තර"], e:["🥚","🍳"], n:5 },
+    { k:["chicken","drumstick","wings","கோழி","කුකුළු"], e:["🍗"], n:6 },
+    { k:["beef","patty","steak","meat","mutton","lamb"], e:["🥩"], n:6 },
+    { k:["bacon","sausage","ham","pepperoni","salami","hot dog"], e:["🥓","🌭"], n:6 },
+    { k:["fish","tuna","salmon","மீன்","මාළු"], e:["🐟"], n:6 },
+    { k:["prawn","shrimp","seafood","இறால்","ඉස්සන්"], e:["🦐"], n:7 },
+    { k:["crab","நண்டு","කකුළුවා"], e:["🦀"], n:4 },
+    { k:["squid","cuttlefish","calamari","கணவாய்"], e:["🦑"], n:5 },
+    // ---- சாப்பாடு வகை ----
+    { k:["noodle","pasta","spaghetti","நூடுல்ஸ்","නූඩ්ල්ස්"], e:["🍜"], n:6 },
+    { k:["rice","சாதம்","බත්"], e:["🍚"], n:7 },
+    { k:["papadum","papad","pappadam","அப்பளம்","පපඩම්"], e:["🥠"], n:5 },
+    { k:["pizza"], e:["🍕"], n:5 },
+    { k:["burger"], e:["🍔"], n:4 },
+    { k:["sushi","wasabi"], e:["🍣"], n:6 },
+    { k:["butter","வெண்ணெய்"], e:["🧈"], n:5 },
+    { k:["pol sambol","pol roti","coconut","தேங்காய்","පොල්"], e:["🥥"], n:7 },
+    // ---- இனிப்பு / பழம் ----
+    { k:["ice cream","icecream","ice-cream","gelato","ஐஸ்கிரீம்","අයිස්ක්‍රීම්"], e:["🍨"], n:4 },
+    { k:[" ice"], e:["🧊"], n:8 },
+    { k:["strawberry"], e:["🍓"], n:7 },
+    { k:["banana"], e:["🍌"], n:6 },
+    { k:["mango","மாம்பழம்","අඹ"], e:["🥭"], n:6 },
+    { k:["orange"], e:["🍊"], n:6 },
+    { k:["apple"], e:["🍎"], n:6 },
+    { k:["lemon","lime","எலுமிச்சை","දෙහි"], e:["🍋"], n:6 },
+    { k:["fruit","பழம்"], e:["🍓","🍌","🍊"], n:7 },
+    { k:["nut","cashew","almond","peanut","முந்திரி","කජු"], e:["🥜"], n:10 },
+    { k:["chocolate","choco","nutella","cocoa","சாக்லேட்","චොකලට්"], e:["🍫"], n:6 },
+    { k:["cream","whip"], e:["🍦"], n:5 },
+    { k:["sprinkle","sugar","sweet"], e:["🍬"], n:8 },
+    { k:["cookie","biscuit","brownie","cake","pastry","donut","doughnut","waffle","pancake"], e:["🍪"], n:5 },
+    // ---- மூலிகை ----
+    { k:["mint","basil","coriander","parsley","herb","leaf","leaves","புதினா","கொத்தமல்லி"], e:["🌿"], n:8 },
+    // ---- பானங்கள் ----
+    { k:["coffee","espresso","latte","cappuccino","shot","கோப்பி"], e:["☕"], n:3 },
+    { k:["milk","பால்","කිරි"], e:["🥛"], n:3 },
+    { k:[" tea","தேநீர்","තේ"], e:["🍵"], n:3 },
+    { k:["straw","cup","drink","juice","soda","coke","cola","water","beverage"], e:["🥤"], n:3 },
+    // ---- மற்றவை ----
+    { k:["spoon","fork","cutlery"], e:["🍴"], n:3 },
+    { k:["bag","packaging","container","box"], e:["📦"], n:3 },
+    { k:["curry"], melt:"#8b4a1c" }
+  ];
+
+  const TEXT = {
+    en: { deliver:"Deliver to:", ingredients:"Ingredients", variant:"Choose a variant", required:"Required (Choose 1)",
+          addons:"Add-ons", fees:"Fees & Charges", add:"Add to cart", out:"Not available now", avail:"Available",
+          added:"Added to cart", notfound:"Item not found", setLoc:"Set location",
+          replaceCart:"Your cart has items from another shop. Clear it and start a new cart?" },
+    ta: { deliver:"டெலிவரி முகவரி:", ingredients:"பொருட்கள்", variant:"வகையைத் தேர்ந்தெடுக்கவும்", required:"கட்டாயம் (1 தேர்வு)",
+          addons:"கூடுதல் சேர்க்கைகள்", fees:"கட்டணங்கள்", add:"கார்ட்டில் சேர்", out:"இப்போது கிடைக்காது", avail:"கிடைக்கும் நேரம்",
+          added:"கார்ட்டில் சேர்க்கப்பட்டது", notfound:"உணவு கிடைக்கவில்லை", setLoc:"இடத்தை அமைக்கவும்",
+          replaceCart:"உங்கள் கார்ட்டில் வேறு கடையின் உணவுகள் உள்ளன. அதை அழித்துப் புதிதாகத் தொடங்கவா?" },
+    si: { deliver:"බෙදාහැරීමේ ස්ථානය:", ingredients:"අමුද්‍රව්‍ය", variant:"වර්ගයක් තෝරන්න", required:"අවශ්‍යයි (1ක් තෝරන්න)",
+          addons:"අමතර එකතු කිරීම්", fees:"ගාස්තු", add:"කාට් එකට එක් කරන්න", out:"දැන් නොමැත", avail:"ලබාගත හැකි වේලාව",
+          added:"කාට් එකට එක් කළා", notfound:"ආහාරය හමු නොවීය", setLoc:"ස්ථානය සකසන්න",
+          replaceCart:"ඔබේ කාට් එකේ වෙනත් කඩයක ආහාර ඇත. එය හිස් කර අලුතින් ආරම්භ කරන්නද?" }
+  };
+
+  var params = new URLSearchParams(location.search);
+  var foodId = params.get("id"), shopId = params.get("shop");
+  var lang = params.get("lang");
+  if (!lang) { try { lang = localStorage.getItem("lang"); } catch (e) {} }
+  if (!TEXT[lang]) lang = "en";
+  var t = TEXT[lang];
+  document.documentElement.lang = lang;
+
+  var $ = function (x) { return document.getElementById(x); };
+  var shop = null, f = null, selVar = -1, selAdd = {}, qty = 1, fxMap = {};
+
+  function go(page, extra) { location.href = page + "?lang=" + lang + (extra ? "&" + extra : ""); }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+  function money(n) { return "Rs. " + Math.round(n).toLocaleString("en-US"); }
+  function toMin(s) { var p = s.split(":"); return (+p[0]) * 60 + (+p[1]); }
+  function fmt12(s) { var p = s.split(":"), h = +p[0], ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12; return h + ":" + p[1] + " " + ap; }
+  function toast(msg) {
+    var tt = $("toast"); tt.textContent = msg; tt.style.display = "block";
+    setTimeout(function () { tt.style.display = "none"; }, 1500);
+  }
+
+  // ----- கிடைக்கும் நேரம் -----
+  function availableNow(x) {
+    if (!x.from || !x.to || x.from === x.to) return true;
+    var d = new Date(), m = d.getHours() * 60 + d.getMinutes();
+    var a = toMin(x.from), b = toMin(x.to);
+    return a < b ? (m >= a && m < b) : (m >= a || m < b);
+  }
+  function soldNow() { return f.inStock === false || f.stock === 0 || !availableNow(f); }
+
+  // ----- கார்ட் -----
+  function getCart() { try { return JSON.parse(localStorage.getItem("cart") || "{}"); } catch (e) { return {}; } }
+  function count(c) { var n = 0; Object.keys(c.items || {}).forEach(function (k) { n += c.items[k].qty; }); return n; }
+  function saveCart(c) {
+    try { localStorage.setItem("cart", JSON.stringify(c)); localStorage.setItem("cartCount", String(count(c))); } catch (e) {}
+  }
+  function showBadge() {
+    var n = count(getCart());
+    $("cartBadge").textContent = n;
+    $("cartBadge").style.display = n > 0 ? "flex" : "none";
+  }
+
+  // ----- விலை கணக்கு -----
+  function calc() {
+    var base = f.offer > 0 ? f.offer : f.price;
+    var v = (selVar >= 0 && f.variants) ? (f.variants[selVar].p || 0) : 0;
+    var a = 0;
+    Object.keys(selAdd).forEach(function (i) { if (selAdd[i]) a += (f.addons[i].p || 0); });
+    var sub = base + v + a, fee = 0;
+    (f.fees || []).forEach(function (x) { fee += x.t === "%" ? sub * (x.p || 0) / 100 : (x.p || 0); });
+    return { sub: sub, fee: fee, unit: sub + fee };
+  }
+  function showTotal() {
+    var sold = soldNow();
+    $("qty").textContent = qty;
+    $("addBtn").disabled = sold;
+    $("addBtn").textContent = sold ? t.out : t.add + " • " + money(calc().unit * qty);
+  }
+
+  // ----- படத்தின் மேல் அனிமேஷன் -----
+  function topSpec(a) {
+    if (a.icon) return { e: [a.icon], n: 7 };
+    var s = " " + a.n.toLowerCase();
+    for (var i = 0; i < TOP.length; i++) {
+      if (TOP[i].k.some(function (k) { return s.indexOf(k) > -1; })) return TOP[i];
+    }
+    return { e: ["✨"], n: 6 };
+  }
+  function addFx(i) {
+    var sp = topSpec(f.addons[i]);
+    var box = el("div");
+    box.style.cssText = "position:absolute;inset:0;transition:opacity .3s";
+    $("fx").appendChild(box);
+    fxMap[i] = box;
+    if (sp.melt) {
+      var m = el("div", "melt");
+      m.style.background = sp.melt;
+      box.appendChild(m);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { m.classList.add("in"); }); });
+      return;
+    }
+    for (var j = 0; j < (sp.n || 8); j++) {
+      (function (j) {
+        var b = el("span", "bit", sp.e[j % sp.e.length]);
+        var x = 10 + Math.random() * 72, y = 18 + Math.random() * 50, r = Math.round(Math.random() * 120 - 60);
+        b.style.left = x + "%"; b.style.top = y + "%";
+        b.style.transitionDelay = (j * 70) + "ms";
+        box.appendChild(b);
+        requestAnimationFrame(function () { requestAnimationFrame(function () {
+          b.classList.add("in");
+          b.style.transform = "translateY(0) rotate(" + r + "deg) scale(1)";
+        }); });
+      })(j);
+    }
+  }
+  function removeFx(i) {
+    var box = fxMap[i];
+    if (!box) return;
+    box.style.opacity = "0";
+    setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 320);
+    delete fxMap[i];
+  }
+
+  // ----- காட்சி -----
+  function pic(src, cls, phCls, emoji) {
+    var ph = el("div", phCls, emoji);
+    if (!src) return ph;
+    var im = el("img", cls); im.src = src; im.alt = "";
+    im.onerror = function () { im.replaceWith(ph); };
+    return im;
+  }
+  function mark(sq, on) {
+    var m = el("span", sq ? "mark sq" : "mark");
+    m.textContent = on ? "✓" : "";
+    return m;
+  }
+
+  function build() {
+    document.title = f.name;
+    var hero = $("hero"); hero.innerHTML = "";
+    hero.appendChild(pic(f.img, "main", "ph", "🍽️"));
+    var fx = el("div", "fx"); fx.id = "fx"; hero.appendChild(fx);
+
+    var body = $("body"); body.innerHTML = "";
+    body.appendChild(el("h1", "", f.name));
+
+    var pr = el("p", "price");
+    if (f.offer > 0) {
+      pr.appendChild(document.createTextNode(money(f.offer)));
+      pr.appendChild(el("span", "was", money(f.price)));
+    } else {
+      pr.textContent = money(f.price);
+    }
+    body.appendChild(pr);
+
+    if (f.ingredients) body.appendChild(el("p", "info", t.ingredients + ": " + f.ingredients));
+    if (f.from && f.to) body.appendChild(el("p", "info", "🕒 " + t.avail + ": " + fmt12(f.from) + " – " + fmt12(f.to)));
+    if (soldNow()) body.appendChild(el("div", "warn", t.out));
+
+    // Variants
+    if (f.variants && f.variants.length) {
+      if (selVar < 0) selVar = 0;
+      var h = el("div", "gh"); h.appendChild(el("h2", "", t.variant)); h.appendChild(el("span", "req", t.required));
+      body.appendChild(h);
+      var vbox = el("div"); body.appendChild(vbox);
+      var drawV = function () {
+        vbox.innerHTML = "";
+        f.variants.forEach(function (v, i) {
+          var o = el("div", "opt" + (i === selVar ? " on" : ""));
+          o.appendChild(el("span", "n", v.n));
+          o.appendChild(el("span", "p", "+" + money(v.p || 0)));
+          o.appendChild(mark(false, i === selVar));
+          o.onclick = function () { selVar = i; drawV(); showTotal(); };
+          vbox.appendChild(o);
+        });
+      };
+      drawV();
+    }
+
+    // Add-ons
+    if (f.addons && f.addons.length) {
+      body.appendChild(el("div", "gh")).appendChild(el("h2", "", t.addons));
+      f.addons.forEach(function (a, i) {
+        var o = el("div", "opt");
+        o.appendChild(el("span", "n", a.n));
+        o.appendChild(el("span", "p", "+" + money(a.p || 0)));
+        var mk = mark(true, false); o.appendChild(mk);
+        o.onclick = function () {
+          var on = !selAdd[i];
+          selAdd[i] = on;
+          o.className = "opt" + (on ? " on" : "");
+          mk.textContent = on ? "✓" : "";
+          if (on) addFx(i); else removeFx(i);
+          showTotal();
+        };
+        body.appendChild(o);
+      });
+    }
+
+    // Fees
+    if (f.fees && f.fees.length) {
+      body.appendChild(el("div", "gh")).appendChild(el("h2", "", t.fees));
+      f.fees.forEach(function (x) {
+        var r = el("div", "fee");
+        r.appendChild(el("span", "", x.n));
+        r.appendChild(el("span", "", x.t === "%" ? x.p + "%" : money(x.p || 0)));
+        body.appendChild(r);
+      });
+    }
+
+    $("bar").style.display = "flex";
+    showTotal();
+  }
+
+  // ----- பட்டன்கள் -----
+  $("back").onclick = function () {
+    if (history.length > 1) history.back(); else if (shopId) go(PAGES.shop, "id=" + shopId); else go(PAGES.home);
+  };
+  $("cartBtn").onclick = function () { go(PAGES.cart); };
+  $("bellBtn").onclick = function () { go(PAGES.bell); };
+  $("minus").onclick = function () { if (qty > 1) { qty--; showTotal(); } };
+  $("plus").onclick = function () { qty++; showTotal(); };
+
+  $("addBtn").onclick = function () {
+    if (!f || soldNow()) return;
+    var c = getCart();
+    if (c.shopId && c.shopId !== shopId && Object.keys(c.items || {}).length) {
+      if (!confirm(t.replaceCart)) return;
+      c = {};
+    }
+    var vn = (f.variants && selVar >= 0) ? f.variants[selVar].n : "";
+    var an = Object.keys(selAdd).filter(function (i) { return selAdd[i]; }).map(function (i) { return f.addons[i].n; }).sort();
+    var key = [f.id, vn].concat(an).join("|");
+    c.shopId = shopId; c.shopName = shop.name; c.items = c.items || {};
+    var it = c.items[key] || { name: f.name, price: calc().unit, img: f.img || "", opts: [vn].concat(an).filter(Boolean).join(", "), qty: 0 };
+    it.qty += qty;
+    c.items[key] = it;
+    saveCart(c);
+    showBadge();
+    toast(t.added);
+    setTimeout(function () { go(PAGES.shop, "id=" + shopId); }, 700);
+  };
+
+  // ----- ஆரம்பம் -----
+  $("tDeliver").textContent = t.deliver;
+  var u = null;
+  try { u = JSON.parse(localStorage.getItem("userLoc") || "null"); } catch (e) {}
+  $("locText").textContent = "📍 " + ((u && u.name) ? u.name : t.setLoc);
+  showBadge();
+
+  if (!shopId || !foodId) {
+    $("body").textContent = t.notfound;
+  } else {
+    getDoc(doc(db, "shops", shopId)).then(function (snap) {
+      if (!snap.exists()) { $("body").textContent = t.notfound; return; }
+      shop = snap.data();
+      f = (shop.menu || []).filter(function (x) { return x.id === foodId; })[0];
+      if (!f) { $("body").textContent = t.notfound; return; }
+      build();
+      setInterval(showTotal, 30000);
+    }).catch(function (err) { $("body").textContent = "Error: " + err.message; });
+  }
+</script>
+</body>
+</html>
